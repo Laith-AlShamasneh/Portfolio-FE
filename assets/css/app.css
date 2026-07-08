@@ -1,0 +1,296 @@
+/* ==========================================================================
+   app.css — Portfolio
+   Design tokens, base styles, and layout. Section-specific rules live in
+   components.css. Both files are theme-aware via [data-theme].
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --pf-font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pf-font-display: var(--pf-font-base);
+
+  --pf-radius-sm: 0.5rem;
+  --pf-radius-md: 0.875rem;
+  --pf-radius-lg: 1.25rem;
+  --pf-radius-pill: 999px;
+
+  --pf-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --pf-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --pf-shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.14);
+
+  --pf-transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --pf-transition-base: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --pf-container-max: 1200px;
+
+  /* Brand accent — swap these two to re-skin the whole site */
+  --pf-accent-h: 217;
+  --pf-accent: hsl(var(--pf-accent-h) 91% 60%);
+  --pf-accent-strong: hsl(var(--pf-accent-h) 91% 52%);
+  --pf-accent-soft: hsl(var(--pf-accent-h) 91% 60% / 0.12);
+  --pf-accent-2: hsl(272 91% 65%);
+}
+
+:root,
+[data-theme="light"] {
+  --pf-bg: #ffffff;
+  --pf-bg-soft: #f7f8fb;
+  --pf-bg-elevated: #ffffff;
+  --pf-surface: #ffffff;
+  --pf-surface-glass: rgba(255, 255, 255, 0.72);
+  --pf-border: rgba(15, 23, 42, 0.08);
+  --pf-border-strong: rgba(15, 23, 42, 0.14);
+  --pf-text: #0f172a;
+  --pf-text-muted: #55607a;
+  --pf-text-subtle: #8891a7;
+  --pf-hero-gradient: radial-gradient(circle at 15% 20%, hsl(var(--pf-accent-h) 91% 92%) 0%, transparent 55%),
+    radial-gradient(circle at 85% 15%, hsl(272 91% 93%) 0%, transparent 50%),
+    linear-gradient(180deg, #fbfcff 0%, #ffffff 100%);
+}
+
+[data-theme="dark"] {
+  --pf-bg: #0b1120;
+  --pf-bg-soft: #0f172a;
+  --pf-bg-elevated: #111a2e;
+  --pf-surface: #111a2e;
+  --pf-surface-glass: rgba(17, 26, 46, 0.6);
+  --pf-border: rgba(255, 255, 255, 0.08);
+  --pf-border-strong: rgba(255, 255, 255, 0.14);
+  --pf-text: #eef1f8;
+  --pf-text-muted: #a5adc2;
+  --pf-text-subtle: #6c7591;
+  --pf-hero-gradient: radial-gradient(circle at 15% 20%, hsl(var(--pf-accent-h) 70% 22%) 0%, transparent 55%),
+    radial-gradient(circle at 85% 15%, hsl(272 70% 22%) 0%, transparent 50%),
+    linear-gradient(180deg, #0b1120 0%, #0b1120 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: var(--pf-font-base);
+  background-color: var(--pf-bg);
+  color: var(--pf-text);
+  transition: background-color var(--pf-transition-base), color var(--pf-transition-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* html.pf-init hides the body until i18n + theme have been applied, avoiding
+   a flash of untranslated / wrong-theme content. Removed by i18n.js. */
+html.pf-init body { visibility: hidden; }
+
+a { color: var(--pf-accent); text-decoration: none; }
+a:hover { color: var(--pf-accent-strong); }
+
+::selection { background: var(--pf-accent); color: #fff; }
+
+.pf-container {
+  width: 100%;
+  max-width: var(--pf-container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.pf-text-muted { color: var(--pf-text-muted) !important; }
+.pf-text-subtle { color: var(--pf-text-subtle) !important; }
+
+.pf-section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.pf-section-soft { background-color: var(--pf-bg-soft); }
+
+.pf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-accent-strong);
+  background: var(--pf-accent-soft);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--pf-radius-pill);
+}
+
+.pf-section-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-block: 0.75rem 0.5rem;
+}
+
+.pf-section-lead {
+  color: var(--pf-text-muted);
+  font-size: 1.05rem;
+  max-width: 640px;
+}
+
+.pf-section-header {
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--pf-radius-pill);
+  border: 1px solid transparent;
+  transition: transform var(--pf-transition-fast), box-shadow var(--pf-transition-fast), background var(--pf-transition-fast), color var(--pf-transition-fast);
+  white-space: nowrap;
+}
+.pf-btn:active { transform: translateY(1px); }
+
+.pf-btn-primary {
+  background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent-2));
+  color: #fff;
+  box-shadow: 0 10px 24px -8px hsl(var(--pf-accent-h) 91% 55% / 0.55);
+}
+.pf-btn-primary:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -8px hsl(var(--pf-accent-h) 91% 55% / 0.65);
+}
+
+.pf-btn-outline {
+  background: transparent;
+  border-color: var(--pf-border-strong);
+  color: var(--pf-text);
+}
+.pf-btn-outline:hover {
+  color: var(--pf-text);
+  border-color: var(--pf-accent);
+  background: var(--pf-accent-soft);
+  transform: translateY(-2px);
+}
+
+.pf-btn-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--pf-border-strong);
+  color: var(--pf-text);
+  background: var(--pf-surface);
+}
+.pf-btn-icon:hover {
+  color: var(--pf-text);
+  border-color: var(--pf-accent);
+  background: var(--pf-accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Cards / glass surfaces
+   -------------------------------------------------------------------------- */
+.pf-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-sm);
+  transition: transform var(--pf-transition-base), box-shadow var(--pf-transition-base), border-color var(--pf-transition-base);
+}
+.pf-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--pf-shadow-lg);
+  border-color: var(--pf-border-strong);
+}
+
+.pf-glass {
+  background: var(--pf-surface-glass);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--pf-border);
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-reveal (JS toggles .is-visible via IntersectionObserver)
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal="fade"] { transform: none; }
+[data-reveal="left"] { transform: translateX(-32px); }
+[data-reveal="left"].is-visible { transform: translateX(0); }
+[data-reveal="right"] { transform: translateX(32px); }
+[data-reveal="right"].is-visible { transform: translateX(0); }
+[data-reveal="scale"] { transform: scale(0.94); }
+[data-reveal="scale"].is-visible { transform: scale(1); }
+
+/* --------------------------------------------------------------------------
+   Skeleton loading state
+   -------------------------------------------------------------------------- */
+.pf-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--pf-bg-soft);
+  border-radius: var(--pf-radius-md);
+}
+.pf-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  animation: pf-shimmer 1.4s infinite;
+}
+[data-theme="dark"] .pf-skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
+@keyframes pf-shimmer {
+  100% { transform: translateX(100%); }
+  0% { transform: translateX(-100%); }
+}
+
+/* --------------------------------------------------------------------------
+   Focus visibility (accessibility)
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.pf-skip-link {
+  position: absolute;
+  top: -48px;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--pf-accent);
+  color: #fff;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--pf-radius-sm);
+  transition: top var(--pf-transition-fast);
+}
+.pf-skip-link:focus {
+  top: 1rem;
+  color: #fff;
+}

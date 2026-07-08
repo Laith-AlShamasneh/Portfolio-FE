@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "pageTitle": "Portfolio"
+  },
+  "nav": {
+    "resume": "Resume",
+    "toggleMenu": "Toggle navigation menu",
+    "toggleTheme": "Toggle dark mode",
+    "toggleLanguage": "العربية"
+  },
+  "hero": {
+    "eyebrow": "Available for new opportunities",
+    "scrollCue": "Scroll to explore"
+  },
+  "about": {
+    "eyebrow": "About Me",
+    "title": "Who I Am"
+  },
+  "skills": {
+    "eyebrow": "Skills",
+    "title": "What I Work With",
+    "lead": "A snapshot of the languages, frameworks, and tools I use to build production-grade software."
+  },
+  "projects": {
+    "eyebrow": "Portfolio",
+    "title": "Featured Projects",
+    "lead": "A selection of things I've built — from full-stack platforms to focused tools.",
+    "filterAll": "All",
+    "viewDemo": "Live Demo",
+    "viewCode": "Source Code",
+    "viewDetails": "View Details",
+    "statusCompleted": "Completed",
+    "statusInProgress": "In Progress",
+    "statusArchived": "Archived",
+    "empty": "No projects match this filter yet.",
+    "loadError": "Couldn't load projects right now. Please try again shortly."
+  },
+  "experience": {
+    "eyebrow": "Career",
+    "title": "Work Experience",
+    "current": "Present"
+  },
+  "education": {
+    "eyebrow": "Background",
+    "title": "Education"
+  },
+  "certificates": {
+    "eyebrow": "Credentials",
+    "title": "Certifications",
+    "viewCredential": "View Credential"
+  },
+  "contact": {
+    "eyebrow": "Get In Touch",
+    "title": "Let's Work Together",
+    "lead": "Have a project in mind or just want to say hello? My inbox is always open.",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Jane Doe",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "jane@example.com",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "Let's talk about...",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell me a bit about your project or question...",
+    "submit": "Send Message",
+    "submitting": "Sending...",
+    "successTitle": "Message sent!",
+    "genericError": "Something went wrong. Please try again.",
+    "rateLimited": "You've sent a few messages already — please try again a bit later."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Built with ASP.NET Core, SQL Server, and Bootstrap."
+  },
+  "common": {
+    "loading": "Loading...",
+    "retry": "Retry"
+  }
+}

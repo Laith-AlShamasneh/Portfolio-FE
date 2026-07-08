@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "pageTitle": "بورتفوليو"
+  },
+  "nav": {
+    "resume": "السيرة الذاتية",
+    "toggleMenu": "تبديل قائمة التنقل",
+    "toggleTheme": "تبديل الوضع الليلي",
+    "toggleLanguage": "English"
+  },
+  "hero": {
+    "eyebrow": "متاح لفرص عمل جديدة",
+    "scrollCue": "مرر للاستكشاف"
+  },
+  "about": {
+    "eyebrow": "نبذة عني",
+    "title": "من أنا"
+  },
+  "skills": {
+    "eyebrow": "المهارات",
+    "title": "ما أستخدمه في العمل",
+    "lead": "لمحة عن اللغات وأطر العمل والأدوات التي أستخدمها لبناء برمجيات احترافية."
+  },
+  "projects": {
+    "eyebrow": "الأعمال",
+    "title": "مشاريع مختارة",
+    "lead": "مجموعة مما قمت ببنائه — من منصات متكاملة إلى أدوات متخصصة.",
+    "filterAll": "الكل",
+    "viewDemo": "عرض حي",
+    "viewCode": "الكود المصدري",
+    "viewDetails": "عرض التفاصيل",
+    "statusCompleted": "مكتمل",
+    "statusInProgress": "قيد التنفيذ",
+    "statusArchived": "مؤرشف",
+    "empty": "لا توجد مشاريع مطابقة لهذا الفلتر بعد.",
+    "loadError": "تعذّر تحميل المشاريع الآن. يرجى المحاولة لاحقًا."
+  },
+  "experience": {
+    "eyebrow": "المسيرة المهنية",
+    "title": "الخبرات العملية",
+    "current": "حتى الآن"
+  },
+  "education": {
+    "eyebrow": "الخلفية الأكاديمية",
+    "title": "التعليم"
+  },
+  "certificates": {
+    "eyebrow": "الشهادات",
+    "title": "الشهادات والاعتمادات",
+    "viewCredential": "عرض الشهادة"
+  },
+  "contact": {
+    "eyebrow": "تواصل معي",
+    "title": "لنعمل معًا",
+    "lead": "لديك مشروع في ذهنك أو تريد فقط إلقاء التحية؟ بريدي دائمًا مفتوح.",
+    "nameLabel": "الاسم",
+    "namePlaceholder": "محمد أحمد",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "name@example.com",
+    "subjectLabel": "الموضوع",
+    "subjectPlaceholder": "لنتحدث عن...",
+    "messageLabel": "الرسالة",
+    "messagePlaceholder": "أخبرني قليلاً عن مشروعك أو سؤالك...",
+    "submit": "إرسال الرسالة",
+    "submitting": "جارٍ الإرسال...",
+    "successTitle": "تم إرسال الرسالة!",
+    "genericError": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "rateLimited": "لقد أرسلت عدة رسائل بالفعل — يرجى المحاولة لاحقًا."
+  },
+  "footer": {
+    "rights": "جميع الحقوق محفوظة.",
+    "builtWith": "بُني باستخدام ASP.NET Core و SQL Server و Bootstrap."
+  },
+  "common": {
+    "loading": "جارٍ التحميل...",
+    "retry": "إعادة المحاولة"
+  }
+}

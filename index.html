@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html class="pf-init" lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n-page-title="meta.pageTitle">Portfolio</title>
+  <meta name="description" content="Portfolio of a .NET developer specializing in ASP.NET Core, SQL Server, and clean architecture.">
+  <meta name="theme-color" content="#0b1120">
+
+  <!-- Open Graph / SEO — overwritten at runtime from live site settings -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio">
+  <meta property="og:description" content="Portfolio of a .NET developer specializing in ASP.NET Core, SQL Server, and clean architecture.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="/">
+
+  <link rel="icon" id="pf-favicon" href="/assets/images/favicon.png">
+
+  <link rel="stylesheet" href="/assets/css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+
+  <!-- Anti-FOUC: apply stored theme/language before first paint -->
+  <script>
+  (function () {
+    try {
+      var lang = localStorage.getItem('pf.lang') || 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      if (lang === 'ar' && !document.getElementById('pf-rtl-stylesheet')) {
+        var l = document.createElement('link');
+        l.id = 'pf-rtl-stylesheet'; l.rel = 'stylesheet'; l.href = '/assets/css/rtl.css';
+        document.head.appendChild(l);
+      }
+      var theme = localStorage.getItem('pf.theme') ||
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-bs-theme', theme);
+    } catch (e) { /* ignore */ }
+  })();
+  </script>
+</head>
+<body>
+  <a class="pf-skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ============================== NAVBAR ============================== -->
+  <header class="pf-navbar">
+    <nav class="pf-container d-flex align-items-center justify-content-between" aria-label="Primary">
+      <a href="#hero" class="pf-navbar-brand">
+        <img id="pf-nav-logo" src="/assets/images/logo.svg" alt="" width="32" height="32">
+        <span id="pf-nav-sitename">Portfolio</span>
+      </a>
+
+      <button class="navbar-toggler border-0 d-lg-none" type="button" data-bs-toggle="collapse"
+              data-bs-target="#pfNavbarCollapse" aria-controls="pfNavbarCollapse" aria-expanded="false"
+              data-i18n-aria-label="nav.toggleMenu" aria-label="Toggle navigation menu">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+
+      <div class="collapse navbar-collapse flex-grow-0" id="pfNavbarCollapse">
+        <ul id="pf-nav-menu" class="navbar-nav flex-row flex-wrap column-gap-1 mx-auto mx-lg-3 mt-3 mt-lg-0" role="list">
+          <!-- injected: nav items -->
+        </ul>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="pf-lang-toggle" type="button" data-lang-toggle
+                data-i18n-aria-label="nav.toggleLanguage" aria-label="Switch language">
+          <span data-i18n="nav.toggleLanguage">العربية</span>
+        </button>
+        <button class="pf-btn-icon" type="button" data-theme-toggle
+                data-i18n-aria-label="nav.toggleTheme" aria-label="Toggle dark mode">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================== HERO ============================== -->
+    <section id="hero" class="pf-hero">
+      <span class="pf-hero-shape pf-shape-1" aria-hidden="true"></span>
+      <span class="pf-hero-shape pf-shape-2" aria-hidden="true"></span>
+      <div class="pf-container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7" data-reveal="fade">
+            <p class="pf-hero-eyebrow mb-0" data-i18n="hero.eyebrow">Available for new opportunities</p>
+            <h1 class="pf-hero-title" id="pf-hero-headline">Hi, I'm a .NET Developer</h1>
+            <p class="pf-hero-subtitle" id="pf-hero-subheadline">Loading...</p>
+            <div class="pf-hero-actions">
+              <a href="#projects" class="pf-btn pf-btn-primary">
+                <i class="bi bi-collection"></i>
+                <span data-i18n="projects.title">Featured Projects</span>
+              </a>
+              <a id="pf-hero-resume" href="#" target="_blank" rel="noopener" class="pf-btn pf-btn-outline">
+                <i class="bi bi-download"></i>
+                <span data-i18n="nav.resume">Resume</span>
+              </a>
+            </div>
+            <div class="pf-hero-social" id="pf-hero-social" aria-label="Social links">
+              <!-- injected: social icons -->
+            </div>
+          </div>
+          <div class="col-lg-5" data-reveal="scale" data-reveal-delay="150">
+            <div class="pf-hero-portrait">
+              <img id="pf-hero-image" src="/assets/images/hero.png" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="pf-scroll-cue" data-i18n-aria-label="hero.scrollCue" aria-label="Scroll to explore">
+        <i class="bi bi-chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section id="about" class="pf-section">
+      <div class="pf-container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6" data-reveal="left">
+            <span class="pf-eyebrow" data-i18n="about.eyebrow">About Me</span>
+            <h2 class="pf-section-title" data-i18n="about.title">Who I Am</h2>
+            <p class="pf-section-lead" id="pf-about-text" style="max-width:none">Loading...</p>
+            <div class="row row-cols-3 g-3 mt-2" id="pf-about-stats"></div>
+          </div>
+          <div class="col-lg-6" data-reveal="right">
+            <div class="pf-card pf-glass p-4">
+              <div class="pf-contact-info-item">
+                <span class="pf-contact-info-icon"><i class="bi bi-envelope"></i></span>
+                <div>
+                  <div class="fw-semibold" id="pf-about-email">—</div>
+                  <div class="pf-text-muted small" data-i18n="contact.emailLabel">Email Address</div>
+                </div>
+              </div>
+              <div class="pf-contact-info-item">
+                <span class="pf-contact-info-icon"><i class="bi bi-telephone"></i></span>
+                <div>
+                  <div class="fw-semibold" id="pf-about-phone">—</div>
+                  <div class="pf-text-muted small">Phone</div>
+                </div>
+              </div>
+              <div class="pf-contact-info-item">
+                <span class="pf-contact-info-icon"><i class="bi bi-geo-alt"></i></span>
+                <div>
+                  <div class="fw-semibold" id="pf-about-location">—</div>
+                  <div class="pf-text-muted small">Location</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SKILLS ============================== -->
+    <section id="skills" class="pf-section pf-section-soft">
+      <div class="pf-container">
+        <div class="pf-section-header text-center mx-auto" style="max-width:640px" data-reveal="fade">
+          <span class="pf-eyebrow" data-i18n="skills.eyebrow">Skills</span>
+          <h2 class="pf-section-title" data-i18n="skills.title">What I Work With</h2>
+          <p class="pf-section-lead mx-auto" data-i18n="skills.lead">Loading...</p>
+        </div>
+        <div class="row g-4" id="pf-skills-grid">
+          <!-- injected: skill categories -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROJECTS ============================== -->
+    <section id="projects" class="pf-section">
+      <div class="pf-container">
+        <div class="pf-section-header text-center mx-auto" style="max-width:640px" data-reveal="fade">
+          <span class="pf-eyebrow" data-i18n="projects.eyebrow">Portfolio</span>
+          <h2 class="pf-section-title" data-i18n="projects.title">Featured Projects</h2>
+          <p class="pf-section-lead mx-auto" data-i18n="projects.lead">Loading...</p>
+        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="pf-project-filters" data-reveal="fade">
+          <!-- injected: technology filter chips -->
+        </div>
+        <div class="row g-4" id="pf-projects-grid">
+          <!-- injected: project cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EXPERIENCE ============================== -->
+    <section id="experience" class="pf-section pf-section-soft">
+      <div class="pf-container">
+        <div class="row gy-5">
+          <div class="col-lg-5" data-reveal="left">
+            <span class="pf-eyebrow" data-i18n="experience.eyebrow">Career</span>
+            <h2 class="pf-section-title" data-i18n="experience.title">Work Experience</h2>
+          </div>
+          <div class="col-lg-7">
+            <div class="pf-timeline" id="pf-experience-timeline">
+              <!-- injected: experience items -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EDUCATION ============================== -->
+    <section id="education" class="pf-section">
+      <div class="pf-container">
+        <div class="row gy-5">
+          <div class="col-lg-5" data-reveal="left">
+            <span class="pf-eyebrow" data-i18n="education.eyebrow">Background</span>
+            <h2 class="pf-section-title" data-i18n="education.title">Education</h2>
+          </div>
+          <div class="col-lg-7">
+            <div class="pf-timeline" id="pf-education-timeline">
+              <!-- injected: education items -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CERTIFICATES ============================== -->
+    <section id="certificates" class="pf-section pf-section-soft">
+      <div class="pf-container">
+        <div class="pf-section-header text-center mx-auto" style="max-width:640px" data-reveal="fade">
+          <span class="pf-eyebrow" data-i18n="certificates.eyebrow">Credentials</span>
+          <h2 class="pf-section-title" data-i18n="certificates.title">Certifications</h2>
+        </div>
+        <div class="row g-4" id="pf-certificates-grid">
+          <!-- injected: certificate cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section id="contact" class="pf-section">
+      <div class="pf-container">
+        <div class="pf-section-header text-center mx-auto" style="max-width:640px" data-reveal="fade">
+          <span class="pf-eyebrow" data-i18n="contact.eyebrow">Get In Touch</span>
+          <h2 class="pf-section-title" data-i18n="contact.title">Let's Work Together</h2>
+          <p class="pf-section-lead mx-auto" data-i18n="contact.lead">Loading...</p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="pf-card pf-contact-card" data-reveal="scale">
+              <form id="pf-contact-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="pf-form-label" for="pf-contact-name" data-i18n="contact.nameLabel">Your Name</label>
+                    <input type="text" class="form-control pf-form-control" id="pf-contact-name" name="name"
+                           maxlength="150" required data-i18n-placeholder="contact.namePlaceholder">
+                    <div class="pf-form-error d-none" data-error-for="name"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="pf-form-label" for="pf-contact-email" data-i18n="contact.emailLabel">Email Address</label>
+                    <input type="email" class="form-control pf-form-control" id="pf-contact-email" name="email"
+                           maxlength="256" required data-i18n-placeholder="contact.emailPlaceholder">
+                    <div class="pf-form-error d-none" data-error-for="email"></div>
+                  </div>
+                  <div class="col-12">
+                    <label class="pf-form-label" for="pf-contact-subject" data-i18n="contact.subjectLabel">Subject</label>
+                    <input type="text" class="form-control pf-form-control" id="pf-contact-subject" name="subject"
+                           maxlength="200" data-i18n-placeholder="contact.subjectPlaceholder">
+                    <div class="pf-form-error d-none" data-error-for="subject"></div>
+                  </div>
+                  <div class="col-12">
+                    <label class="pf-form-label" for="pf-contact-message" data-i18n="contact.messageLabel">Message</label>
+                    <textarea class="form-control pf-form-control" id="pf-contact-message" name="message" rows="5"
+                              maxlength="2000" required data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+                    <div class="pf-form-error d-none" data-error-for="message"></div>
+                  </div>
+                  <div class="col-12 d-flex align-items-center gap-3">
+                    <button type="submit" class="pf-btn pf-btn-primary" id="pf-contact-submit">
+                      <i class="bi bi-send"></i>
+                      <span data-i18n="contact.submit">Send Message</span>
+                    </button>
+                    <div class="spinner-border spinner-border-sm text-primary d-none" id="pf-contact-spinner" role="status"></div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="pf-footer">
+    <div class="pf-container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <img id="pf-footer-logo" src="/assets/images/logo.svg" alt="" width="24" height="24">
+        <span id="pf-footer-sitename" class="fw-semibold">Portfolio</span>
+      </div>
+      <p class="pf-text-muted small mb-0 text-center" id="pf-footer-copyright">
+        &copy; 2026. <span data-i18n="footer.rights">All rights reserved.</span>
+      </p>
+      <div class="pf-footer-social" id="pf-footer-social" aria-label="Social links">
+        <!-- injected: social icons -->
+      </div>
+    </div>
+  </footer>
+
+  <button class="pf-btn-icon pf-back-to-top" type="button" data-back-to-top aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="/assets/js/vendor/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/assets/js/pages/home.js"></script>
+</body>
+</html>
