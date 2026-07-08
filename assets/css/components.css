@@ -4,6 +4,36 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   Bidi isolation for dynamic (DB-sourced) text
+   All content from the API is currently English/Latin script (the schema has
+   no bilingual columns yet — see README). Rendered inside the Arabic/RTL page
+   without isolation, the browser's bidi algorithm reorders leading punctuation
+   in these strings (e.g. ".NET Developer" visually becomes "NET Developer.").
+   unicode-bidi: plaintext lets each element's own text determine its
+   direction from its first strong character, independent of the surrounding
+   RTL flow, while still letting the block itself sit in the RTL layout.
+   -------------------------------------------------------------------------- */
+.pf-hero-title,
+.pf-hero-subtitle,
+#pf-about-text,
+.pf-skill-category-title,
+.pf-skill-header span:first-child,
+.pf-project-title,
+.pf-project-desc,
+.pf-tech-tag,
+.pf-filter-chip,
+.pf-nav-link,
+#pf-nav-sitename,
+#pf-footer-sitename,
+.pf-timeline-title,
+.pf-timeline-sub,
+.pf-timeline-item .pf-text-muted,
+.pf-cert-name,
+.pf-cert-issuer {
+  unicode-bidi: plaintext;
+}
+
+/* --------------------------------------------------------------------------
    Navbar
    -------------------------------------------------------------------------- */
 .pf-navbar {

@@ -1,8 +1,11 @@
 /**
  * components/typed.js — Portfolio
- * Small dependency-free typing effect for the hero headline. Cycles through
- * a list of roles/phrases; respects prefers-reduced-motion (renders the
- * first phrase statically and stops).
+ * Small dependency-free typing effect. With more than one phrase it cycles
+ * type -> hold -> delete -> next phrase, forever. With exactly one phrase
+ * (the common case: a single fixed headline from the DB) it types once and
+ * stops — looping type/delete on a person's own name/headline reads as a
+ * glitch, not an effect, and leaves the heading blank for part of every cycle.
+ * Respects prefers-reduced-motion (renders the first phrase statically).
  */
 
 export function initTypedText(el, phrases, options = {}) {
@@ -11,6 +14,7 @@ export function initTypedText(el, phrases, options = {}) {
   const typeSpeed = options.typeSpeed ?? 55;
   const deleteSpeed = options.deleteSpeed ?? 32;
   const holdMs = options.holdMs ?? 1800;
+  const loop = phrases.length > 1;
 
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) {
@@ -38,6 +42,7 @@ export function initTypedText(el, phrases, options = {}) {
       charIndex++;
       textNode.textContent = phrase.slice(0, charIndex);
       if (charIndex === phrase.length) {
+        if (!loop) return; // done — leave the cursor blinking, stop mutating text
         deleting = true;
         setTimeout(tick, holdMs);
         return;
