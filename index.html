@@ -7,6 +7,29 @@
   <meta name="description" content="Portfolio of a .NET developer specializing in ASP.NET Core, SQL Server, and clean architecture.">
   <meta name="theme-color" content="#0b1120">
 
+  <!--
+    Content-Security-Policy: script-src has no 'unsafe-inline' — the one-time
+    anti-FOUC script lives in an external file (core/init-theme.js) instead of
+    an inline block specifically so this can stay strict. style-src needs
+    'unsafe-inline' because Bootstrap/our own markup use inline style="" attributes
+    in a few places (e.g. JS-rendered skeleton loaders); that's a far smaller
+    attack surface than allowing inline scripts.
+    connect-src allows the local dev API origin — update this (and
+    core/config.js's API_BASE_URL resolution) to your real API domain before
+    deploying anywhere but localhost.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: https:;
+    font-src 'self';
+    connect-src 'self' http://localhost:5116;
+    frame-ancestors 'none';
+    base-uri 'self';
+    form-action 'self';
+  ">
+
   <!-- Open Graph / SEO — overwritten at runtime from live site settings -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Portfolio">
@@ -16,30 +39,16 @@
 
   <link rel="icon" id="pf-favicon" href="/assets/images/favicon.png">
 
+  <!-- Warm the API connection before the first fetch call fires -->
+  <link rel="preconnect" href="http://localhost:5116">
+
   <link rel="stylesheet" href="/assets/css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="/assets/vendors/bootstrap-icons/bootstrap-icons.css">
   <link rel="stylesheet" href="/assets/css/app.css">
   <link rel="stylesheet" href="/assets/css/components.css">
 
   <!-- Anti-FOUC: apply stored theme/language before first paint -->
-  <script>
-  (function () {
-    try {
-      var lang = localStorage.getItem('pf.lang') || 'en';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      if (lang === 'ar' && !document.getElementById('pf-rtl-stylesheet')) {
-        var l = document.createElement('link');
-        l.id = 'pf-rtl-stylesheet'; l.rel = 'stylesheet'; l.href = '/assets/css/rtl.css';
-        document.head.appendChild(l);
-      }
-      var theme = localStorage.getItem('pf.theme') ||
-        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.setAttribute('data-bs-theme', theme);
-    } catch (e) { /* ignore */ }
-  })();
-  </script>
+  <script src="/assets/js/core/init-theme.js"></script>
 </head>
 <body>
   <a class="pf-skip-link" href="#main-content">Skip to content</a>
