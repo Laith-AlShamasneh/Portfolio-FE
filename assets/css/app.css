@@ -51,11 +51,16 @@
 }
 
 [data-theme="dark"] {
+  /* bg / bg-soft / surface used to sit within ~6 RGB units of each other
+     (contrast ratio ~1.05 against page bg), so cards, form fields, and icon
+     buttons all read as flat with no visible "raised" surface — only their
+     1px border gave any definition. Widened the ladder so surface actually
+     separates from the page. */
   --pf-bg: #0b1120;
-  --pf-bg-soft: #0f172a;
-  --pf-bg-elevated: #111a2e;
-  --pf-surface: #111a2e;
-  --pf-surface-glass: rgba(17, 26, 46, 0.6);
+  --pf-bg-soft: #0e1728;
+  --pf-bg-elevated: #1a2740;
+  --pf-surface: #16213a;
+  --pf-surface-glass: rgba(22, 33, 58, 0.6);
   --pf-border: rgba(255, 255, 255, 0.08);
   --pf-border-strong: rgba(255, 255, 255, 0.14);
   --pf-text: #eef1f8;
@@ -196,11 +201,23 @@ a:hover { color: var(--pf-accent-strong); }
   border: 1px solid var(--pf-border-strong);
   color: var(--pf-text);
   background: var(--pf-surface);
+  box-shadow: var(--pf-shadow-sm);
 }
 .pf-btn-icon:hover {
   color: var(--pf-text);
   border-color: var(--pf-accent);
   background: var(--pf-accent-soft);
+}
+/* --pf-surface is only a shade or two off the page/footer background in dark
+   mode, so a solid fill leaves these buttons looking flat and barely there.
+   A translucent white fill reads as a clear "raised" surface instead. */
+[data-theme="dark"] .pf-btn-icon {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+[data-theme="dark"] .pf-btn-icon:hover {
+  background: var(--pf-accent-soft);
+  border-color: var(--pf-accent);
 }
 
 /* --------------------------------------------------------------------------
