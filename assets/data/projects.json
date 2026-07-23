@@ -3,8 +3,14 @@
     "projectId": 1,
     "title": "MyMoney",
     "slug": "mymoney",
-    "shortDescription": "A personal finance API built with Clean Architecture, ASP.NET Core, and Dapper-backed stored procedures.",
-    "fullDescription": "Placeholder full description — replace with details on the architecture, key features (budgets, cash-flow forecasting, recurring transactions, goals), and technical highlights worth calling out to a recruiter.",
+    "shortDescription": {
+      "en": "A personal finance API built with Clean Architecture, ASP.NET Core, and Dapper-backed stored procedures.",
+      "ar": "واجهة برمجة تطبيقات لإدارة الأموال الشخصية مبنية بمعمارية نظيفة باستخدام ASP.NET Core وإجراءات SQL مخزّنة عبر Dapper."
+    },
+    "fullDescription": {
+      "en": "Placeholder full description — replace with details on the architecture, key features (budgets, cash-flow forecasting, recurring transactions, goals), and technical highlights worth calling out to a recruiter.",
+      "ar": "وصف تفصيلي مؤقت — استبدله بتفاصيل حول البنية المعمارية والميزات الأساسية (الموازنات، توقعات التدفق النقدي، المعاملات المتكررة، الأهداف) وأبرز الجوانب التقنية التي تستحق الذكر لصاحب العمل."
+    },
     "thumbnailUrl": "/assets/images/projects/mymoney-thumb.svg",
     "demoUrl": null,
     "repoUrl": "https://github.com/",
@@ -23,10 +29,16 @@
   },
   {
     "projectId": 2,
-    "title": "Portfolio Website",
+    "title": { "en": "Portfolio Website", "ar": "الموقع الشخصي" },
     "slug": "portfolio-website",
-    "shortDescription": "This site — a full-stack portfolio with a Clean Architecture .NET backend and a vanilla-JS, data-driven frontend.",
-    "fullDescription": "Placeholder full description — replace once the site is complete.",
+    "shortDescription": {
+      "en": "This site — a full-stack portfolio with a Clean Architecture .NET backend and a vanilla-JS, data-driven frontend.",
+      "ar": "هذا الموقع — بورتفوليو متكامل بخلفية .NET بمعمارية نظيفة وواجهة أمامية تفاعلية مبنية بـ JavaScript الخالص وتعتمد بالكامل على البيانات."
+    },
+    "fullDescription": {
+      "en": "Placeholder full description — replace once the site is complete.",
+      "ar": "وصف تفصيلي مؤقت — استبدله بعد اكتمال الموقع."
+    },
     "thumbnailUrl": "/assets/images/projects/portfolio-thumb.svg",
     "demoUrl": null,
     "repoUrl": "https://github.com/",

@@ -14,7 +14,9 @@
   },
   "about": {
     "eyebrow": "About Me",
-    "title": "Who I Am"
+    "title": "Who I Am",
+    "phoneLabel": "Phone",
+    "locationLabel": "Location"
   },
   "skills": {
     "eyebrow": "Skills",

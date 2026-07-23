@@ -1,7 +1,7 @@
 [
   {
     "skillCategoryId": 1,
-    "categoryName": "Backend",
+    "categoryName": { "en": "Backend", "ar": "الخلفية" },
     "skills": [
       { "skillId": 1, "name": "C# / .NET", "proficiencyPercent": 90, "iconClass": "bi-code-slash" },
       { "skillId": 2, "name": "ASP.NET Core", "proficiencyPercent": 85, "iconClass": "bi-server" },
@@ -10,7 +10,7 @@
   },
   {
     "skillCategoryId": 2,
-    "categoryName": "Database",
+    "categoryName": { "en": "Database", "ar": "قواعد البيانات" },
     "skills": [
       { "skillId": 4, "name": "SQL Server", "proficiencyPercent": 85, "iconClass": "bi-database" },
       { "skillId": 5, "name": "Dapper", "proficiencyPercent": 80, "iconClass": "bi-lightning" },
@@ -19,7 +19,7 @@
   },
   {
     "skillCategoryId": 3,
-    "categoryName": "Frontend",
+    "categoryName": { "en": "Frontend", "ar": "الواجهة الأمامية" },
     "skills": [
       { "skillId": 7, "name": "JavaScript (ES2025)", "proficiencyPercent": 75, "iconClass": "bi-filetype-js" },
       { "skillId": 8, "name": "Bootstrap", "proficiencyPercent": 80, "iconClass": "bi-bootstrap" }
@@ -27,7 +27,7 @@
   },
   {
     "skillCategoryId": 4,
-    "categoryName": "Tools",
+    "categoryName": { "en": "Tools", "ar": "الأدوات" },
     "skills": [
       { "skillId": 9, "name": "Git", "proficiencyPercent": 85, "iconClass": "bi-git" },
       { "skillId": 10, "name": "Docker", "proficiencyPercent": 65, "iconClass": "bi-box-seam" }

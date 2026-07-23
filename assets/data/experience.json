@@ -1,13 +1,16 @@
 [
   {
     "experienceId": 1,
-    "company": "Your Company",
-    "role": ".NET Developer",
-    "location": "Amman, Jordan",
+    "company": { "en": "Your Company", "ar": "شركتك" },
+    "role": { "en": ".NET Developer", "ar": "مطوّر .NET" },
+    "location": { "en": "Amman, Jordan", "ar": "عمّان، الأردن" },
     "startDate": "2024-07-01",
     "endDate": null,
     "isCurrent": true,
-    "description": "Placeholder description — replace with real responsibilities and measurable impact.",
+    "description": {
+      "en": "Placeholder description — replace with real responsibilities and measurable impact.",
+      "ar": "وصف مؤقت — استبدله بالمسؤوليات الفعلية والأثر الملموس الذي حققته."
+    },
     "companyLogoUrl": null
   }
 ]

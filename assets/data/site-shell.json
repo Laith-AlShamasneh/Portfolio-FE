@@ -1,31 +1,46 @@
 {
   "settings": {
     "siteName": "Laith Al-Shamasneh",
-    "tagline": ".NET Developer",
+    "tagline": { "en": ".NET Developer", "ar": "مطوّر .NET" },
     "logoUrl": "/assets/images/logo.svg",
     "faviconUrl": "/assets/images/favicon.svg",
-    "heroHeadline": "Hi, I'm Laith — a .NET Developer",
-    "heroSubheadline": "I build clean, secure, and performant backend systems with ASP.NET Core, SQL Server, and Dapper.",
+    "heroHeadline": { "en": "Hi, I'm Laith — a .NET Developer", "ar": "مرحبًا، أنا ليث — مطوّر .NET" },
+    "heroSubheadline": {
+      "en": "I build clean, secure, and performant backend systems with ASP.NET Core, SQL Server, and Dapper.",
+      "ar": "أبني أنظمة خلفية نظيفة وآمنة وعالية الأداء باستخدام ASP.NET Core وSQL Server وDapper."
+    },
     "heroImageUrl": "/assets/images/hero.svg",
-    "aboutText": "Placeholder about text — replace with a short bio covering your background, focus areas, and what you're looking for next.",
+    "aboutText": {
+      "en": "Placeholder about text — replace with a short bio covering your background, focus areas, and what you're looking for next.",
+      "ar": "نص تعريفي مؤقت — استبدله بنبذة قصيرة عن خلفيتك ومجالات تركيزك وما تبحث عنه لاحقًا."
+    },
     "resumeUrl": "/assets/files/resume.pdf",
     "contactEmail": "laithalshamasneh@hotmail.com",
     "contactPhone": "+000-000-0000",
-    "location": "Amman, Jordan",
-    "footerText": "Let's build something great together.",
-    "copyrightText": "© 2026 Laith Al-Shamasneh. All rights reserved.",
-    "metaDescription": "Portfolio of Laith Al-Shamasneh, a .NET developer specializing in ASP.NET Core, SQL Server, and clean architecture.",
-    "metaKeywords": ".NET developer, ASP.NET Core, SQL Server, Dapper, C#, backend engineer",
+    "location": { "en": "Amman, Jordan", "ar": "عمّان، الأردن" },
+    "footerText": { "en": "Let's build something great together.", "ar": "لنبنِ شيئًا رائعًا معًا." },
+    "copyrightText": {
+      "en": "© 2026 Laith Al-Shamasneh. All rights reserved.",
+      "ar": "© 2026 ليث الشمسنة. جميع الحقوق محفوظة."
+    },
+    "metaDescription": {
+      "en": "Portfolio of Laith Al-Shamasneh, a .NET developer specializing in ASP.NET Core, SQL Server, and clean architecture.",
+      "ar": "الموقع الشخصي لليث الشمسنة، مطوّر .NET متخصص في ASP.NET Core وSQL Server والعمارة النظيفة."
+    },
+    "metaKeywords": {
+      "en": ".NET developer, ASP.NET Core, SQL Server, Dapper, C#, backend engineer",
+      "ar": "مطوّر .NET, ASP.NET Core, SQL Server, Dapper, C#, مهندس خلفية"
+    },
     "ogImageUrl": "/assets/images/og-image.png"
   },
   "navigation": [
-    { "label": "Home", "targetSection": "#hero", "externalUrl": null },
-    { "label": "About", "targetSection": "#about", "externalUrl": null },
-    { "label": "Skills", "targetSection": "#skills", "externalUrl": null },
-    { "label": "Projects", "targetSection": "#projects", "externalUrl": null },
-    { "label": "Experience", "targetSection": "#experience", "externalUrl": null },
-    { "label": "Education", "targetSection": "#education", "externalUrl": null },
-    { "label": "Contact", "targetSection": "#contact", "externalUrl": null }
+    { "label": { "en": "Home", "ar": "الرئيسية" }, "targetSection": "#hero", "externalUrl": null },
+    { "label": { "en": "About", "ar": "نبذة عني" }, "targetSection": "#about", "externalUrl": null },
+    { "label": { "en": "Skills", "ar": "المهارات" }, "targetSection": "#skills", "externalUrl": null },
+    { "label": { "en": "Projects", "ar": "المشاريع" }, "targetSection": "#projects", "externalUrl": null },
+    { "label": { "en": "Experience", "ar": "الخبرات" }, "targetSection": "#experience", "externalUrl": null },
+    { "label": { "en": "Education", "ar": "التعليم" }, "targetSection": "#education", "externalUrl": null },
+    { "label": { "en": "Contact", "ar": "تواصل" }, "targetSection": "#contact", "externalUrl": null }
   ],
   "socialLinks": [
     { "platform": "GitHub", "iconClass": "bi-github", "url": "https://github.com/" },

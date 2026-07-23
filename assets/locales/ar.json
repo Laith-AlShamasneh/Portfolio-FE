@@ -14,7 +14,9 @@
   },
   "about": {
     "eyebrow": "نبذة عني",
-    "title": "من أنا"
+    "title": "من أنا",
+    "phoneLabel": "الهاتف",
+    "locationLabel": "الموقع"
   },
   "skills": {
     "eyebrow": "المهارات",

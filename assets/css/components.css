@@ -4,18 +4,22 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Bidi isolation for dynamic (DB-sourced) text
-   All content from the API is currently English/Latin script (the schema has
-   no bilingual columns yet — see README). Rendered inside the Arabic/RTL page
-   without isolation, the browser's bidi algorithm reorders leading punctuation
-   in these strings (e.g. ".NET Developer" visually becomes "NET Developer.").
-   unicode-bidi: plaintext lets each element's own text determine its
-   direction from its first strong character, independent of the surrounding
-   RTL flow, while still letting the block itself sit in the RTL layout.
+   Bidi isolation for dynamic (JSON-sourced) text
+   Most content is now bilingual (assets/data/*.json), but plenty of it stays
+   Latin script on purpose even in Arabic mode — technology/brand names
+   (.NET, ASP.NET Core, GitHub), emails, phone numbers. Rendered inside the
+   Arabic/RTL page without isolation, the browser's bidi algorithm reorders
+   leading punctuation in these strings (e.g. ".NET Developer" visually
+   becomes "NET Developer."). unicode-bidi: plaintext lets each element's own
+   text determine its direction from its first strong character, independent
+   of the surrounding RTL flow, while still letting the block itself sit in
+   the RTL layout. Harmless to apply to elements that end up holding Arabic
+   text too — plaintext just detects RTL from the Arabic first character.
    -------------------------------------------------------------------------- */
 .pf-hero-title,
 .pf-hero-subtitle,
 #pf-about-text,
+#pf-about-email,
 .pf-skill-category-title,
 .pf-skill-header span:first-child,
 .pf-project-title,
@@ -25,12 +29,23 @@
 .pf-nav-link,
 #pf-nav-sitename,
 #pf-footer-sitename,
+#pf-footer-copyright,
 .pf-timeline-title,
 .pf-timeline-sub,
 .pf-timeline-item .pf-text-muted,
 .pf-cert-name,
 .pf-cert-issuer {
   unicode-bidi: plaintext;
+}
+
+/* Phone numbers have no "strong" bidi character (just digits/symbols), so
+   unicode-bidi: plaintext has nothing to auto-detect direction from and
+   falls back to the ambient RTL context — reordering "+000-000-0000" into
+   "000-000-0000+". Force LTR explicitly instead; a phone number is always
+   read left-to-right regardless of the page language. */
+#pf-about-phone {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* --------------------------------------------------------------------------

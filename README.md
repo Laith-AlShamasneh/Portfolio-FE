@@ -55,6 +55,15 @@ All content lives in `assets/data/*.json`:
 Edit the JSON directly and reload — no build step, no deploy pipeline beyond
 pushing the static files.
 
+### Bilingual fields
+
+Any text field that should be translated is an object instead of a plain
+string: `{ "en": "...", "ar": "..." }`. `pages/home.js`'s `pickText()` picks
+the right one for the current UI language (falling back to `en` if a
+translation is missing). Proper nouns that shouldn't be translated — project
+brand names, technology names, emails, phone numbers, image URLs — stay
+plain strings; `pickText()` returns those as-is regardless of language.
+
 ## Contact form
 
 The contact form posts directly to [Web3Forms](https://web3forms.com), a free
@@ -89,8 +98,7 @@ assets/
   js/services/    one file per content area (projects, skills, site, contact, ...)
   js/components/  toast, scroll-reveal, typed text, navbar behavior
   js/pages/       home.js — orchestrates the whole page
-  locales/        en.json / ar.json — static UI chrome only (nav labels, buttons,
-                   form text). Dynamic content from assets/data/*.json displays in
-                   whichever language it was entered in — it isn't translated per
-                   the current UI language.
+  locales/        en.json / ar.json — static UI chrome (nav labels, buttons, form
+                   text, validation messages). Content fields in assets/data/*.json
+                   are bilingual too — see "Bilingual fields" above.
 ```

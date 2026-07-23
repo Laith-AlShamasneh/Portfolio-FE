@@ -28,6 +28,20 @@ import { submitContactMessage, ContactSubmitError } from '../services/contact-se
 
 const SOCIAL_ICON_FALLBACK = 'bi-link-45deg';
 
+/**
+ * Content fields from assets/data/*.json are either a plain string (proper
+ * nouns like project brand names, which don't get translated) or a
+ * `{ en, ar }` object. This picks the right one for the current language,
+ * falling back to English if a translation is missing.
+ * @param {string|{en?:string, ar?:string}|null|undefined} field
+ * @param {string} [lang]
+ */
+function pickText(field, lang = getLanguage()) {
+  if (field == null) return '';
+  if (typeof field === 'string') return field;
+  return field[lang] ?? field.en ?? '';
+}
+
 async function main() {
   await initI18n();
   document.documentElement.classList.remove('pf-init');
@@ -66,8 +80,17 @@ function initLanguageToggle() {
     const next = getLanguage() === 'ar' ? 'en' : 'ar';
     const { setLanguage } = await import('../core/i18n.js');
     await setLanguage(next);
-    // Re-render date-formatted / translated dynamic content in the new language.
-    await Promise.allSettled([loadExperience(), loadEducation(), loadCertificates(), loadProjectsSection()]);
+    // Re-render every section sourced from bilingual JSON in the new language.
+    // loadJson() already cached the underlying fetch, so these are all
+    // free re-renders, not new network calls.
+    await Promise.allSettled([
+      loadSiteShell(),
+      loadSkills(),
+      loadExperience(),
+      loadEducation(),
+      loadCertificates(),
+      loadProjectsSection(),
+    ]);
   });
 }
 
@@ -111,7 +134,7 @@ function renderNav(items) {
     const extraAttrs = isExternal ? ' target="_blank" rel="noopener"' : '';
     return `
       <li class="nav-item">
-        <a class="pf-nav-link" href="${href}"${extraAttrs}>${escapeHtml(item.label)}</a>
+        <a class="pf-nav-link" href="${href}"${extraAttrs}>${escapeHtml(pickText(item.label))}</a>
       </li>`;
   }).join('');
 }
@@ -149,7 +172,7 @@ function renderBranding(settings) {
 
   const copyright = document.getElementById('pf-footer-copyright');
   if (copyright && settings.copyrightText) {
-    copyright.textContent = settings.copyrightText;
+    copyright.textContent = pickText(settings.copyrightText);
   }
 }
 
@@ -157,12 +180,13 @@ function renderHero(settings) {
   if (!settings) return;
 
   const headlineEl = document.getElementById('pf-hero-headline');
-  if (headlineEl && settings.heroHeadline) {
-    initTypedText(headlineEl, [settings.heroHeadline], { typeSpeed: 38 });
+  const headline = pickText(settings.heroHeadline);
+  if (headlineEl && headline) {
+    initTypedText(headlineEl, [headline], { typeSpeed: 38 });
   }
 
   const subEl = document.getElementById('pf-hero-subheadline');
-  if (subEl) subEl.textContent = settings.heroSubheadline || '';
+  if (subEl) subEl.textContent = pickText(settings.heroSubheadline);
 
   const imgEl = document.getElementById('pf-hero-image');
   if (imgEl && settings.heroImageUrl) {
@@ -185,7 +209,7 @@ function renderAbout(settings) {
   if (!settings) return;
 
   const aboutText = document.getElementById('pf-about-text');
-  if (aboutText) aboutText.textContent = settings.aboutText || '';
+  if (aboutText) aboutText.textContent = pickText(settings.aboutText);
 
   const email = document.getElementById('pf-about-email');
   if (email) email.textContent = settings.contactEmail || '—';
@@ -194,24 +218,26 @@ function renderAbout(settings) {
   if (phone) phone.textContent = settings.contactPhone || '—';
 
   const location = document.getElementById('pf-about-location');
-  if (location) location.textContent = settings.location || '—';
+  if (location) location.textContent = pickText(settings.location) || '—';
 }
 
 function renderSeoMeta(settings) {
   if (!settings) return;
 
-  if (settings.metaDescription) {
-    document.querySelector('meta[name="description"]')?.setAttribute('content', settings.metaDescription);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', settings.metaDescription);
+  const metaDescription = pickText(settings.metaDescription);
+  if (metaDescription) {
+    document.querySelector('meta[name="description"]')?.setAttribute('content', metaDescription);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', metaDescription);
   }
-  if (settings.metaKeywords) {
+  const metaKeywords = pickText(settings.metaKeywords);
+  if (metaKeywords) {
     let keywordsTag = document.querySelector('meta[name="keywords"]');
     if (!keywordsTag) {
       keywordsTag = document.createElement('meta');
       keywordsTag.name = 'keywords';
       document.head.appendChild(keywordsTag);
     }
-    keywordsTag.setAttribute('content', settings.metaKeywords);
+    keywordsTag.setAttribute('content', metaKeywords);
   }
   if (settings.siteName) {
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', settings.siteName);
@@ -241,7 +267,7 @@ async function loadSkills() {
     grid.innerHTML = categories.map((cat, i) => `
       <div class="col-md-6 col-lg-3" data-reveal="fade" data-reveal-delay="${i * 80}">
         <div class="pf-card p-4 h-100">
-          <h3 class="pf-skill-category-title">${escapeHtml(cat.categoryName)}</h3>
+          <h3 class="pf-skill-category-title">${escapeHtml(pickText(cat.categoryName))}</h3>
           ${cat.skills.map((skill) => `
             <div class="pf-skill-item">
               <div class="pf-skill-header">
@@ -337,9 +363,11 @@ function renderProjects(container, projects) {
 
   container.innerHTML = projects.map((project, i) => {
     const statusLabel = escapeHtml(t(STATUS_LABEL_KEYS[project.statusId] || 'projects.statusCompleted'));
+    const title = pickText(project.title);
+    const shortDescription = pickText(project.shortDescription);
 
     const thumb = project.thumbnailUrl
-      ? `<img src="${escapeHtml(project.thumbnailUrl)}" alt="${escapeHtml(project.title)}" loading="lazy">`
+      ? `<img src="${escapeHtml(project.thumbnailUrl)}" alt="${escapeHtml(title)}" loading="lazy">`
       : '';
 
     const techTags = (project.technologies || [])
@@ -364,8 +392,8 @@ function renderProjects(container, projects) {
             <span class="pf-project-badge">${statusLabel}</span>
           </div>
           <div class="pf-project-body">
-            <h3 class="pf-project-title">${escapeHtml(project.title)}</h3>
-            <p class="pf-project-desc">${escapeHtml(project.shortDescription)}</p>
+            <h3 class="pf-project-title">${escapeHtml(title)}</h3>
+            <p class="pf-project-desc">${escapeHtml(shortDescription)}</p>
             <div class="d-flex flex-wrap gap-2 mt-3">${techTags}</div>
             <div class="pf-project-links">${demoLink}${codeLink}</div>
           </div>
@@ -387,15 +415,15 @@ async function loadExperience() {
 
     el.innerHTML = (items || []).map((item) => {
       const period = `${escapeHtml(formatMonthYear(item.startDate, lang))} — ${item.isCurrent ? escapeHtml(t('experience.current')) : escapeHtml(formatMonthYear(item.endDate, lang))}`;
-      const location = item.location ? ` &middot; ${escapeHtml(item.location)}` : '';
-      const description = item.description ? `<p class="pf-text-muted mb-0">${escapeHtml(item.description)}</p>` : '';
+      const location = item.location ? ` &middot; ${escapeHtml(pickText(item.location, lang))}` : '';
+      const description = item.description ? `<p class="pf-text-muted mb-0">${escapeHtml(pickText(item.description, lang))}</p>` : '';
 
       return `
         <div class="pf-timeline-item${item.isCurrent ? ' is-current' : ''}" data-reveal="fade">
           <span class="pf-timeline-dot"></span>
           <div class="pf-timeline-period">${period}</div>
-          <h3 class="pf-timeline-title">${escapeHtml(item.role)}</h3>
-          <p class="pf-timeline-sub">${escapeHtml(item.company)}${location}</p>
+          <h3 class="pf-timeline-title">${escapeHtml(pickText(item.role, lang))}</h3>
+          <p class="pf-timeline-sub">${escapeHtml(pickText(item.company, lang))}${location}</p>
           ${description}
         </div>`;
     }).join('');
@@ -415,15 +443,15 @@ async function loadEducation() {
 
     el.innerHTML = (items || []).map((item) => {
       const period = `${escapeHtml(formatMonthYear(item.startDate, lang))} — ${item.endDate ? escapeHtml(formatMonthYear(item.endDate, lang)) : escapeHtml(t('experience.current'))}`;
-      const field = item.fieldOfStudy ? ` &middot; ${escapeHtml(item.fieldOfStudy)}` : '';
-      const description = item.description ? `<p class="pf-text-muted mb-0">${escapeHtml(item.description)}</p>` : '';
+      const field = item.fieldOfStudy ? ` &middot; ${escapeHtml(pickText(item.fieldOfStudy, lang))}` : '';
+      const description = item.description ? `<p class="pf-text-muted mb-0">${escapeHtml(pickText(item.description, lang))}</p>` : '';
 
       return `
         <div class="pf-timeline-item" data-reveal="fade">
           <span class="pf-timeline-dot"></span>
           <div class="pf-timeline-period">${period}</div>
-          <h3 class="pf-timeline-title">${escapeHtml(item.degree)}</h3>
-          <p class="pf-timeline-sub">${escapeHtml(item.institution)}${field}</p>
+          <h3 class="pf-timeline-title">${escapeHtml(pickText(item.degree, lang))}</h3>
+          <p class="pf-timeline-sub">${escapeHtml(pickText(item.institution, lang))}${field}</p>
           ${description}
         </div>`;
     }).join('');
@@ -457,8 +485,8 @@ async function loadCertificates() {
           <div class="pf-card pf-card-hover pf-cert-card">
             <span class="pf-cert-icon"><i class="bi bi-patch-check"></i></span>
             <div>
-              <div class="pf-cert-name">${escapeHtml(cert.name)}</div>
-              <div class="pf-cert-issuer">${escapeHtml(cert.issuer)}</div>
+              <div class="pf-cert-name">${escapeHtml(pickText(cert.name, lang))}</div>
+              <div class="pf-cert-issuer">${escapeHtml(pickText(cert.issuer, lang))}</div>
               <div class="pf-cert-date">${escapeHtml(formatFullDate(cert.issueDate, lang))}</div>
               ${credentialLink}
             </div>
