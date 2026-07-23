@@ -1,0 +1,13 @@
+[
+  {
+    "experienceId": 1,
+    "company": "Your Company",
+    "role": ".NET Developer",
+    "location": "Amman, Jordan",
+    "startDate": "2024-07-01",
+    "endDate": null,
+    "isCurrent": true,
+    "description": "Placeholder description — replace with real responsibilities and measurable impact.",
+    "companyLogoUrl": null
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "settings": {
+    "siteName": "Laith Al-Shamasneh",
+    "tagline": ".NET Developer",
+    "logoUrl": "/assets/images/logo.svg",
+    "faviconUrl": "/assets/images/favicon.svg",
+    "heroHeadline": "Hi, I'm Laith — a .NET Developer",
+    "heroSubheadline": "I build clean, secure, and performant backend systems with ASP.NET Core, SQL Server, and Dapper.",
+    "heroImageUrl": "/assets/images/hero.svg",
+    "aboutText": "Placeholder about text — replace with a short bio covering your background, focus areas, and what you're looking for next.",
+    "resumeUrl": "/assets/files/resume.pdf",
+    "contactEmail": "laithalshamasneh@hotmail.com",
+    "contactPhone": "+000-000-0000",
+    "location": "Amman, Jordan",
+    "footerText": "Let's build something great together.",
+    "copyrightText": "© 2026 Laith Al-Shamasneh. All rights reserved.",
+    "metaDescription": "Portfolio of Laith Al-Shamasneh, a .NET developer specializing in ASP.NET Core, SQL Server, and clean architecture.",
+    "metaKeywords": ".NET developer, ASP.NET Core, SQL Server, Dapper, C#, backend engineer",
+    "ogImageUrl": "/assets/images/og-image.png"
+  },
+  "navigation": [
+    { "label": "Home", "targetSection": "#hero", "externalUrl": null },
+    { "label": "About", "targetSection": "#about", "externalUrl": null },
+    { "label": "Skills", "targetSection": "#skills", "externalUrl": null },
+    { "label": "Projects", "targetSection": "#projects", "externalUrl": null },
+    { "label": "Experience", "targetSection": "#experience", "externalUrl": null },
+    { "label": "Education", "targetSection": "#education", "externalUrl": null },
+    { "label": "Contact", "targetSection": "#contact", "externalUrl": null }
+  ],
+  "socialLinks": [
+    { "platform": "GitHub", "iconClass": "bi-github", "url": "https://github.com/" },
+    { "platform": "LinkedIn", "iconClass": "bi-linkedin", "url": "https://linkedin.com/in/" },
+    { "platform": "Email", "iconClass": "bi-envelope", "url": "mailto:laithalshamasneh@hotmail.com" }
+  ]
+}

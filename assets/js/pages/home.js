@@ -12,8 +12,6 @@ import { initI18n, t, getLanguage } from '../core/i18n.js';
 import { initThemeToggle } from '../core/theme.js';
 import { escapeHtml } from '../core/html.js';
 import { formatMonthYear, formatFullDate } from '../core/date.js';
-import { ApiError } from '../core/api.js';
-import { Config } from '../core/config.js';
 
 import { showToast } from '../components/toast.js';
 import { initScrollReveal, initCounters, initSkillBars } from '../components/scroll-reveal.js';
@@ -26,7 +24,7 @@ import { getProjects, getTechnologies } from '../services/projects-service.js';
 import { getEducation } from '../services/education-service.js';
 import { getExperience } from '../services/experience-service.js';
 import { getCertificates } from '../services/certificates-service.js';
-import { submitContactMessage } from '../services/contact-service.js';
+import { submitContactMessage, ContactSubmitError } from '../services/contact-service.js';
 
 const SOCIAL_ICON_FALLBACK = 'bi-link-45deg';
 
@@ -475,7 +473,14 @@ async function loadCertificates() {
 
 /* ----------------------------------------------------------------------------
    Contact form
+   There's no backend anymore, so client-side validation is no longer a UX
+   nicety layered on top of server-side enforcement — it's the only
+   validation. Rules mirror what the old API validated: name/message
+   required, email format checked, and the same max lengths as the (now
+   retired) database columns.
    ---------------------------------------------------------------------------- */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function initContactForm() {
   const form = document.getElementById('pf-contact-form');
   if (!form) return;
@@ -494,24 +499,20 @@ function initContactForm() {
       message: form.message.value.trim(),
     };
 
+    const errors = validateContactForm(payload);
+    if (Object.keys(errors).length > 0) {
+      showFormErrors(form, errors);
+      return;
+    }
+
     setSubmitting(true);
     try {
       await submitContactMessage(payload);
       showToast(t('contact.successTitle'), 'success');
       form.reset();
     } catch (err) {
-      if (err instanceof ApiError) {
-        if (err.code === Config.RESPONSE_CODES.TOO_MANY_REQUESTS) {
-          showToast(t('contact.rateLimited'), 'error');
-        } else if (err.errors?.length) {
-          showFormErrors(form, err.errors);
-          showToast(err.message || t('contact.genericError'), 'error');
-        } else {
-          showToast(err.message || t('contact.genericError'), 'error');
-        }
-      } else {
-        showToast(t('contact.genericError'), 'error');
-      }
+      const message = err instanceof ContactSubmitError ? err.message : null;
+      showToast(message || t('contact.genericError'), 'error');
     } finally {
       setSubmitting(false);
     }
@@ -524,6 +525,24 @@ function initContactForm() {
   }
 }
 
+/** @returns {Record<string, string>} field name -> translated error message */
+function validateContactForm({ name, email, subject, message }) {
+  const errors = {};
+
+  if (!name) errors.name = t('contact.errors.nameRequired');
+  else if (name.length > 150) errors.name = t('contact.errors.nameTooLong');
+
+  if (!email) errors.email = t('contact.errors.emailRequired');
+  else if (!EMAIL_PATTERN.test(email)) errors.email = t('contact.errors.emailInvalid');
+
+  if (subject && subject.length > 200) errors.subject = t('contact.errors.subjectTooLong');
+
+  if (!message) errors.message = t('contact.errors.messageRequired');
+  else if (message.length > 2000) errors.message = t('contact.errors.messageTooLong');
+
+  return errors;
+}
+
 function clearFormErrors(form) {
   form.querySelectorAll('.pf-form-error').forEach((el) => {
     el.textContent = '';
@@ -532,17 +551,9 @@ function clearFormErrors(form) {
   form.querySelectorAll('.pf-form-control').forEach((el) => el.classList.remove('is-invalid'));
 }
 
-/** Best-effort: the backend returns one flat error list, so surface each
- *  message under the field it most likely belongs to (matched by keyword)
- *  and fall back to a generic toast for anything unmatched. */
+/** @param {Record<string, string>} errors field name -> message */
 function showFormErrors(form, errors) {
-  const fields = ['name', 'email', 'subject', 'message'];
-
-  errors.forEach((message) => {
-    const lower = message.toLowerCase();
-    const field = fields.find((f) => lower.includes(f));
-    if (!field) return;
-
+  Object.entries(errors).forEach(([field, message]) => {
     const input = form.querySelector(`[name="${field}"]`);
     const errorEl = form.querySelector(`[data-error-for="${field}"]`);
     if (input) input.classList.add('is-invalid');

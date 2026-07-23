@@ -1,7 +1,6 @@
-import { post } from '../core/api.js';
-import { Config } from '../core/config.js';
+import { loadJson } from '../core/data.js';
 
-/** Fetches skills grouped by category. */
+/** Loads skills grouped by category from the static data file. */
 export function getSkills() {
-  return post(Config.API.SKILLS.LIST);
+  return loadJson('/assets/data/skills.json');
 }

@@ -14,9 +14,9 @@
     'unsafe-inline' because Bootstrap/our own markup use inline style="" attributes
     in a few places (e.g. JS-rendered skeleton loaders); that's a far smaller
     attack surface than allowing inline scripts.
-    connect-src allows the local dev API origin — update this (and
-    core/config.js's API_BASE_URL resolution) to your real API domain before
-    deploying anywhere but localhost.
+    This is a fully static site: all content comes from same-origin
+    /assets/data/*.json (covered by connect-src 'self'), and the only
+    cross-origin call is the contact form posting to Web3Forms.
   -->
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
@@ -24,7 +24,7 @@
     style-src 'self' 'unsafe-inline';
     img-src 'self' data: https:;
     font-src 'self';
-    connect-src 'self' http://localhost:5116;
+    connect-src 'self' https://api.web3forms.com;
     frame-ancestors 'none';
     base-uri 'self';
     form-action 'self';
@@ -37,10 +37,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="/">
 
-  <link rel="icon" id="pf-favicon" href="/assets/images/favicon.png">
+  <link rel="icon" id="pf-favicon" href="/assets/images/favicon.svg" type="image/svg+xml">
 
-  <!-- Warm the API connection before the first fetch call fires -->
-  <link rel="preconnect" href="http://localhost:5116">
+  <!-- Warm the connection to the contact-form service before it's needed -->
+  <link rel="preconnect" href="https://api.web3forms.com">
 
   <link rel="stylesheet" href="/assets/css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="/assets/vendors/bootstrap-icons/bootstrap-icons.css">
@@ -113,7 +113,7 @@
           </div>
           <div class="col-lg-5" data-reveal="scale" data-reveal-delay="150">
             <div class="pf-hero-portrait">
-              <img id="pf-hero-image" src="/assets/images/hero.png" alt="">
+              <img id="pf-hero-image" src="/assets/images/hero.svg" alt="">
             </div>
           </div>
         </div>

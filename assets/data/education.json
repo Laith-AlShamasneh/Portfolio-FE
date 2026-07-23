@@ -1,0 +1,12 @@
+[
+  {
+    "educationId": 1,
+    "institution": "Your University",
+    "degree": "B.Sc. in Computer Science",
+    "fieldOfStudy": "Software Engineering",
+    "startDate": "2020-09-01",
+    "endDate": "2024-06-01",
+    "description": "Placeholder description — replace with relevant coursework, honors, or projects.",
+    "logoUrl": null
+  }
+]

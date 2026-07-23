@@ -1,6 +1,5 @@
-import { post } from '../core/api.js';
-import { Config } from '../core/config.js';
+import { loadJson } from '../core/data.js';
 
 export function getExperience() {
-  return post(Config.API.EXPERIENCE.LIST);
+  return loadJson('/assets/data/experience.json');
 }

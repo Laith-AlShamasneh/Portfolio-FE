@@ -1,7 +1,14 @@
 # Portfolio-FE
 
-Vanilla HTML/CSS/JS frontend for the Portfolio site. ES modules, no build step,
-no framework — see `assets/js/core/` for the shared request/i18n/theme layer.
+Vanilla HTML/CSS/JS portfolio site. ES modules, no build step, no framework,
+**no backend** — a fully static site that reads its content from
+`/assets/data/*.json` and costs nothing to host.
+
+> A .NET/SQL Server backend for this same content exists as a separate
+> project (`../../.NET-Projects/Portfolio`) and is kept around purely to
+> demonstrate full-stack work — the live site doesn't call it. If you ever
+> want to go back to a dynamic backend, the service files under
+> `assets/js/services/` are where that swap would happen.
 
 ## Running locally
 
@@ -27,45 +34,63 @@ via a file path — use the URL).
 
 ### Option B — VS Code "Live Server" extension
 
-Right-click `index.html` → *Open with Live Server*. Set its port to `5500` in
-the extension settings if it defaults to something else (see CORS note below).
+Right-click `index.html` → *Open with Live Server*.
 
-## Backend
+That's it — no backend, no database, no CORS configuration to keep in sync.
 
-The site expects the Portfolio API at `http://localhost:5116` (its default
-`dotnet run` port — see `../../.NET-Projects/Portfolio/WebApi/Properties/launchSettings.json`).
-Start it before loading the site:
+## Editing content
 
-```
-cd ../../.NET-Projects/Portfolio/WebApi
-dotnet run
-```
+All content lives in `assets/data/*.json`:
 
-### CORS
+| File | Renders in |
+|---|---|
+| `site-shell.json` | Nav menu, hero, about, footer, social links, SEO meta |
+| `skills.json` | Skills section (grouped by category) |
+| `projects.json` | Projects grid (each entry embeds its own tech tags + gallery images) |
+| `technologies.json` | The filter chips above the projects grid |
+| `education.json` | Education timeline |
+| `experience.json` | Work experience timeline |
+| `certificates.json` | Certificates grid (currently empty — add entries as you earn them) |
 
-The backend's `Cors:AllowedOrigins` (in `appsettings.json` /
-`appsettings.Development.json`) currently allows `http://localhost:5500`,
-`http://127.0.0.1:5500`, `http://localhost:3000`, and `http://localhost:8080`.
-If you serve this site on a different port, add it there too or requests will
-fail with a CORS error in the console.
+Edit the JSON directly and reload — no build step, no deploy pipeline beyond
+pushing the static files.
 
-### Different API URL (e.g. a deployed backend)
+## Contact form
 
-Copy `assets/js/core/env.example.js` to `assets/js/core/env.js` (gitignored)
-and set `window.PF_API_BASE_URL` there. Load it as a classic `<script>` in
-`index.html` **before** the `pages/home.js` module script.
+The contact form posts directly to [Web3Forms](https://web3forms.com), a free
+form-backend service built for exactly this (no server of your own required,
+generous free tier, the access key is meant to be public/client-side).
+
+**Before deploying:**
+1. Create a free account at https://web3forms.com and grab your Access Key.
+2. Paste it into `assets/js/core/config.js` → `Config.CONTACT_FORM.ACCESS_KEY`
+   (it currently holds a placeholder and submissions will fail until you do).
+
+## Deploying (free static hosts)
+
+Any static host works — push this folder as-is. A few free options:
+- **GitHub Pages** — serve straight from the repo, custom domain supported.
+- **Netlify** / **Vercel** — drag-and-drop or Git-connected deploys, free tier.
+- **Cloudflare Pages** — same idea, generous free tier.
+
+No environment variables or server config needed beyond the Web3Forms key
+above (which lives in the committed JS, not a secret store — that's by
+design for this service).
 
 ## Project structure
 
 ```
 assets/
+  data/           site-shell.json, skills.json, projects.json, technologies.json,
+                  education.json, experience.json, certificates.json
   css/            app.css (design tokens + base), components.css (sections), rtl.css
-  js/core/        api.js, i18n.js, theme.js, config.js, date.js, html.js (escaping)
-  js/services/    one file per backend feature (projects, skills, site, ...)
+  js/core/        data.js (static JSON loader + cache), i18n.js, theme.js,
+                  config.js, date.js, html.js (escaping)
+  js/services/    one file per content area (projects, skills, site, contact, ...)
   js/components/  toast, scroll-reveal, typed text, navbar behavior
   js/pages/       home.js — orchestrates the whole page
   locales/        en.json / ar.json — static UI chrome only (nav labels, buttons,
-                   form text). Dynamic content from the database displays in
-                   whichever language it was entered in; the schema doesn't
-                   carry bilingual columns.
+                   form text). Dynamic content from assets/data/*.json displays in
+                   whichever language it was entered in — it isn't translated per
+                   the current UI language.
 ```

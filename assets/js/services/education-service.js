@@ -1,6 +1,5 @@
-import { post } from '../core/api.js';
-import { Config } from '../core/config.js';
+import { loadJson } from '../core/data.js';
 
 export function getEducation() {
-  return post(Config.API.EDUCATION.LIST);
+  return loadJson('/assets/data/education.json');
 }

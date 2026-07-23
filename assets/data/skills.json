@@ -1,0 +1,36 @@
+[
+  {
+    "skillCategoryId": 1,
+    "categoryName": "Backend",
+    "skills": [
+      { "skillId": 1, "name": "C# / .NET", "proficiencyPercent": 90, "iconClass": "bi-code-slash" },
+      { "skillId": 2, "name": "ASP.NET Core", "proficiencyPercent": 85, "iconClass": "bi-server" },
+      { "skillId": 3, "name": "Clean Architecture", "proficiencyPercent": 80, "iconClass": "bi-diagram-3" }
+    ]
+  },
+  {
+    "skillCategoryId": 2,
+    "categoryName": "Database",
+    "skills": [
+      { "skillId": 4, "name": "SQL Server", "proficiencyPercent": 85, "iconClass": "bi-database" },
+      { "skillId": 5, "name": "Dapper", "proficiencyPercent": 80, "iconClass": "bi-lightning" },
+      { "skillId": 6, "name": "T-SQL / Stored Procs", "proficiencyPercent": 80, "iconClass": "bi-table" }
+    ]
+  },
+  {
+    "skillCategoryId": 3,
+    "categoryName": "Frontend",
+    "skills": [
+      { "skillId": 7, "name": "JavaScript (ES2025)", "proficiencyPercent": 75, "iconClass": "bi-filetype-js" },
+      { "skillId": 8, "name": "Bootstrap", "proficiencyPercent": 80, "iconClass": "bi-bootstrap" }
+    ]
+  },
+  {
+    "skillCategoryId": 4,
+    "categoryName": "Tools",
+    "skills": [
+      { "skillId": 9, "name": "Git", "proficiencyPercent": 85, "iconClass": "bi-git" },
+      { "skillId": 10, "name": "Docker", "proficiencyPercent": 65, "iconClass": "bi-box-seam" }
+    ]
+  }
+]
