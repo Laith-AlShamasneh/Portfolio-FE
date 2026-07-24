@@ -203,6 +203,15 @@ a:hover { color: var(--pf-accent-strong); }
   background: var(--pf-surface);
   box-shadow: var(--pf-shadow-sm);
 }
+/* Bootstrap Icons glyphs vary a lot in visual weight at a fixed size — thin
+   outline icons (envelope) and intricate silhouettes (the GitHub octocat)
+   read as faint next to a bold solid mark like LinkedIn's, even though the
+   color is identical. Sizing the glyph up compensates; pair with the
+   *-fill icon variant where one exists (see site-shell.json) for anything
+   that still looks thin at this size. */
+.pf-btn-icon i {
+  font-size: 1.15rem;
+}
 .pf-btn-icon:hover {
   color: var(--pf-text);
   border-color: var(--pf-accent);

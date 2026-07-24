@@ -45,6 +45,6 @@
   "socialLinks": [
     { "platform": "GitHub", "iconClass": "bi-github", "url": "https://github.com/" },
     { "platform": "LinkedIn", "iconClass": "bi-linkedin", "url": "https://linkedin.com/in/" },
-    { "platform": "Email", "iconClass": "bi-envelope", "url": "mailto:laithalshamasneh@hotmail.com" }
+    { "platform": "Email", "iconClass": "bi-envelope-fill", "url": "mailto:laithalshamasneh@hotmail.com" }
   ]
 }
