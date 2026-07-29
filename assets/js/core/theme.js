@@ -1,41 +1,32 @@
 /**
- * core/theme.js — Portfolio
- * Dark/light theme toggle. The inline <head> script in every page sets the
- * initial `data-theme`/`data-bs-theme` attributes synchronously (no flash);
- * this module wires up the toggle button and persists the choice.
+ * theme.js — light/dark switching.
+ * boot.js sets the initial value before paint; this only handles user toggles
+ * and keeps the OS preference in sync when the user hasn't chosen explicitly.
  */
 
-import { Config } from './config.js';
+import { STORAGE_KEYS } from './config.js';
 
-export function getTheme() {
-  return document.documentElement.getAttribute('data-theme') || 'light';
+const root = document.documentElement;
+
+export const getTheme = () => root.getAttribute('data-theme') || 'light';
+
+export function setTheme(theme, { persist = true } = {}) {
+  root.setAttribute('data-theme', theme);
+  if (persist) {
+    try { localStorage.setItem(STORAGE_KEYS.THEME, theme); } catch { /* private mode */ }
+  }
 }
 
-export function setTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  document.documentElement.setAttribute('data-bs-theme', theme);
-  try {
-    localStorage.setItem(Config.STORAGE_KEYS.THEME, theme);
-  } catch { /* ignore */ }
-  document.dispatchEvent(new CustomEvent('pf:theme-changed', { detail: { theme } }));
-}
-
-export function toggleTheme() {
-  setTheme(getTheme() === 'dark' ? 'light' : 'dark');
-}
-
-/** Wires up every [data-theme-toggle] button on the page. */
-export function initThemeToggle() {
-  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-    btn.addEventListener('click', toggleTheme);
+export function initTheme(toggleButton) {
+  toggleButton?.addEventListener('click', () => {
+    setTheme(getTheme() === 'dark' ? 'light' : 'dark');
   });
-  document.addEventListener('pf:theme-changed', (e) => {
-    document.querySelectorAll('[data-theme-toggle] i').forEach((icon) => {
-      icon.className = e.detail.theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
-    });
-  });
-  // Sync icon on initial load.
-  document.querySelectorAll('[data-theme-toggle] i').forEach((icon) => {
-    icon.className = getTheme() === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+
+  // Follow the OS only while the visitor hasn't made an explicit choice.
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', (event) => {
+    let explicit = null;
+    try { explicit = localStorage.getItem(STORAGE_KEYS.THEME); } catch { /* ignore */ }
+    if (!explicit) setTheme(event.matches ? 'dark' : 'light', { persist: false });
   });
 }

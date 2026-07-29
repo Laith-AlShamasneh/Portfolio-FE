@@ -1,104 +1,147 @@
-# Portfolio-FE
+# Portfolio — Laith Al-Shamasneh
 
-Vanilla HTML/CSS/JS portfolio site. ES modules, no build step, no framework,
-**no backend** — a fully static site that reads its content from
-`/assets/data/*.json` and costs nothing to host.
+A static portfolio site. **No framework, no build step, no dependencies, no
+backend.** Plain HTML, CSS, and ES modules — deploy the folder as-is.
 
-> A .NET/SQL Server backend for this same content exists as a separate
-> project (`../../.NET-Projects/Portfolio`) and is kept around purely to
-> demonstrate full-stack work — the live site doesn't call it. If you ever
-> want to go back to a dynamic backend, the service files under
-> `assets/js/services/` are where that swap would happen.
+| | |
+|---|---|
+| Payload over the wire | **~31 KB gzipped** (118 KB raw — heavily commented) |
+| Third-party runtime deps | none |
+| Network requests to third parties | none (only the contact form, on submit) |
+| Build step | none |
+| Languages | English + Arabic, full RTL |
+| Themes | Light + dark, system-aware |
+
+---
 
 ## Running locally
 
-**This site will not work if you open `index.html` directly by double-clicking
-it** (`file://...`). Two things break under `file://`:
+**Opening `index.html` by double-clicking won't work** (`file://`). Two things
+break: root-relative paths (`/assets/…`) resolve against the drive root, and
+browsers refuse to load ES modules over `file://`. Serve it over HTTP:
 
-- Every asset path is root-relative (`/assets/css/app.css`), which resolves
-  against your drive root instead of the project folder.
-- Browsers refuse to load `<script type="module">` at all under `file://`
-  (CORS policy), so none of the site's JavaScript runs.
-
-You must serve the folder over `http://`. Pick one:
-
-### Option A — Python (already on this machine)
-
-```
-cd Portfolio-FE
-py -m http.server 5500
+```bash
+python -m http.server 5500
 ```
 
-Then open **http://localhost:5500** (not `http://localhost:5500/index.html`
-via a file path — use the URL).
+Then open <http://localhost:5500>. Or use VS Code's *Live Server* extension —
+any static server works, no port is special.
 
-### Option B — VS Code "Live Server" extension
+---
 
-Right-click `index.html` → *Open with Live Server*.
+## Before you publish — required edits
 
-That's it — no backend, no database, no CORS configuration to keep in sync.
+Search the repo for `PLACEHOLDER` and replace everything it flags.
+
+| What | Where |
+|---|---|
+| Contact-form key | `assets/js/core/config.js` → `CONTACT.accessKey` |
+| Real job history | `assets/data/experience.json` |
+| Real education details | `assets/data/education.json` |
+| Phone number | `index.html` (About section) + locale files |
+| GitHub / LinkedIn URLs | `index.html` (hero + footer), and the JSON-LD `sameAs` block |
+| Your domain | `index.html` (`canonical`, `og:url`, `og:image`), `sitemap.xml`, `robots.txt` |
+| CV file | `assets/files/resume.pdf` |
+
+### Contact form
+
+The form posts to [Web3Forms](https://web3forms.com) — free, no server needed.
+The access key is **public by design**; it only permits sending to your own
+inbox, so committing it is safe.
+
+Until a valid key is set, the form validates input then shows a message
+pointing visitors at your email address rather than failing with a confusing
+API error.
+
+---
 
 ## Editing content
 
-All content lives in `assets/data/*.json`:
+Shell copy (hero, about, nav, labels) lives in `assets/locales/{en,ar}.json`,
+bound to the markup through `data-i18n` attributes. Collections live in
+`assets/data/`:
 
-| File | Renders in |
+| File | Renders |
 |---|---|
-| `site-shell.json` | Nav menu, hero, about, footer, social links, SEO meta |
-| `skills.json` | Skills section (grouped by category) |
-| `projects.json` | Projects grid (each entry embeds its own tech tags + gallery images) |
-| `technologies.json` | The filter chips above the projects grid |
+| `skills.json` | Skills section, grouped with proficiency meters |
+| `projects.json` | Project grid; filter chips are derived from the tags used |
+| `experience.json` | Career timeline |
 | `education.json` | Education timeline |
-| `experience.json` | Work experience timeline |
-| `certificates.json` | Certificates grid (currently empty — add entries as you earn them) |
-
-Edit the JSON directly and reload — no build step, no deploy pipeline beyond
-pushing the static files.
+| `certificates.json` | Certifications — the whole section auto-hides while empty |
 
 ### Bilingual fields
 
-Any text field that should be translated is an object instead of a plain
-string: `{ "en": "...", "ar": "..." }`. `pages/home.js`'s `pickText()` picks
-the right one for the current UI language (falling back to `en` if a
-translation is missing). Proper nouns that shouldn't be translated — project
-brand names, technology names, emails, phone numbers, image URLs — stay
-plain strings; `pickText()` returns those as-is regardless of language.
+Any translatable field is an object; anything that shouldn't be translated
+(tech names, URLs, brand names) stays a plain string:
 
-## Contact form
+```jsonc
+"title": { "en": "Portfolio", "ar": "الموقع الشخصي" },  // translated
+"technologies": ["ASP.NET Core", "SQL Server"]           // never translated
+```
 
-The contact form posts directly to [Web3Forms](https://web3forms.com), a free
-form-backend service built for exactly this (no server of your own required,
-generous free tier, the access key is meant to be public/client-side).
+`pick()` in `core/i18n.js` resolves either shape, falling back to English.
 
-**Before deploying:**
-1. Create a free account at https://web3forms.com and grab your Access Key.
-2. Paste it into `assets/js/core/config.js` → `Config.CONTACT_FORM.ACCESS_KEY`
-   (it currently holds a placeholder and submissions will fail until you do).
+---
 
-## Deploying (free static hosts)
-
-Any static host works — push this folder as-is. A few free options:
-- **GitHub Pages** — serve straight from the repo, custom domain supported.
-- **Netlify** / **Vercel** — drag-and-drop or Git-connected deploys, free tier.
-- **Cloudflare Pages** — same idea, generous free tier.
-
-No environment variables or server config needed beyond the Web3Forms key
-above (which lives in the committed JS, not a secret store — that's by
-design for this service).
-
-## Project structure
+## Architecture
 
 ```
+index.html            Semantic markup + inline SVG icon sprite
 assets/
-  data/           site-shell.json, skills.json, projects.json, technologies.json,
-                  education.json, experience.json, certificates.json
-  css/            app.css (design tokens + base), components.css (sections), rtl.css
-  js/core/        data.js (static JSON loader + cache), i18n.js, theme.js,
-                  config.js, date.js, html.js (escaping)
-  js/services/    one file per content area (projects, skills, site, contact, ...)
-  js/components/  toast, scroll-reveal, typed text, navbar behavior
-  js/pages/       home.js — orchestrates the whole page
-  locales/        en.json / ar.json — static UI chrome (nav labels, buttons, form
-                   text, validation messages). Content fields in assets/data/*.json
-                   are bilingual too — see "Bilingual fields" above.
+  css/
+    tokens.css        Design tokens — the only place colours/spacing are defined
+    base.css          Reset, typography, layout primitives (replaces a CSS framework)
+    components.css    Every component
+  js/
+    app.js            Entry point; boots i18n then renders sections
+    core/
+      boot.js         Pre-paint theme/lang application (classic script, anti-FOUC)
+      config.js       Tunables
+      data.js         JSON loader with in-flight caching
+      dom.js          el()/icon()/render() — safe node construction
+      format.js       Intl date formatting
+      i18n.js         Translation engine
+      theme.js        Light/dark switching
+    features/         One module per section
+    ui/               reveal.js (animation), toast.js
+  data/               Content collections
+  locales/            en.json, ar.json
 ```
+
+**Rendering rule:** never interpolate data into an HTML string. Build nodes
+with `el()` and set text via `textContent`, so content can't be parsed as
+markup. This is why there's no HTML-escaping helper on the hot path.
+
+### Notable decisions
+
+- **No CSS/JS framework.** Bootstrap accounted for ~540 KB (CSS + JS + icon
+  webfont) while only its grid, a few utilities, and one collapse widget were
+  used. All replaced with CSS Grid, logical properties, and ~250 lines of JS.
+- **Inline SVG sprite instead of an icon font.** ~4 KB of markup replaces a
+  232 KB webfont, with no extra request and no flash of unstyled icons.
+- **System font stack.** No webfont download means no render-blocking request,
+  no layout shift, and no third-party origin in the CSP. Distinctiveness comes
+  from the type scale and spacing instead.
+- **Animation is progressive enhancement.** The hidden pre-animation state only
+  applies once JS confirms it can drive the reveal, plus a failsafe timer. If
+  anything goes wrong, content stays visible rather than stuck at `opacity: 0`.
+
+---
+
+## Accessibility
+
+Targets WCAG 2.2 AA: semantic landmarks, a skip link, visible focus rings,
+≥44px touch targets, labelled form fields with `aria-invalid` and focus
+management, a focus-trapped mobile drawer that closes on <kbd>Esc</kbd>,
+`aria-live` status messages, and full `prefers-reduced-motion` support.
+
+---
+
+## Deploying
+
+Any static host — push the folder as-is. GitHub Pages, Netlify, Vercel, and
+Cloudflare Pages all have free tiers that work without configuration.
+
+The CSP lives in a `<meta>` tag so it applies on hosts where you can't set
+headers. If your host *does* support headers, moving it there is stricter
+(a meta CSP can't enforce `frame-ancestors`).

@@ -1,8 +1,0 @@
-[
-  { "technologyId": 1, "name": ".NET 10", "iconClass": "bi-code-slash" },
-  { "technologyId": 2, "name": "ASP.NET Core", "iconClass": "bi-server" },
-  { "technologyId": 3, "name": "SQL Server", "iconClass": "bi-database" },
-  { "technologyId": 4, "name": "Dapper", "iconClass": "bi-lightning" },
-  { "technologyId": 5, "name": "Bootstrap", "iconClass": "bi-bootstrap" },
-  { "technologyId": 6, "name": "JavaScript", "iconClass": "bi-filetype-js" }
-]

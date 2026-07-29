@@ -1,36 +1,40 @@
 [
   {
-    "skillCategoryId": 1,
-    "categoryName": { "en": "Backend", "ar": "الخلفية" },
+    "id": "backend",
+    "name": { "en": "Backend", "ar": "الواجهة الخلفية" },
     "skills": [
-      { "skillId": 1, "name": "C# / .NET", "proficiencyPercent": 90, "iconClass": "bi-code-slash" },
-      { "skillId": 2, "name": "ASP.NET Core", "proficiencyPercent": 85, "iconClass": "bi-server" },
-      { "skillId": 3, "name": "Clean Architecture", "proficiencyPercent": 80, "iconClass": "bi-diagram-3" }
+      { "name": "C# / .NET", "level": 90 },
+      { "name": "ASP.NET Core", "level": 88 },
+      { "name": "REST API design", "level": 85 },
+      { "name": "Clean Architecture", "level": 82 }
     ]
   },
   {
-    "skillCategoryId": 2,
-    "categoryName": { "en": "Database", "ar": "قواعد البيانات" },
+    "id": "database",
+    "name": { "en": "Data", "ar": "البيانات" },
     "skills": [
-      { "skillId": 4, "name": "SQL Server", "proficiencyPercent": 85, "iconClass": "bi-database" },
-      { "skillId": 5, "name": "Dapper", "proficiencyPercent": 80, "iconClass": "bi-lightning" },
-      { "skillId": 6, "name": "T-SQL / Stored Procs", "proficiencyPercent": 80, "iconClass": "bi-table" }
+      { "name": "SQL Server", "level": 88 },
+      { "name": "T-SQL / stored procedures", "level": 85 },
+      { "name": "Dapper", "level": 84 },
+      { "name": "Schema & index design", "level": 78 }
     ]
   },
   {
-    "skillCategoryId": 3,
-    "categoryName": { "en": "Frontend", "ar": "الواجهة الأمامية" },
+    "id": "frontend",
+    "name": { "en": "Frontend", "ar": "الواجهة الأمامية" },
     "skills": [
-      { "skillId": 7, "name": "JavaScript (ES2025)", "proficiencyPercent": 75, "iconClass": "bi-filetype-js" },
-      { "skillId": 8, "name": "Bootstrap", "proficiencyPercent": 80, "iconClass": "bi-bootstrap" }
+      { "name": "JavaScript (ES2023+)", "level": 80 },
+      { "name": "HTML & CSS architecture", "level": 82 },
+      { "name": "Accessibility (WCAG)", "level": 74 }
     ]
   },
   {
-    "skillCategoryId": 4,
-    "categoryName": { "en": "Tools", "ar": "الأدوات" },
+    "id": "tools",
+    "name": { "en": "Practice", "ar": "أدوات وممارسات" },
     "skills": [
-      { "skillId": 9, "name": "Git", "proficiencyPercent": 85, "iconClass": "bi-git" },
-      { "skillId": 10, "name": "Docker", "proficiencyPercent": 65, "iconClass": "bi-box-seam" }
+      { "name": "Git & code review", "level": 86 },
+      { "name": "Serilog & diagnostics", "level": 78 },
+      { "name": "Docker", "level": 66 }
     ]
   }
 ]

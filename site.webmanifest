@@ -1,0 +1,13 @@
+{
+  "name": "Laith Al-Shamasneh — .NET Developer",
+  "short_name": "Laith A.",
+  "description": "Portfolio of Laith Al-Shamasneh, a .NET developer building clean, secure, well-architected backend systems.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#08090f",
+  "theme_color": "#08090f",
+  "icons": [
+    { "src": "/assets/images/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

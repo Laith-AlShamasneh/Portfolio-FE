@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Laith Al-Shamasneh — .NET Developer">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08090f"/>
+      <stop offset="55%" stop-color="#141033"/>
+      <stop offset="100%" stop-color="#0b1220"/>
+    </linearGradient>
+    <radialGradient id="ogGlow" cx="18%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#8b7bff" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#8b7bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <rect width="1200" height="630" fill="url(#ogGlow)"/>
+  <g stroke="#ffffff" stroke-opacity=".05" stroke-width="1">
+    <path d="M0 158h1200M0 316h1200M0 474h1200M300 0v630M600 0v630M900 0v630"/>
+  </g>
+
+  <rect x="96" y="150" width="88" height="88" rx="24" fill="#7b61ff"/>
+  <text x="140" y="208" fill="#ffffff" text-anchor="middle" font-family="ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif" font-size="36" font-weight="800">LA</text>
+
+  <text x="96" y="330" fill="#ffffff" font-family="ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif" font-size="76" font-weight="800" letter-spacing="-2">Laith Al-Shamasneh</text>
+  <text x="96" y="398" fill="#a99bff" font-family="ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif" font-size="40" font-weight="600">.NET Developer</text>
+  <text x="96" y="470" fill="#ffffff" fill-opacity=".62" font-family="ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif" font-size="27">Clean, secure, well-architected backend systems.</text>
+
+  <g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="22" fill="#ffffff" fill-opacity=".55">
+    <text x="96" y="536">ASP.NET Core</text>
+    <text x="292" y="536">·</text>
+    <text x="320" y="536">SQL Server</text>
+    <text x="480" y="536">·</text>
+    <text x="508" y="536">Dapper</text>
+    <text x="612" y="536">·</text>
+    <text x="640" y="536">Clean Architecture</text>
+  </g>
+</svg>

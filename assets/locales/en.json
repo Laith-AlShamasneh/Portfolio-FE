@@ -1,88 +1,112 @@
 {
   "meta": {
-    "pageTitle": "Portfolio"
+    "title": "Laith Al-Shamasneh — .NET Developer",
+    "description": "Laith Al-Shamasneh is a .NET developer in Amman, Jordan building clean, secure, well-architected backend systems with ASP.NET Core, SQL Server, and Dapper."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "toggleTheme": "Toggle colour theme",
+    "switchLanguage": "Switch to Arabic",
+    "toggleMenu": "Toggle navigation menu",
+    "closeMenu": "Close navigation menu",
+    "backToTop": "Back to top",
+    "scrollDown": "Scroll to the About section"
   },
   "nav": {
-    "resume": "Resume",
-    "toggleMenu": "Toggle navigation menu",
-    "toggleTheme": "Toggle dark mode",
-    "toggleLanguage": "العربية"
+    "about": "About",
+    "skills": "Skills",
+    "work": "Work",
+    "experience": "Experience",
+    "contact": "Contact",
+    "langSwitch": "العربية"
   },
   "hero": {
-    "eyebrow": "Available for new opportunities",
-    "scrollCue": "Scroll to explore"
+    "availability": "Open to new opportunities",
+    "titleLead": "Backend engineering with",
+    "titleAccent": "clarity and craft",
+    "lede": "I'm Laith — a .NET developer who builds clean, secure, well-architected systems. I care about the parts users never see: sane data models, predictable APIs, and code the next engineer can actually maintain.",
+    "ctaWork": "View my work",
+    "ctaResume": "Download CV"
   },
   "about": {
-    "eyebrow": "About Me",
-    "title": "Who I Am",
-    "phoneLabel": "Phone",
-    "locationLabel": "Location"
+    "eyebrow": "About",
+    "title": "Engineering that holds up under pressure",
+    "p1": "I build backend systems for the long run — the kind that stay readable after a year of feature requests. Most of my work lives in ASP.NET Core and SQL Server, where I lean on Clean Architecture, stored procedures, and Dapper to keep data access explicit and fast.",
+    "p2": "I'm equally comfortable owning a feature end to end: designing the schema, writing the API, and shipping the interface that consumes it. Details matter to me — accessibility, error states, and the parts of a product people only notice when they're wrong.",
+    "statYears": "Years building .NET",
+    "statEndpoints": "Production endpoints",
+    "statModules": "Feature modules shipped",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "locationValue": "Amman, Jordan · Open to remote",
+    "focus": "Focus",
+    "focusValue": "ASP.NET Core · SQL Server · Clean Architecture"
   },
   "skills": {
-    "eyebrow": "Skills",
-    "title": "What I Work With",
-    "lead": "A snapshot of the languages, frameworks, and tools I use to build production-grade software."
+    "eyebrow": "Toolkit",
+    "title": "What I build with",
+    "lede": "The stack I reach for daily, and how confident I am in each part of it.",
+    "loadError": "Couldn't load skills right now."
   },
-  "projects": {
-    "eyebrow": "Portfolio",
-    "title": "Featured Projects",
-    "lead": "A selection of things I've built — from full-stack platforms to focused tools.",
+  "work": {
+    "eyebrow": "Selected work",
+    "title": "Things I've built",
+    "lede": "A few projects that show how I think about architecture, data, and detail.",
+    "filterLabel": "Filter projects by technology",
     "filterAll": "All",
-    "viewDemo": "Live Demo",
-    "viewCode": "Source Code",
-    "viewDetails": "View Details",
-    "statusCompleted": "Completed",
-    "statusInProgress": "In Progress",
+    "viewDemo": "Live demo",
+    "viewCode": "Source",
+    "statusCompleted": "Shipped",
+    "statusInProgress": "In progress",
     "statusArchived": "Archived",
-    "empty": "No projects match this filter yet.",
-    "loadError": "Couldn't load projects right now. Please try again shortly."
+    "empty": "No projects match that filter yet.",
+    "loadError": "Couldn't load projects right now."
   },
   "experience": {
     "eyebrow": "Career",
-    "title": "Work Experience",
-    "current": "Present"
+    "title": "Experience",
+    "current": "Present",
+    "loadError": "Couldn't load experience right now."
   },
   "education": {
-    "eyebrow": "Background",
-    "title": "Education"
+    "eyebrow": "Foundation",
+    "title": "Education",
+    "loadError": "Couldn't load education right now."
   },
   "certificates": {
     "eyebrow": "Credentials",
     "title": "Certifications",
-    "viewCredential": "View Credential"
+    "viewCredential": "View credential"
   },
   "contact": {
-    "eyebrow": "Get In Touch",
-    "title": "Let's Work Together",
-    "lead": "Have a project in mind or just want to say hello? My inbox is always open.",
-    "nameLabel": "Your Name",
+    "eyebrow": "Contact",
+    "title": "Let's build something",
+    "lede": "Hiring, collaborating, or just comparing notes on architecture — my inbox is open.",
+    "nameLabel": "Name",
     "namePlaceholder": "Jane Doe",
-    "emailLabel": "Email Address",
-    "emailPlaceholder": "jane@example.com",
+    "emailLabel": "Email",
+    "emailPlaceholder": "jane@company.com",
     "subjectLabel": "Subject",
-    "subjectPlaceholder": "Let's talk about...",
+    "subjectPlaceholder": "What's this about?",
     "messageLabel": "Message",
-    "messagePlaceholder": "Tell me a bit about your project or question...",
-    "submit": "Send Message",
-    "submitting": "Sending...",
-    "successTitle": "Message sent!",
-    "genericError": "Something went wrong. Please try again.",
+    "messagePlaceholder": "Tell me a little about the role or project…",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thanks — your message is on its way. I'll reply soon.",
+    "genericError": "Something went wrong. Please try again, or email me directly.",
+    "notConfigured": "The contact form isn't connected yet. Please email me directly at laithalshamasneh@hotmail.com.",
     "errors": {
       "nameRequired": "Please enter your name.",
-      "nameTooLong": "Name must be at most 150 characters.",
+      "nameTooLong": "Name must be 150 characters or fewer.",
       "emailRequired": "Please enter your email address.",
-      "emailInvalid": "Please enter a valid email address.",
-      "subjectTooLong": "Subject must be at most 200 characters.",
-      "messageRequired": "Please enter a message.",
-      "messageTooLong": "Message must be at most 2000 characters."
+      "emailInvalid": "That doesn't look like a valid email address.",
+      "subjectTooLong": "Subject must be 200 characters or fewer.",
+      "messageRequired": "Please write a message.",
+      "messageTooLong": "Message must be 2000 characters or fewer."
     }
   },
   "footer": {
-    "rights": "All rights reserved.",
-    "builtWith": "Built with ASP.NET Core, SQL Server, and Bootstrap."
-  },
-  "common": {
-    "loading": "Loading...",
-    "retry": "Retry"
+    "copyright": "© 2026 Laith Al-Shamasneh. All rights reserved."
   }
 }

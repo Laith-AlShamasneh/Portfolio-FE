@@ -1,319 +1,464 @@
 <!DOCTYPE html>
-<html class="pf-init" lang="en" dir="ltr">
+<html class="is-booting" lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n-page-title="meta.pageTitle">Portfolio</title>
-  <meta name="description" content="Portfolio of a .NET developer specializing in ASP.NET Core, SQL Server, and clean architecture.">
-  <meta name="theme-color" content="#0b1120">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!--
-    Content-Security-Policy: script-src has no 'unsafe-inline' — the one-time
-    anti-FOUC script lives in an external file (core/init-theme.js) instead of
-    an inline block specifically so this can stay strict. style-src needs
-    'unsafe-inline' because Bootstrap/our own markup use inline style="" attributes
-    in a few places (e.g. JS-rendered skeleton loaders); that's a far smaller
-    attack surface than allowing inline scripts.
-    This is a fully static site: all content comes from same-origin
-    /assets/data/*.json (covered by connect-src 'self'), and the only
-    cross-origin call is the contact form posting to Web3Forms.
-  -->
-  <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self';
-    script-src 'self';
-    style-src 'self' 'unsafe-inline';
-    img-src 'self' data: https:;
-    font-src 'self';
-    connect-src 'self' https://api.web3forms.com;
-    frame-ancestors 'none';
-    base-uri 'self';
-    form-action 'self';
-  ">
+<title>Laith Al-Shamasneh — .NET Developer</title>
+<meta name="description" content="Laith Al-Shamasneh is a .NET developer in Amman, Jordan building clean, secure, well-architected backend systems with ASP.NET Core, SQL Server, and Dapper.">
+<meta name="author" content="Laith Al-Shamasneh">
+<meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://laithalshamasneh.com/">
 
-  <!-- Open Graph / SEO — overwritten at runtime from live site settings -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Portfolio">
-  <meta property="og:description" content="Portfolio of a .NET developer specializing in ASP.NET Core, SQL Server, and clean architecture.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Laith Al-Shamasneh">
+<meta property="og:title" content="Laith Al-Shamasneh — .NET Developer">
+<meta property="og:description" content="Clean, secure, well-architected backend systems with ASP.NET Core, SQL Server, and Dapper.">
+<meta property="og:url" content="https://laithalshamasneh.com/">
+<meta property="og:image" content="https://laithalshamasneh.com/assets/images/og-image.svg">
+<meta property="og:image:alt" content="Laith Al-Shamasneh — .NET Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Laith Al-Shamasneh — .NET Developer">
+<meta name="twitter:description" content="Clean, secure, well-architected backend systems with ASP.NET Core, SQL Server, and Dapper.">
+<meta name="twitter:image" content="https://laithalshamasneh.com/assets/images/og-image.svg">
 
-  <link rel="icon" id="pf-favicon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<!--
+  Fully static site: content is same-origin JSON, the only cross-origin call is
+  the contact form posting to Web3Forms. script-src has no 'unsafe-inline' —
+  the boot script is an external file so this can stay strict.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'">
 
-  <!-- Warm the connection to the contact-form service before it's needed -->
-  <link rel="preconnect" href="https://api.web3forms.com">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://api.web3forms.com" crossorigin>
 
-  <link rel="stylesheet" href="/assets/css/vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="/assets/vendors/bootstrap-icons/bootstrap-icons.css">
-  <link rel="stylesheet" href="/assets/css/app.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
 
-  <!-- Anti-FOUC: apply stored theme/language before first paint -->
-  <script src="/assets/js/core/init-theme.js"></script>
+<script src="/assets/js/core/boot.js"></script>
+<noscript><style>html.is-booting body { visibility: visible; }</style></noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Laith Al-Shamasneh",
+  "jobTitle": ".NET Developer",
+  "url": "https://laithalshamasneh.com/",
+  "email": "mailto:laithalshamasneh@hotmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" },
+  "knowsAbout": ["ASP.NET Core", "C#", ".NET", "SQL Server", "Dapper", "Clean Architecture", "REST APIs"],
+  "sameAs": ["https://github.com/", "https://linkedin.com/in/"]
+}
+</script>
 </head>
+
 <body>
-  <a class="pf-skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
 
-  <!-- ============================== NAVBAR ============================== -->
-  <header class="pf-navbar">
-    <nav class="pf-container d-flex align-items-center justify-content-between" aria-label="Primary">
-      <a href="#hero" class="pf-navbar-brand">
-        <img id="pf-nav-logo" src="/assets/images/logo.svg" alt="" width="32" height="32">
-        <span id="pf-nav-sitename">Portfolio</span>
-      </a>
+<!-- ===== Icon sprite — inlined to avoid an extra request; replaces the
+     Bootstrap Icons webfont (232KB) with ~4KB of markup. ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="m12 2 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2z"/><path d="M12 17v5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  </defs>
+</svg>
 
-      <button class="navbar-toggler border-0 d-lg-none" type="button" data-bs-toggle="collapse"
-              data-bs-target="#pfNavbarCollapse" aria-controls="pfNavbarCollapse" aria-expanded="false"
-              data-i18n-aria-label="nav.toggleMenu" aria-label="Toggle navigation menu">
-        <i class="bi bi-list fs-3"></i>
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="site-header">
+  <div class="container">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">LA</span>
+      <span class="brand-name">Laith Al-Shamasneh</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#about" data-i18n="nav.about">About</a></li>
+        <li><a class="nav-link" href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a class="nav-link" href="#work" data-i18n="nav.work">Work</a></li>
+        <li><a class="nav-link" href="#experience" data-i18n="nav.experience">Experience</a></li>
+        <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-toggle" type="button" id="lang-toggle" data-i18n-aria-label="a11y.switchLanguage">
+        <span data-i18n="nav.langSwitch">العربية</span>
       </button>
 
-      <div class="collapse navbar-collapse flex-grow-0" id="pfNavbarCollapse">
-        <ul id="pf-nav-menu" class="navbar-nav flex-row flex-wrap column-gap-1 mx-auto mx-lg-3 mt-3 mt-lg-0" role="list">
-          <!-- injected: nav items -->
-        </ul>
-      </div>
+      <button class="btn-icon theme-toggle" type="button" id="theme-toggle" data-i18n-aria-label="a11y.toggleTheme">
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button>
 
-      <div class="d-flex align-items-center gap-2">
-        <button class="pf-lang-toggle" type="button" data-lang-toggle
-                data-i18n-aria-label="nav.toggleLanguage" aria-label="Switch language">
-          <span data-i18n="nav.toggleLanguage">العربية</span>
-        </button>
-        <button class="pf-btn-icon" type="button" data-theme-toggle
-                data-i18n-aria-label="nav.toggleTheme" aria-label="Toggle dark mode">
-          <i class="bi bi-moon-stars"></i>
-        </button>
-      </div>
-    </nav>
-  </header>
+      <button class="btn-icon nav-toggle" type="button" id="nav-toggle"
+              aria-controls="site-nav" aria-expanded="false" data-i18n-aria-label="a11y.toggleMenu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim" hidden></div>
 
-  <main id="main-content">
-    <!-- ============================== HERO ============================== -->
-    <section id="hero" class="pf-hero">
-      <span class="pf-hero-shape pf-shape-1" aria-hidden="true"></span>
-      <span class="pf-hero-shape pf-shape-2" aria-hidden="true"></span>
-      <div class="pf-container">
-        <div class="row align-items-center gy-5">
-          <div class="col-lg-7" data-reveal="fade">
-            <p class="pf-hero-eyebrow mb-0" data-i18n="hero.eyebrow">Available for new opportunities</p>
-            <h1 class="pf-hero-title" id="pf-hero-headline">Hi, I'm a .NET Developer</h1>
-            <p class="pf-hero-subtitle" id="pf-hero-subheadline">Loading...</p>
-            <div class="pf-hero-actions">
-              <a href="#projects" class="pf-btn pf-btn-primary">
-                <i class="bi bi-collection"></i>
-                <span data-i18n="projects.title">Featured Projects</span>
-              </a>
-              <a id="pf-hero-resume" href="#" target="_blank" rel="noopener" class="pf-btn pf-btn-outline">
-                <i class="bi bi-download"></i>
-                <span data-i18n="nav.resume">Resume</span>
-              </a>
-            </div>
-            <div class="pf-hero-social" id="pf-hero-social" aria-label="Social links">
-              <!-- injected: social icons -->
-            </div>
+<!-- tabindex="-1" makes this a valid target for the skip link and for the
+     back-to-top button's focus() call; without it browsers won't move focus
+     to a non-interactive element. -->
+<main id="main" tabindex="-1">
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="top">
+    <div class="hero-backdrop" aria-hidden="true">
+      <span class="hero-glow hero-glow-1"></span>
+      <span class="hero-glow hero-glow-2"></span>
+    </div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-availability" data-reveal="fade">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.availability">Open to new opportunities</span>
+          </p>
+
+          <h1 class="hero-title" data-reveal data-reveal-delay="80">
+            <span data-i18n="hero.titleLead">Backend engineering with</span>
+            <span class="accent" data-i18n="hero.titleAccent">clarity and craft</span>
+          </h1>
+
+          <p class="hero-lede" data-reveal data-reveal-delay="160" data-i18n="hero.lede">
+            I'm Laith — a .NET developer who builds clean, secure, well-architected
+            systems. I care about the parts users never see: sane data models,
+            predictable APIs, and code the next engineer can actually maintain.
+          </p>
+
+          <div class="cluster hero-actions" data-reveal data-reveal-delay="240">
+            <a class="btn btn-primary" href="#work">
+              <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>
+              <span data-i18n="hero.ctaWork">View my work</span>
+            </a>
+            <a class="btn btn-secondary" href="/assets/files/resume.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span data-i18n="hero.ctaResume">Download CV</span>
+            </a>
           </div>
-          <div class="col-lg-5" data-reveal="scale" data-reveal-delay="150">
-            <div class="pf-hero-portrait">
-              <img id="pf-hero-image" src="/assets/images/hero.svg" alt="">
-            </div>
+
+          <ul class="cluster-2 cluster hero-social" data-reveal data-reveal-delay="320">
+            <li><a class="btn-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+            <li><a class="btn-icon" href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+            <li><a class="btn-icon" href="mailto:laithalshamasneh@hotmail.com" aria-label="Email">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="hero-panel" data-reveal="scale" data-reveal-delay="200" aria-hidden="true">
+          <div class="hero-panel-bar">
+            <span class="hero-panel-dot"></span>
+            <span class="hero-panel-dot"></span>
+            <span class="hero-panel-dot"></span>
+            <span class="hero-panel-title">EngineerProfile.cs</span>
           </div>
+<pre class="hero-code"><code><span class="tok-com">// Amman, Jordan · UTC+3</span>
+<span class="tok-key">public sealed record</span> <span class="tok-cls">Engineer</span>
+{
+    <span class="tok-key">public string</span> Name  =&gt; <span class="tok-str">"Laith Al-Shamasneh"</span>;
+    <span class="tok-key">public string</span> Focus =&gt; <span class="tok-str">"Backend / .NET"</span>;
+
+    <span class="tok-key">public string</span>[] Stack =&gt; [
+        <span class="tok-str">"ASP.NET Core"</span>, <span class="tok-str">"C#"</span>,
+        <span class="tok-str">"SQL Server"</span>,   <span class="tok-str">"Dapper"</span>
+    ];
+
+    <span class="tok-key">public bool</span> OpenToWork =&gt; <span class="tok-key">true</span>;
+}</code></pre>
         </div>
       </div>
-      <a href="#about" class="pf-scroll-cue" data-i18n-aria-label="hero.scrollCue" aria-label="Scroll to explore">
-        <i class="bi bi-chevron-down"></i>
+
+      <a class="scroll-cue" href="#about" data-i18n-aria-label="a11y.scrollDown">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
       </a>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============================== ABOUT ============================== -->
-    <section id="about" class="pf-section">
-      <div class="pf-container">
-        <div class="row align-items-center gy-5">
-          <div class="col-lg-6" data-reveal="left">
-            <span class="pf-eyebrow" data-i18n="about.eyebrow">About Me</span>
-            <h2 class="pf-section-title" data-i18n="about.title">Who I Am</h2>
-            <p class="pf-section-lead" id="pf-about-text" style="max-width:none">Loading...</p>
-            <div class="row row-cols-3 g-3 mt-2" id="pf-about-stats"></div>
+  <!-- ============================ ABOUT ============================ -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="split split-sticky" style="--split: 1.1fr 0.9fr">
+        <div data-reveal="left">
+          <p class="eyebrow" data-i18n="about.eyebrow">About</p>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">
+            Engineering that holds up under pressure
+          </h2>
+          <div class="flow section-lede">
+            <p data-i18n="about.p1">
+              I build backend systems for the long run — the kind that stay
+              readable after a year of feature requests. Most of my work lives in
+              ASP.NET Core and SQL Server, where I lean on Clean Architecture,
+              stored procedures, and Dapper to keep data access explicit and fast.
+            </p>
+            <p data-i18n="about.p2">
+              I'm equally comfortable owning a feature end to end: designing the
+              schema, writing the API, and shipping the interface that consumes it.
+              Details matter to me — accessibility, error states, and the parts of a
+              product people only notice when they're wrong.
+            </p>
           </div>
-          <div class="col-lg-6" data-reveal="right">
-            <div class="pf-card pf-glass p-4">
-              <div class="pf-contact-info-item">
-                <span class="pf-contact-info-icon"><i class="bi bi-envelope"></i></span>
-                <div>
-                  <div class="fw-semibold" id="pf-about-email">—</div>
-                  <div class="pf-text-muted small" data-i18n="contact.emailLabel">Email Address</div>
-                </div>
+
+          <dl class="grid stat-row" data-reveal data-reveal-delay="120">
+            <div class="stat">
+              <dd class="stat-value"><span data-count-to="2">0</span>+</dd>
+              <dt class="stat-label" data-i18n="about.statYears">Years building .NET</dt>
+            </div>
+            <div class="stat">
+              <dd class="stat-value"><span data-count-to="20">0</span>+</dd>
+              <dt class="stat-label" data-i18n="about.statEndpoints">Production endpoints</dt>
+            </div>
+            <div class="stat">
+              <dd class="stat-value"><span data-count-to="8">0</span></dd>
+              <dt class="stat-label" data-i18n="about.statModules">Feature modules shipped</dt>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card card-pad" data-reveal="right" data-reveal-delay="120">
+          <ul class="fact-list">
+            <li class="fact">
+              <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
+              <div>
+                <p class="fact-label" data-i18n="about.email">Email</p>
+                <a class="fact-value bidi-auto" href="mailto:laithalshamasneh@hotmail.com">laithalshamasneh@hotmail.com</a>
               </div>
-              <div class="pf-contact-info-item">
-                <span class="pf-contact-info-icon"><i class="bi bi-telephone"></i></span>
-                <div>
-                  <div class="fw-semibold" id="pf-about-phone">—</div>
-                  <div class="pf-text-muted small" data-i18n="about.phoneLabel">Phone</div>
-                </div>
+            </li>
+            <li class="fact">
+              <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
+              <div>
+                <p class="fact-label" data-i18n="about.phone">Phone</p>
+                <p class="fact-value bidi-ltr">+962 7 0000 0000</p>
               </div>
-              <div class="pf-contact-info-item">
-                <span class="pf-contact-info-icon"><i class="bi bi-geo-alt"></i></span>
-                <div>
-                  <div class="fw-semibold" id="pf-about-location">—</div>
-                  <div class="pf-text-muted small" data-i18n="about.locationLabel">Location</div>
-                </div>
+            </li>
+            <li class="fact">
+              <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+              <div>
+                <p class="fact-label" data-i18n="about.location">Location</p>
+                <p class="fact-value" data-i18n="about.locationValue">Amman, Jordan · Open to remote</p>
               </div>
-            </div>
-          </div>
+            </li>
+            <li class="fact">
+              <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+              <div>
+                <p class="fact-label" data-i18n="about.focus">Focus</p>
+                <p class="fact-value" data-i18n="about.focusValue">ASP.NET Core · SQL Server · Clean Architecture</p>
+              </div>
+            </li>
+          </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- ============================== SKILLS ============================== -->
-    <section id="skills" class="pf-section pf-section-soft">
-      <div class="pf-container">
-        <div class="pf-section-header text-center mx-auto" style="max-width:640px" data-reveal="fade">
-          <span class="pf-eyebrow" data-i18n="skills.eyebrow">Skills</span>
-          <h2 class="pf-section-title" data-i18n="skills.title">What I Work With</h2>
-          <p class="pf-section-lead mx-auto" data-i18n="skills.lead">Loading...</p>
-        </div>
-        <div class="row g-4" id="pf-skills-grid">
-          <!-- injected: skill categories -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== PROJECTS ============================== -->
-    <section id="projects" class="pf-section">
-      <div class="pf-container">
-        <div class="pf-section-header text-center mx-auto" style="max-width:640px" data-reveal="fade">
-          <span class="pf-eyebrow" data-i18n="projects.eyebrow">Portfolio</span>
-          <h2 class="pf-section-title" data-i18n="projects.title">Featured Projects</h2>
-          <p class="pf-section-lead mx-auto" data-i18n="projects.lead">Loading...</p>
-        </div>
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="pf-project-filters" data-reveal="fade">
-          <!-- injected: technology filter chips -->
-        </div>
-        <div class="row g-4" id="pf-projects-grid">
-          <!-- injected: project cards -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== EXPERIENCE ============================== -->
-    <section id="experience" class="pf-section pf-section-soft">
-      <div class="pf-container">
-        <div class="row gy-5">
-          <div class="col-lg-5" data-reveal="left">
-            <span class="pf-eyebrow" data-i18n="experience.eyebrow">Career</span>
-            <h2 class="pf-section-title" data-i18n="experience.title">Work Experience</h2>
-          </div>
-          <div class="col-lg-7">
-            <div class="pf-timeline" id="pf-experience-timeline">
-              <!-- injected: experience items -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== EDUCATION ============================== -->
-    <section id="education" class="pf-section">
-      <div class="pf-container">
-        <div class="row gy-5">
-          <div class="col-lg-5" data-reveal="left">
-            <span class="pf-eyebrow" data-i18n="education.eyebrow">Background</span>
-            <h2 class="pf-section-title" data-i18n="education.title">Education</h2>
-          </div>
-          <div class="col-lg-7">
-            <div class="pf-timeline" id="pf-education-timeline">
-              <!-- injected: education items -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== CERTIFICATES ============================== -->
-    <section id="certificates" class="pf-section pf-section-soft">
-      <div class="pf-container">
-        <div class="pf-section-header text-center mx-auto" style="max-width:640px" data-reveal="fade">
-          <span class="pf-eyebrow" data-i18n="certificates.eyebrow">Credentials</span>
-          <h2 class="pf-section-title" data-i18n="certificates.title">Certifications</h2>
-        </div>
-        <div class="row g-4" id="pf-certificates-grid">
-          <!-- injected: certificate cards -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== CONTACT ============================== -->
-    <section id="contact" class="pf-section">
-      <div class="pf-container">
-        <div class="pf-section-header text-center mx-auto" style="max-width:640px" data-reveal="fade">
-          <span class="pf-eyebrow" data-i18n="contact.eyebrow">Get In Touch</span>
-          <h2 class="pf-section-title" data-i18n="contact.title">Let's Work Together</h2>
-          <p class="pf-section-lead mx-auto" data-i18n="contact.lead">Loading...</p>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="pf-card pf-contact-card" data-reveal="scale">
-              <form id="pf-contact-form" novalidate>
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label class="pf-form-label" for="pf-contact-name" data-i18n="contact.nameLabel">Your Name</label>
-                    <input type="text" class="form-control pf-form-control" id="pf-contact-name" name="name"
-                           maxlength="150" required data-i18n-placeholder="contact.namePlaceholder">
-                    <div class="pf-form-error d-none" data-error-for="name"></div>
-                  </div>
-                  <div class="col-md-6">
-                    <label class="pf-form-label" for="pf-contact-email" data-i18n="contact.emailLabel">Email Address</label>
-                    <input type="email" class="form-control pf-form-control" id="pf-contact-email" name="email"
-                           maxlength="256" required data-i18n-placeholder="contact.emailPlaceholder">
-                    <div class="pf-form-error d-none" data-error-for="email"></div>
-                  </div>
-                  <div class="col-12">
-                    <label class="pf-form-label" for="pf-contact-subject" data-i18n="contact.subjectLabel">Subject</label>
-                    <input type="text" class="form-control pf-form-control" id="pf-contact-subject" name="subject"
-                           maxlength="200" data-i18n-placeholder="contact.subjectPlaceholder">
-                    <div class="pf-form-error d-none" data-error-for="subject"></div>
-                  </div>
-                  <div class="col-12">
-                    <label class="pf-form-label" for="pf-contact-message" data-i18n="contact.messageLabel">Message</label>
-                    <textarea class="form-control pf-form-control" id="pf-contact-message" name="message" rows="5"
-                              maxlength="2000" required data-i18n-placeholder="contact.messagePlaceholder"></textarea>
-                    <div class="pf-form-error d-none" data-error-for="message"></div>
-                  </div>
-                  <div class="col-12 d-flex align-items-center gap-3">
-                    <button type="submit" class="pf-btn pf-btn-primary" id="pf-contact-submit">
-                      <i class="bi bi-send"></i>
-                      <span data-i18n="contact.submit">Send Message</span>
-                    </button>
-                    <div class="spinner-border spinner-border-sm text-primary d-none" id="pf-contact-spinner" role="status"></div>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============================== FOOTER ============================== -->
-  <footer class="pf-footer">
-    <div class="pf-container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
-      <div class="d-flex align-items-center gap-2">
-        <img id="pf-footer-logo" src="/assets/images/logo.svg" alt="" width="24" height="24">
-        <span id="pf-footer-sitename" class="fw-semibold">Portfolio</span>
-      </div>
-      <p class="pf-text-muted small mb-0 text-center" id="pf-footer-copyright">
-        &copy; 2026. <span data-i18n="footer.rights">All rights reserved.</span>
-      </p>
-      <div class="pf-footer-social" id="pf-footer-social" aria-label="Social links">
-        <!-- injected: social icons -->
       </div>
     </div>
-  </footer>
+  </section>
 
-  <button class="pf-btn-icon pf-back-to-top" type="button" data-back-to-top aria-label="Back to top">
-    <i class="bi bi-arrow-up"></i>
-  </button>
+  <!-- ============================ SKILLS ============================ -->
+  <section class="section section-subtle" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <header class="section-head section-head-center">
+        <p class="eyebrow" data-i18n="skills.eyebrow">Toolkit</p>
+        <h2 class="section-title" id="skills-title" data-i18n="skills.title">What I build with</h2>
+        <p class="section-lede" data-i18n="skills.lede">
+          The stack I reach for daily, and how confident I am in each part of it.
+        </p>
+      </header>
+      <div class="grid skill-group" id="skills-grid" aria-busy="true">
+        <div class="skeleton" style="block-size:16rem"></div>
+        <div class="skeleton" style="block-size:16rem"></div>
+        <div class="skeleton" style="block-size:16rem"></div>
+      </div>
+    </div>
+  </section>
 
-  <script src="/assets/js/vendor/bootstrap.bundle.min.js"></script>
-  <script type="module" src="/assets/js/pages/home.js"></script>
+  <!-- ============================ WORK ============================ -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="container">
+      <header class="section-head section-head-center">
+        <p class="eyebrow" data-i18n="work.eyebrow">Selected work</p>
+        <h2 class="section-title" id="work-title" data-i18n="work.title">Things I've built</h2>
+        <p class="section-lede" data-i18n="work.lede">
+          A few projects that show how I think about architecture, data, and detail.
+        </p>
+      </header>
+
+      <div class="filter-bar" id="work-filters" role="group" data-i18n-aria-label="work.filterLabel"></div>
+
+      <div class="grid project-grid" id="work-grid" aria-busy="true" aria-live="polite">
+        <div class="skeleton" style="block-size:22rem"></div>
+        <div class="skeleton" style="block-size:22rem"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EXPERIENCE + EDUCATION ======================= -->
+  <section class="section section-subtle" id="experience" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="split">
+        <div>
+          <header class="section-head">
+            <p class="eyebrow" data-i18n="experience.eyebrow">Career</p>
+            <h2 class="section-title" id="experience-title" data-i18n="experience.title">Experience</h2>
+          </header>
+          <div class="timeline" id="experience-timeline" aria-busy="true"></div>
+        </div>
+        <div>
+          <header class="section-head">
+            <p class="eyebrow" data-i18n="education.eyebrow">Foundation</p>
+            <h2 class="section-title" data-i18n="education.title">Education</h2>
+          </header>
+          <div class="timeline" id="education-timeline" aria-busy="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CERTIFICATES ============================ -->
+  <section class="section" id="certificates" aria-labelledby="certificates-title" hidden>
+    <div class="container">
+      <header class="section-head section-head-center">
+        <p class="eyebrow" data-i18n="certificates.eyebrow">Credentials</p>
+        <h2 class="section-title" id="certificates-title" data-i18n="certificates.title">Certifications</h2>
+      </header>
+      <div class="grid cert-grid" id="certificates-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section class="section section-subtle" id="contact" aria-labelledby="contact-title">
+    <div class="container container-narrow">
+      <header class="section-head section-head-center">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
+        <h2 class="section-title" id="contact-title" data-i18n="contact.title">Let's build something</h2>
+        <p class="section-lede" data-i18n="contact.lede">
+          Hiring, collaborating, or just comparing notes on architecture — my inbox is open.
+        </p>
+      </header>
+
+      <form class="card card-pad stack stack-5" id="contact-form" novalidate data-reveal="scale">
+        <div class="grid" style="--col-min: 14rem; --grid-gap: var(--space-5)">
+          <div class="field">
+            <label class="field-label" for="cf-name">
+              <span data-i18n="contact.nameLabel">Name</span><span class="req" aria-hidden="true">*</span>
+            </label>
+            <input class="input" id="cf-name" name="name" type="text" maxlength="150"
+                   autocomplete="name" required aria-describedby="cf-name-err"
+                   data-i18n-placeholder="contact.namePlaceholder">
+            <p class="field-error" id="cf-name-err" data-error-for="name" hidden>
+              <svg class="icon" style="inline-size:1em;block-size:1em" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span></span>
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="cf-email">
+              <span data-i18n="contact.emailLabel">Email</span><span class="req" aria-hidden="true">*</span>
+            </label>
+            <input class="input" id="cf-email" name="email" type="email" maxlength="256"
+                   autocomplete="email" required aria-describedby="cf-email-err"
+                   data-i18n-placeholder="contact.emailPlaceholder">
+            <p class="field-error" id="cf-email-err" data-error-for="email" hidden>
+              <svg class="icon" style="inline-size:1em;block-size:1em" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="cf-subject" data-i18n="contact.subjectLabel">Subject</label>
+          <input class="input" id="cf-subject" name="subject" type="text" maxlength="200"
+                 aria-describedby="cf-subject-err" data-i18n-placeholder="contact.subjectPlaceholder">
+          <p class="field-error" id="cf-subject-err" data-error-for="subject" hidden>
+            <svg class="icon" style="inline-size:1em;block-size:1em" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <span></span>
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="cf-message">
+            <span data-i18n="contact.messageLabel">Message</span><span class="req" aria-hidden="true">*</span>
+          </label>
+          <textarea class="input" id="cf-message" name="message" rows="5" maxlength="2000"
+                    required aria-describedby="cf-message-err"
+                    data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+          <p class="field-error" id="cf-message-err" data-error-for="message" hidden>
+            <svg class="icon" style="inline-size:1em;block-size:1em" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <span></span>
+          </p>
+        </div>
+
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" id="cf-submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+            <span data-i18n="contact.submit">Send message</span>
+          </button>
+          <span class="spinner" id="cf-spinner" hidden></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">LA</span>
+      <span class="brand-name">Laith Al-Shamasneh</span>
+    </a>
+
+    <p class="footer-note bidi-auto">
+      <span data-i18n="footer.copyright">© 2026 Laith Al-Shamasneh. All rights reserved.</span>
+    </p>
+
+    <ul class="footer-social">
+      <li><a class="btn-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+      <li><a class="btn-icon" href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+      <li><a class="btn-icon" href="mailto:laithalshamasneh@hotmail.com" aria-label="Email">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
+    </ul>
+  </div>
+</footer>
+
+<button class="btn-icon to-top" type="button" id="to-top" data-i18n-aria-label="a11y.backToTop">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+</button>
+
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+<script type="module" src="/assets/js/app.js"></script>
 </body>
 </html>

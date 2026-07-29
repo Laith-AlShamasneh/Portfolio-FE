@@ -1,151 +1,100 @@
 /**
- * core/i18n.js — Portfolio
+ * i18n.js — translation engine.
  *
- * Localization engine.
- * - Loads JSON translation files from /assets/locales/{lang}.json
- * - Provides t(key) for use in JavaScript
- * - Applies translations to DOM elements via data-i18n attributes
- * - Manages document direction (dir="rtl" / dir="ltr")
- * - Persists language choice to localStorage
- * - Loads rtl.css dynamically for Arabic
+ * Single mechanism for the whole site: every translatable string in the
+ * markup carries a data-i18n* attribute and lives in /assets/locales/{lang}.json.
+ * Collection data (projects, skills, …) uses bilingual { en, ar } fields,
+ * resolved by pick().
  */
 
-import { Config } from './config.js';
+import { DEFAULT_LANGUAGE, LANGUAGES, RTL_LANGUAGES, STORAGE_KEYS } from './config.js';
 
-const RTL_LANGUAGES = ['ar'];
-const CSS_RTL_ID     = 'pf-rtl-stylesheet';
+let translations = {};
+let current = DEFAULT_LANGUAGE;
 
-let _translations = {};
-let _currentLang   = Config.DEFAULT_LANGUAGE;
+const listeners = new Set();
+
+/** Subscribe to language changes. Returns an unsubscribe function. */
+export function onLanguageChange(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+export const getLanguage = () => current;
+export const isRtl = () => RTL_LANGUAGES.includes(current);
 
 /**
- * Initialise i18n — call once per page before touching any t() calls.
- * @param {string} [lang] - Explicit language code. Falls back to stored or default.
+ * Resolves a dot-notation key. Falls back to the key itself so a missing
+ * translation degrades to something visible rather than blank.
+ * @param {string} key
  */
-export async function initI18n(lang) {
-  const stored = _getStoredLanguage();
-  _currentLang  = lang || stored || Config.DEFAULT_LANGUAGE;
-
-  await _loadTranslations(_currentLang);
-  _setDocumentDirection(_currentLang);
-  applyTranslations();
-  _persistLanguage(_currentLang);
+export function t(key) {
+  const value = key.split('.').reduce((obj, part) => (obj && typeof obj === 'object' ? obj[part] : undefined), translations);
+  return typeof value === 'string' ? value : key;
 }
 
 /**
- * Switch to a different language at runtime (no page reload needed).
- * @param {string} lang - Language code ('en' or 'ar').
+ * Resolves a field from a data file that may be either a plain string (proper
+ * nouns — tech names, URLs, brand names, which are never translated) or a
+ * bilingual { en, ar } object.
+ * @param {string | { en?: string, ar?: string } | null | undefined} field
  */
+export function pick(field) {
+  if (field == null) return '';
+  if (typeof field === 'string') return field;
+  return field[current] ?? field[DEFAULT_LANGUAGE] ?? '';
+}
+
+async function load(lang) {
+  const response = await fetch(`/assets/locales/${lang}.json`);
+  if (!response.ok) throw new Error(`Locale ${lang} failed (${response.status})`);
+  return response.json();
+}
+
+/** Applies every data-i18n* binding currently in the document. */
+export function applyTranslations(scope = document) {
+  scope.querySelectorAll('[data-i18n]').forEach((node) => {
+    node.textContent = t(node.dataset.i18n);
+  });
+  scope.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+    node.placeholder = t(node.dataset.i18nPlaceholder);
+  });
+  scope.querySelectorAll('[data-i18n-aria-label]').forEach((node) => {
+    node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel));
+  });
+  scope.querySelectorAll('[data-i18n-title]').forEach((node) => {
+    node.title = t(node.dataset.i18nTitle);
+  });
+}
+
+function applyDocumentLanguage(lang) {
+  const rtl = RTL_LANGUAGES.includes(lang);
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = rtl ? 'rtl' : 'ltr';
+
+  document.title = t('meta.title');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', t('meta.title'));
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content', t('meta.description'));
+}
+
+/** Loads a language and repaints all bindings. */
 export async function setLanguage(lang) {
-  if (lang === _currentLang) return;
-  _currentLang = lang;
-  await _loadTranslations(lang);
-  _setDocumentDirection(lang);
+  const next = LANGUAGES.includes(lang) ? lang : DEFAULT_LANGUAGE;
+  translations = await load(next);
+  current = next;
+
+  applyDocumentLanguage(next);
   applyTranslations();
-  _persistLanguage(lang);
-  document.dispatchEvent(new CustomEvent('pf:language-changed', { detail: { lang } }));
+
+  try { localStorage.setItem(STORAGE_KEYS.LANG, next); } catch { /* private mode */ }
+
+  listeners.forEach((fn) => fn(next));
 }
 
-/** Returns the currently active language code. */
-export function getLanguage() {
-  return _currentLang;
-}
-
-/** Returns true when the current language reads right-to-left. */
-export function isRtl() {
-  return RTL_LANGUAGES.includes(_currentLang);
-}
-
-/**
- * Returns the translated string for a dot-notation key.
- * Falls back to the key itself if not found (never crashes).
- * @param {string} key - e.g. 'nav.projects'
- * @param {Record<string, string>} [params] - Optional substitution tokens.
- */
-export function t(key, params) {
-  const value = key.split('.').reduce(
-    (obj, k) => (obj && typeof obj === 'object' ? obj[k] : undefined),
-    _translations,
-  );
-  let result = typeof value === 'string' ? value : key;
-
-  if (params) {
-    result = result.replace(
-      /\{(\w+)\}/g,
-      (_, token) => (params[token] !== undefined ? params[token] : `{${token}}`),
-    );
-  }
-
-  return result;
-}
-
-/** Applies translations to all elements in the document that carry data-i18n attributes. */
-export function applyTranslations() {
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-    el.placeholder = t(el.dataset.i18nPlaceholder);
-  });
-  document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
-    el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
-  });
-  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
-    el.title = t(el.dataset.i18nTitle);
-  });
-
-  const titleEl = document.querySelector('title[data-i18n-page-title]');
-  if (titleEl) {
-    titleEl.textContent = `${t(titleEl.dataset.i18nPageTitle)} | ${Config.APP_NAME}`;
-  }
-}
-
-async function _loadTranslations(lang) {
-  try {
-    const response = await fetch(`/assets/locales/${lang}.json`);
-    if (!response.ok) throw new Error(`Locale file not found: ${lang}.json`);
-    _translations = await response.json();
-  } catch (err) {
-    if (Config.DEBUG) console.warn(`[i18n] Failed to load locale "${lang}":`, err);
-    _translations = {};
-  }
-}
-
-function _setDocumentDirection(lang) {
-  const isRtlLang = RTL_LANGUAGES.includes(lang);
-  document.documentElement.setAttribute('lang', lang);
-  document.documentElement.setAttribute('dir', isRtlLang ? 'rtl' : 'ltr');
-  _toggleRtlStylesheet(isRtlLang);
-}
-
-function _toggleRtlStylesheet(enable) {
-  let link = document.getElementById(CSS_RTL_ID);
-
-  if (enable) {
-    if (!link) {
-      link = document.createElement('link');
-      link.id   = CSS_RTL_ID;
-      link.rel  = 'stylesheet';
-      link.href = '/assets/css/rtl.css';
-      document.head.appendChild(link);
-    }
-  } else if (link) {
-    link.remove();
-  }
-}
-
-function _getStoredLanguage() {
-  try {
-    return localStorage.getItem(Config.STORAGE_KEYS.LANGUAGE) || null;
-  } catch {
-    return null;
-  }
-}
-
-function _persistLanguage(lang) {
-  try {
-    localStorage.setItem(Config.STORAGE_KEYS.LANGUAGE, lang);
-  } catch {
-    /* ignore */
-  }
+/** Reads the language chosen before first paint by boot.js. */
+export function initialLanguage() {
+  const fromDocument = document.documentElement.lang;
+  return LANGUAGES.includes(fromDocument) ? fromDocument : DEFAULT_LANGUAGE;
 }

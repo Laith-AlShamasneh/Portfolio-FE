@@ -1,16 +1,15 @@
 [
   {
-    "experienceId": 1,
-    "company": { "en": "Your Company", "ar": "شركتك" },
-    "role": { "en": ".NET Developer", "ar": "مطوّر .NET" },
+    "id": "current-role",
+    "title": { "en": ".NET Developer", "ar": "مطوّر .NET" },
+    "org": { "en": "Your Company", "ar": "اسم الشركة" },
     "location": { "en": "Amman, Jordan", "ar": "عمّان، الأردن" },
-    "startDate": "2024-07-01",
-    "endDate": null,
-    "isCurrent": true,
-    "description": {
-      "en": "Placeholder description — replace with real responsibilities and measurable impact.",
-      "ar": "وصف مؤقت — استبدله بالمسؤوليات الفعلية والأثر الملموس الذي حققته."
-    },
-    "companyLogoUrl": null
+    "start": "2024-07-01",
+    "end": null,
+    "current": true,
+    "summary": {
+      "en": "PLACEHOLDER — replace with real responsibilities and measurable impact. Aim for two sentences: what you own, and one concrete outcome (a number, a migration, a system you designed).",
+      "ar": "نص مؤقت — استبدله بمسؤولياتك الفعلية وأثرك الملموس. اجعله في جملتين: ما الذي تتولّاه، ونتيجة واحدة محدّدة (رقم أو ترحيل أو نظام صمّمته)."
+    }
   }
 ]

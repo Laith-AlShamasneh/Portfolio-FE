@@ -1,15 +1,15 @@
 [
   {
-    "educationId": 1,
-    "institution": { "en": "Your University", "ar": "جامعتك" },
-    "degree": { "en": "B.Sc. in Computer Science", "ar": "بكالوريوس في علوم الحاسوب" },
-    "fieldOfStudy": { "en": "Software Engineering", "ar": "هندسة البرمجيات" },
-    "startDate": "2020-09-01",
-    "endDate": "2024-06-01",
-    "description": {
-      "en": "Placeholder description — replace with relevant coursework, honors, or projects.",
-      "ar": "وصف مؤقت — استبدله بالمقررات ذات الصلة أو التكريمات أو المشاريع."
-    },
-    "logoUrl": null
+    "id": "degree",
+    "title": { "en": "B.Sc. Computer Science", "ar": "بكالوريوس علوم الحاسوب" },
+    "org": { "en": "Your University", "ar": "اسم الجامعة" },
+    "location": { "en": "Software Engineering", "ar": "هندسة البرمجيات" },
+    "start": "2020-09-01",
+    "end": "2024-06-01",
+    "current": false,
+    "summary": {
+      "en": "PLACEHOLDER — replace with relevant coursework, your graduation project, or any honours worth mentioning.",
+      "ar": "نص مؤقت — استبدله بالمساقات ذات الصلة أو مشروع التخرّج أو أي تكريم يستحق الذكر."
+    }
   }
 ]
