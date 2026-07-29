@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Laith Al-Shamasneh — .NET Developer",
-    "description": "Laith Al-Shamasneh is a .NET developer in Amman, Jordan building clean, secure, well-architected backend systems with ASP.NET Core, SQL Server, and Dapper."
+    "title": "Laith Al-Shamasneh — Software Developer (.NET)",
+    "description": "Laith Al-Shamasneh is a software developer in Amman, Jordan specialising in ASP.NET Core, C#, and Web API — currently leading the backend modernisation of a high-traffic Arabic learning platform."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -22,37 +22,39 @@
   },
   "hero": {
     "availability": "Open to new opportunities",
-    "titleLead": "Backend engineering with",
-    "titleAccent": "clarity and craft",
-    "lede": "I'm Laith — a .NET developer who builds clean, secure, well-architected systems. I care about the parts users never see: sane data models, predictable APIs, and code the next engineer can actually maintain.",
+    "titleLead": "Turning legacy systems into",
+    "titleAccent": "clean .NET architecture",
+    "lede": "I'm Laith — a software developer specialising in ASP.NET Core, C#, and Web API. Right now I'm leading the backend modernisation of a high-traffic Arabic learning platform, migrating a legacy ASP/ADO.NET codebase onto Dapper and Onion Architecture.",
     "ctaWork": "View my work",
     "ctaResume": "Download CV"
   },
   "about": {
     "eyebrow": "About",
-    "title": "Engineering that holds up under pressure",
-    "p1": "I build backend systems for the long run — the kind that stay readable after a year of feature requests. Most of my work lives in ASP.NET Core and SQL Server, where I lean on Clean Architecture, stored procedures, and Dapper to keep data access explicit and fast.",
-    "p2": "I'm equally comfortable owning a feature end to end: designing the schema, writing the API, and shipping the interface that consumes it. Details matter to me — accessibility, error states, and the parts of a product people only notice when they're wrong.",
-    "statYears": "Years building .NET",
-    "statEndpoints": "Production endpoints",
-    "statModules": "Feature modules shipped",
+    "title": "Architecture decisions I can stand behind",
+    "p1": "I work across the full software development lifecycle, but my centre of gravity is the backend: ASP.NET Core, MVC, and Web API. At Bravo Software I lead the migration of a legacy ASP/ADO.NET codebase to a scalable .NET Core architecture — introducing Onion Architecture to decouple the layers and replacing the old data-access code with Dapper for measurably faster queries.",
+    "p2": "I like owning the decisions that are hard to reverse: how the layers talk to each other, where the boundaries sit, what the data access actually costs. Alongside that I run code reviews, help define the coding standards the team works to, and work with QA and product to get features out without drama.",
+    "statYears": "Years professional experience",
+    "statTraining": "Hours of formal .NET training",
+    "statCerts": "Certifications earned",
     "email": "Email",
     "phone": "Phone",
     "location": "Location",
     "locationValue": "Amman, Jordan · Open to remote",
     "focus": "Focus",
-    "focusValue": "ASP.NET Core · SQL Server · Clean Architecture"
+    "focusValue": "ASP.NET Core · Web API · Onion Architecture",
+    "languages": "Languages",
+    "languagesValue": "Arabic (native) · English (professional working proficiency)"
   },
   "skills": {
     "eyebrow": "Toolkit",
     "title": "What I build with",
-    "lede": "The stack I reach for daily, and how confident I am in each part of it.",
+    "lede": "The stack I work in daily, grouped the way I actually think about it.",
     "loadError": "Couldn't load skills right now."
   },
   "work": {
     "eyebrow": "Selected work",
     "title": "Things I've built",
-    "lede": "A few projects that show how I think about architecture, data, and detail.",
+    "lede": "Projects that show how I approach architecture, data access, and getting a system to hold together.",
     "filterLabel": "Filter projects by technology",
     "filterAll": "All",
     "viewDemo": "Live demo",
@@ -75,8 +77,8 @@
     "loadError": "Couldn't load education right now."
   },
   "certificates": {
-    "eyebrow": "Credentials",
-    "title": "Certifications",
+    "eyebrow": "Training",
+    "title": "Professional development",
     "viewCredential": "View credential"
   },
   "contact": {

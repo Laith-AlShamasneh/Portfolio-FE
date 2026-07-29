@@ -31,17 +31,19 @@ any static server works, no port is special.
 
 ## Before you publish — required edits
 
-Search the repo for `PLACEHOLDER` and replace everything it flags.
+Content is populated from the CV in `assets/files/resume.pdf`. Three gaps
+remain, because they aren't in the CV:
 
-| What | Where |
+| Still needed | Where |
 |---|---|
-| Contact-form key | `assets/js/core/config.js` → `CONTACT.accessKey` |
-| Real job history | `assets/data/experience.json` |
-| Real education details | `assets/data/education.json` |
-| Phone number | `index.html` (About section) + locale files |
-| GitHub / LinkedIn URLs | `index.html` (hero + footer), and the JSON-LD `sameAs` block |
-| Your domain | `index.html` (`canonical`, `og:url`, `og:image`), `sitemap.xml`, `robots.txt` |
-| CV file | `assets/files/resume.pdf` |
+| **GitHub profile URL** | `index.html` — hero social list, footer social list, and the JSON-LD `sameAs` array |
+| **University name** | `assets/data/education.json` → `org` (currently `null`, so only "Jordan" renders) |
+| **Contact-form key** | `assets/js/core/config.js` → `CONTACT.accessKey` |
+| **Your domain**, if not `laithalshamasneh.com` | `index.html` (`canonical`, `og:url`, `og:image`), `sitemap.xml`, `robots.txt` |
+
+Optional: `repoUrl` / `demoUrl` are `null` for every project in
+`assets/data/projects.json` — fill in any that have a public repo or live
+deployment and the buttons appear automatically.
 
 ### Contact form
 

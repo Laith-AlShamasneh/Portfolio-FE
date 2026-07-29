@@ -7,7 +7,7 @@
 import { DATA } from '../core/config.js';
 import { loadJson } from '../core/data.js';
 import { el, icon, render } from '../core/dom.js';
-import { fullDate } from '../core/format.js';
+import { monthYear } from '../core/format.js';
 import { pick, t } from '../core/i18n.js';
 import { observe, stagger } from '../ui/reveal.js';
 
@@ -19,7 +19,9 @@ function certificateCard(cert) {
     el('div', {}, [
       el('h3', { class: 'cert-name bidi-auto', text: name }),
       el('p', { class: 'cert-issuer bidi-auto', text: pick(cert.issuer) }),
-      cert.date ? el('p', { class: 'cert-date bidi-auto', text: fullDate(cert.date) }) : null,
+      /* Month + year only — course completion dates in the CV are given as
+         month/year, so rendering a specific day would invent precision. */
+      cert.date ? el('p', { class: 'cert-date bidi-auto', text: monthYear(cert.date) }) : null,
       cert.url
         ? el('a', {
             class: 'cert-link',

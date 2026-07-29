@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Laith Al-Shamasneh — .NET Developer</title>
-<meta name="description" content="Laith Al-Shamasneh is a .NET developer in Amman, Jordan building clean, secure, well-architected backend systems with ASP.NET Core, SQL Server, and Dapper.">
+<title>Laith Al-Shamasneh — Software Developer (.NET)</title>
+<meta name="description" content="Laith Al-Shamasneh is a software developer in Amman, Jordan specialising in ASP.NET Core, C#, and Web API — currently leading the backend modernisation of a high-traffic Arabic learning platform.">
 <meta name="author" content="Laith Al-Shamasneh">
 <meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08090f" media="(prefers-color-scheme: dark)">
@@ -13,14 +13,14 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Laith Al-Shamasneh">
-<meta property="og:title" content="Laith Al-Shamasneh — .NET Developer">
-<meta property="og:description" content="Clean, secure, well-architected backend systems with ASP.NET Core, SQL Server, and Dapper.">
+<meta property="og:title" content="Laith Al-Shamasneh — Software Developer (.NET)">
+<meta property="og:description" content="Specialising in ASP.NET Core, C#, and Web API. Migrating legacy systems onto clean, testable .NET architecture.">
 <meta property="og:url" content="https://laithalshamasneh.com/">
 <meta property="og:image" content="https://laithalshamasneh.com/assets/images/og-image.svg">
-<meta property="og:image:alt" content="Laith Al-Shamasneh — .NET Developer">
+<meta property="og:image:alt" content="Laith Al-Shamasneh — Software Developer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Laith Al-Shamasneh — .NET Developer">
-<meta name="twitter:description" content="Clean, secure, well-architected backend systems with ASP.NET Core, SQL Server, and Dapper.">
+<meta name="twitter:title" content="Laith Al-Shamasneh — Software Developer (.NET)">
+<meta name="twitter:description" content="Specialising in ASP.NET Core, C#, and Web API. Migrating legacy systems onto clean, testable .NET architecture.">
 <meta name="twitter:image" content="https://laithalshamasneh.com/assets/images/og-image.svg">
 
 <!--
@@ -47,12 +47,16 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Laith Al-Shamasneh",
-  "jobTitle": ".NET Developer",
+  "jobTitle": "Software Developer",
   "url": "https://laithalshamasneh.com/",
   "email": "mailto:laithalshamasneh@hotmail.com",
+  "telephone": "+962771103388",
   "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" },
-  "knowsAbout": ["ASP.NET Core", "C#", ".NET", "SQL Server", "Dapper", "Clean Architecture", "REST APIs"],
-  "sameAs": ["https://github.com/", "https://linkedin.com/in/"]
+  "worksFor": { "@type": "Organization", "name": "Bravo Software" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bachelor of Computer Science and its Applications" },
+  "knowsLanguage": ["ar", "en"],
+  "knowsAbout": ["ASP.NET Core", "C#", "Web API", "MVC", "SQL Server", "Dapper", "Entity Framework", "Onion Architecture", "REST APIs"],
+  "sameAs": ["https://www.linkedin.com/in/laithshamasneh20/"]
 }
 </script>
 </head>
@@ -148,14 +152,15 @@
           </p>
 
           <h1 class="hero-title" data-reveal data-reveal-delay="80">
-            <span data-i18n="hero.titleLead">Backend engineering with</span>
-            <span class="accent" data-i18n="hero.titleAccent">clarity and craft</span>
+            <span data-i18n="hero.titleLead">Turning legacy systems into</span>
+            <span class="accent" data-i18n="hero.titleAccent">clean .NET architecture</span>
           </h1>
 
           <p class="hero-lede" data-reveal data-reveal-delay="160" data-i18n="hero.lede">
-            I'm Laith — a .NET developer who builds clean, secure, well-architected
-            systems. I care about the parts users never see: sane data models,
-            predictable APIs, and code the next engineer can actually maintain.
+            I'm Laith — a software developer specialising in ASP.NET Core, C#, and Web
+            API. Right now I'm leading the backend modernisation of a high-traffic
+            Arabic learning platform, migrating a legacy ASP/ADO.NET codebase onto
+            Dapper and Onion Architecture.
           </p>
 
           <div class="cluster hero-actions" data-reveal data-reveal-delay="240">
@@ -172,7 +177,7 @@
           <ul class="cluster-2 cluster hero-social" data-reveal data-reveal-delay="320">
             <li><a class="btn-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
-            <li><a class="btn-icon" href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <li><a class="btn-icon" href="https://www.linkedin.com/in/laithshamasneh20/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
             <li><a class="btn-icon" href="mailto:laithalshamasneh@hotmail.com" aria-label="Email">
               <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
@@ -187,15 +192,19 @@
             <span class="hero-panel-title">EngineerProfile.cs</span>
           </div>
 <pre class="hero-code"><code><span class="tok-com">// Amman, Jordan · UTC+3</span>
-<span class="tok-key">public sealed record</span> <span class="tok-cls">Engineer</span>
+<span class="tok-key">public sealed record</span> <span class="tok-cls">Developer</span>
 {
     <span class="tok-key">public string</span> Name  =&gt; <span class="tok-str">"Laith Al-Shamasneh"</span>;
-    <span class="tok-key">public string</span> Focus =&gt; <span class="tok-str">"Backend / .NET"</span>;
+    <span class="tok-key">public string</span> Role  =&gt; <span class="tok-str">"Software Developer"</span>;
+    <span class="tok-key">public string</span> Focus =&gt; <span class="tok-str">"ASP.NET Core · Web API"</span>;
 
     <span class="tok-key">public string</span>[] Stack =&gt; [
-        <span class="tok-str">"ASP.NET Core"</span>, <span class="tok-str">"C#"</span>,
-        <span class="tok-str">"SQL Server"</span>,   <span class="tok-str">"Dapper"</span>
+        <span class="tok-str">"C#"</span>,         <span class="tok-str">"ASP.NET Core"</span>,
+        <span class="tok-str">"SQL Server"</span>, <span class="tok-str">"Dapper"</span>
     ];
+
+    <span class="tok-com">// migrating legacy ASP/ADO.NET → .NET Core</span>
+    <span class="tok-key">public string</span> Architecture =&gt; <span class="tok-str">"Onion"</span>;
 
     <span class="tok-key">public bool</span> OpenToWork =&gt; <span class="tok-key">true</span>;
 }</code></pre>
@@ -215,35 +224,38 @@
         <div data-reveal="left">
           <p class="eyebrow" data-i18n="about.eyebrow">About</p>
           <h2 class="section-title" id="about-title" data-i18n="about.title">
-            Engineering that holds up under pressure
+            Architecture decisions I can stand behind
           </h2>
           <div class="flow section-lede">
             <p data-i18n="about.p1">
-              I build backend systems for the long run — the kind that stay
-              readable after a year of feature requests. Most of my work lives in
-              ASP.NET Core and SQL Server, where I lean on Clean Architecture,
-              stored procedures, and Dapper to keep data access explicit and fast.
+              I work across the full software development lifecycle, but my centre of
+              gravity is the backend: ASP.NET Core, MVC, and Web API. At Bravo Software
+              I lead the migration of a legacy ASP/ADO.NET codebase to a scalable .NET
+              Core architecture — introducing Onion Architecture to decouple the layers
+              and replacing the old data-access code with Dapper for measurably faster
+              queries.
             </p>
             <p data-i18n="about.p2">
-              I'm equally comfortable owning a feature end to end: designing the
-              schema, writing the API, and shipping the interface that consumes it.
-              Details matter to me — accessibility, error states, and the parts of a
-              product people only notice when they're wrong.
+              I like owning the decisions that are hard to reverse: how the layers talk
+              to each other, where the boundaries sit, what the data access actually
+              costs. Alongside that I run code reviews, help define the coding standards
+              the team works to, and work with QA and product to get features out
+              without drama.
             </p>
           </div>
 
           <dl class="grid stat-row" data-reveal data-reveal-delay="120">
             <div class="stat">
               <dd class="stat-value"><span data-count-to="2">0</span>+</dd>
-              <dt class="stat-label" data-i18n="about.statYears">Years building .NET</dt>
+              <dt class="stat-label" data-i18n="about.statYears">Years professional experience</dt>
             </div>
             <div class="stat">
-              <dd class="stat-value"><span data-count-to="20">0</span>+</dd>
-              <dt class="stat-label" data-i18n="about.statEndpoints">Production endpoints</dt>
+              <dd class="stat-value"><span data-count-to="210">0</span></dd>
+              <dt class="stat-label" data-i18n="about.statTraining">Hours of formal .NET training</dt>
             </div>
             <div class="stat">
-              <dd class="stat-value"><span data-count-to="8">0</span></dd>
-              <dt class="stat-label" data-i18n="about.statModules">Feature modules shipped</dt>
+              <dd class="stat-value"><span data-count-to="3">0</span></dd>
+              <dt class="stat-label" data-i18n="about.statCerts">Certifications earned</dt>
             </div>
           </dl>
         </div>
@@ -261,7 +273,7 @@
               <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
               <div>
                 <p class="fact-label" data-i18n="about.phone">Phone</p>
-                <p class="fact-value bidi-ltr">+962 7 0000 0000</p>
+                <p class="fact-value bidi-ltr">+962 77 110 3388</p>
               </div>
             </li>
             <li class="fact">
@@ -275,7 +287,7 @@
               <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
               <div>
                 <p class="fact-label" data-i18n="about.focus">Focus</p>
-                <p class="fact-value" data-i18n="about.focusValue">ASP.NET Core · SQL Server · Clean Architecture</p>
+                <p class="fact-value" data-i18n="about.focusValue">ASP.NET Core · Web API · Onion Architecture</p>
               </div>
             </li>
           </ul>
@@ -445,7 +457,7 @@
     <ul class="footer-social">
       <li><a class="btn-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
-      <li><a class="btn-icon" href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <li><a class="btn-icon" href="https://www.linkedin.com/in/laithshamasneh20/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
       <li><a class="btn-icon" href="mailto:laithalshamasneh@hotmail.com" aria-label="Email">
         <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>

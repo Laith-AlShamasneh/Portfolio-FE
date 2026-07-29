@@ -1,40 +1,51 @@
 [
   {
     "id": "backend",
-    "name": { "en": "Backend", "ar": "الواجهة الخلفية" },
+    "name": { "en": "Frameworks & Web", "ar": "أطر العمل والويب" },
     "skills": [
-      { "name": "C# / .NET", "level": 90 },
-      { "name": "ASP.NET Core", "level": 88 },
-      { "name": "REST API design", "level": 85 },
-      { "name": "Clean Architecture", "level": 82 }
+      { "name": "ASP.NET Core", "level": 90 },
+      { "name": "Web API / REST", "level": 88 },
+      { "name": "MVC", "level": 85 },
+      { "name": "jQuery", "level": 72 }
+    ]
+  },
+  {
+    "id": "backend-lang",
+    "name": { "en": "Architecture", "ar": "البنية المعمارية" },
+    "skills": [
+      { "name": "Onion Architecture", "level": 88 },
+      { "name": "Clean Architecture principles", "level": 82 },
+      { "name": "N-Tier design", "level": 80 }
     ]
   },
   {
     "id": "database",
-    "name": { "en": "Data", "ar": "البيانات" },
+    "name": { "en": "Databases", "ar": "قواعد البيانات" },
     "skills": [
       { "name": "SQL Server", "level": 88 },
-      { "name": "T-SQL / stored procedures", "level": 85 },
-      { "name": "Dapper", "level": 84 },
-      { "name": "Schema & index design", "level": 78 }
+      { "name": "Dapper", "level": 86 },
+      { "name": "Entity Framework", "level": 76 },
+      { "name": "Oracle", "level": 68 }
     ]
   },
   {
     "id": "frontend",
-    "name": { "en": "Frontend", "ar": "الواجهة الأمامية" },
+    "name": { "en": "Languages", "ar": "اللغات البرمجية" },
     "skills": [
-      { "name": "JavaScript (ES2023+)", "level": 80 },
-      { "name": "HTML & CSS architecture", "level": 82 },
-      { "name": "Accessibility (WCAG)", "level": 74 }
+      { "name": "C#", "level": 90 },
+      { "name": "JavaScript", "level": 78 },
+      { "name": "HTML", "level": 85 },
+      { "name": "CSS", "level": 82 }
     ]
   },
   {
     "id": "tools",
-    "name": { "en": "Practice", "ar": "أدوات وممارسات" },
+    "name": { "en": "Tools & Practices", "ar": "الأدوات والممارسات" },
     "skills": [
       { "name": "Git & code review", "level": 86 },
-      { "name": "Serilog & diagnostics", "level": 78 },
-      { "name": "Docker", "level": 66 }
+      { "name": "Agile / Scrum", "level": 80 },
+      { "name": "Unit testing & debugging", "level": 80 },
+      { "name": "CI/CD basics", "level": 65 }
     ]
   }
 ]

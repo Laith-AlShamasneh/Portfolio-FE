@@ -27,10 +27,3 @@ export function monthYear(value) {
   return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(date);
 }
 
-/** "5 January 2026" / "٥ يناير ٢٠٢٦" */
-export function fullDate(value) {
-  const date = toLocalDate(value);
-  if (!date) return '';
-  const locale = getLanguage() === 'ar' ? 'ar-JO' : 'en-GB';
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
-}

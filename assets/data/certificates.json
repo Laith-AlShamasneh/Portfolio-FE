@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "aspnet-core-advanced",
+    "name": { "en": "ASP.NET Core Advanced — 90 hours", "ar": "ASP.NET Core متقدّم — 90 ساعة" },
+    "issuer": {
+      "en": "Step by Step for Training and Consulting, Amman",
+      "ar": "خطوة بخطوة للتدريب والاستشارات، عمّان"
+    },
+    "date": "2024-12-01",
+    "url": null
+  },
+  {
+    "id": "aspnet-core-5-mvc",
+    "name": { "en": "ASP.NET Core 5 MVC — 80 hours", "ar": "ASP.NET Core 5 MVC — 80 ساعة" },
+    "issuer": {
+      "en": "Step by Step for Training and Consulting, Amman",
+      "ar": "خطوة بخطوة للتدريب والاستشارات، عمّان"
+    },
+    "date": "2023-12-01",
+    "url": null
+  },
+  {
+    "id": "aspnet-core-mvc",
+    "name": { "en": "ASP.NET Core MVC — 40 hours", "ar": "ASP.NET Core MVC — 40 ساعة" },
+    "issuer": { "en": "The Hope International, Amman", "ar": "ذا هوب إنترناشونال، عمّان" },
+    "date": "2022-04-01",
+    "url": null
+  }
+]

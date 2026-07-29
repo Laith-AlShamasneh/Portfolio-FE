@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Gamified reward system">
+  <defs>
+    <linearGradient id="rwBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1226"/>
+      <stop offset="100%" stop-color="#2a1838"/>
+    </linearGradient>
+    <linearGradient id="rwCoin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd9a0"/>
+      <stop offset="100%" stop-color="#f0a955"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#rwBg)"/>
+  <g stroke="#ffffff" stroke-opacity=".05"><path d="M0 130h640M0 230h640"/></g>
+
+  <!-- points climbing -->
+  <g fill="url(#rwCoin)">
+    <circle cx="110" cy="248" r="18"/>
+    <circle cx="166" cy="216" r="18"/>
+    <circle cx="222" cy="180" r="18"/>
+    <circle cx="278" cy="152" r="18"/>
+  </g>
+  <path d="M110 248 166 216 222 180 278 152" fill="none" stroke="#ffd9a0" stroke-opacity=".4" stroke-width="2.5" stroke-dasharray="5 6"/>
+
+  <!-- arrow to prize -->
+  <path d="M312 152h56" stroke="#8b7bff" stroke-width="3" stroke-linecap="round"/>
+  <path d="m360 143 12 9-12 9" fill="none" stroke="#8b7bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- prize -->
+  <g transform="translate(400,104)">
+    <rect x="0" y="34" width="112" height="86" rx="10" fill="#ffffff" fill-opacity=".07" stroke="#a99bff" stroke-opacity=".55" stroke-width="2"/>
+    <rect x="0" y="34" width="112" height="24" rx="6" fill="#a99bff" fill-opacity=".28"/>
+    <path d="M56 34v86" stroke="#a99bff" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M56 34c-14-22-40-8-24 6 6 5 16 6 24 0zM56 34c14-22 40-8 24 6-6 5-16 6-24 0z" fill="#a99bff" fill-opacity=".55"/>
+  </g>
+
+  <text x="64" y="64" fill="#ffffff" fill-opacity=".92" font-family="ui-sans-serif,system-ui,Segoe UI,sans-serif" font-size="24" font-weight="700">Play to Earn</text>
+  <text x="64" y="322" fill="#ffffff" fill-opacity=".42" font-family="ui-monospace,Consolas,monospace" font-size="13">Points engine · Admin + client modules</text>
+</svg>

@@ -1,26 +1,77 @@
 [
   {
-    "id": "mymoney",
+    "id": "learning-platform",
     "order": 1,
+    "status": 2,
+    "title": {
+      "en": "Arabic Learning Platform — backend modernisation",
+      "ar": "منصة تعليم عربية — تحديث الواجهة الخلفية"
+    },
+    "image": "/assets/images/projects/migration.svg",
+    "demoUrl": null,
+    "repoUrl": null,
+    "technologies": ["ASP.NET Core", "Web API", "Dapper", "SQL Server", "Onion Architecture"],
+    "summary": {
+      "en": "Professional work at Bravo Software: migrating a high-traffic platform off legacy ASP/ADO.NET onto ASP.NET Core Web API. Onion Architecture decouples the layers; Dapper replaced the old data-access code and cut query execution time.",
+      "ar": "عمل مهني في Bravo Software: ترحيل منصة عالية الاستخدام من ASP/ADO.NET القديمة إلى ASP.NET Core Web API. بنية Onion Architecture تفصل الطبقات، وDapper حلّ محل شيفرة الوصول القديمة وقلّص زمن تنفيذ الاستعلامات."
+    }
+  },
+  {
+    "id": "restaurant-management",
+    "order": 2,
+    "status": 1,
+    "title": {
+      "en": "Restaurant Management System",
+      "ar": "نظام إدارة المطاعم"
+    },
+    "image": "/assets/images/projects/restaurant.svg",
+    "demoUrl": null,
+    "repoUrl": null,
+    "technologies": ["ASP.NET Core", "C#", "SQL Server", "Bootstrap"],
+    "summary": {
+      "en": "A full-stack management system with real-time menu viewing and table reservations, built to streamline communication between customers and the restaurant and cut the manual booking overhead.",
+      "ar": "نظام إدارة متكامل يتيح استعراض قائمة الطعام لحظيًا وحجز الطاولات، صُمّم لتسهيل التواصل بين الزبائن والمطعم وتقليل العبء اليدوي في الحجوزات."
+    }
+  },
+  {
+    "id": "play-to-earn",
+    "order": 3,
+    "status": 1,
+    "title": {
+      "en": "Gamified Reward System — \"Play to Earn\"",
+      "ar": "نظام مكافآت تفاعلي — \"العب واربح\""
+    },
+    "image": "/assets/images/projects/rewards.svg",
+    "demoUrl": null,
+    "repoUrl": null,
+    "technologies": ["ASP.NET Core", "C#", "JavaScript", "SQL Server"],
+    "summary": {
+      "en": "A web platform with a point-accumulation and prize-exchange engine built to drive engagement, split into separate administrative and client modules so rewards and game logic stay securely managed.",
+      "ar": "منصة ويب بمحرّك لتجميع النقاط واستبدال الجوائز لتعزيز تفاعل المستخدمين، مقسّمة إلى وحدتين منفصلتين للإدارة وللعميل حتى تبقى المكافآت ومنطق اللعبة مُدارة بأمان."
+    }
+  },
+  {
+    "id": "mymoney",
+    "order": 4,
     "status": 2,
     "title": "MyMoney",
     "image": "/assets/images/projects/mymoney.svg",
     "demoUrl": null,
-    "repoUrl": "https://github.com/",
+    "repoUrl": null,
     "technologies": [".NET 10", "ASP.NET Core", "SQL Server", "Dapper", "Serilog"],
     "summary": {
-      "en": "A personal-finance platform built on Clean Architecture — budgets, cash-flow forecasting, recurring transactions, and goals, backed entirely by stored procedures through Dapper.",
-      "ar": "منصة لإدارة الأموال الشخصية مبنية بالعمارة النظيفة — موازنات وتوقّعات للتدفق النقدي ومعاملات متكرّرة وأهداف مالية، تعتمد بالكامل على إجراءات مخزّنة عبر Dapper."
+      "en": "A personal-finance platform built on Clean Architecture — budgets, cash-flow forecasting, recurring transactions, and goals, with every data operation going through stored procedures via Dapper.",
+      "ar": "منصة لإدارة الأموال الشخصية مبنية بالعمارة النظيفة — موازنات وتوقّعات للتدفق النقدي ومعاملات متكرّرة وأهداف مالية، وكل عمليات البيانات تمرّ عبر إجراءات مخزّنة باستخدام Dapper."
     }
   },
   {
     "id": "portfolio",
-    "order": 2,
+    "order": 5,
     "status": 1,
     "title": { "en": "This portfolio", "ar": "هذا الموقع" },
     "image": "/assets/images/projects/portfolio.svg",
     "demoUrl": null,
-    "repoUrl": "https://github.com/",
+    "repoUrl": null,
     "technologies": ["JavaScript", "CSS", "Accessibility", "i18n"],
     "summary": {
       "en": "A dependency-free static site — no framework, no build step, no third-party requests. Fully bilingual with RTL, built to WCAG 2.2 AA, and about 31KB gzipped over the wire.",

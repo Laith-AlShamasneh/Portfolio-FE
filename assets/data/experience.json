@@ -1,15 +1,28 @@
 [
   {
-    "id": "current-role",
-    "title": { "en": ".NET Developer", "ar": "مطوّر .NET" },
-    "org": { "en": "Your Company", "ar": "اسم الشركة" },
+    "id": "bravo-software",
+    "title": { "en": "Software Developer", "ar": "مطوّر برمجيات" },
+    "org": "Bravo Software",
     "location": { "en": "Amman, Jordan", "ar": "عمّان، الأردن" },
-    "start": "2024-07-01",
+    "start": "2024-08-01",
     "end": null,
     "current": true,
     "summary": {
-      "en": "PLACEHOLDER — replace with real responsibilities and measurable impact. Aim for two sentences: what you own, and one concrete outcome (a number, a migration, a system you designed).",
-      "ar": "نص مؤقت — استبدله بمسؤولياتك الفعلية وأثرك الملموس. اجعله في جملتين: ما الذي تتولّاه، ونتيجة واحدة محدّدة (رقم أو ترحيل أو نظام صمّمته)."
+      "en": "Leading the backend transformation of a high-traffic Arabic learning platform — migrating legacy ASP/ADO.NET code to a modern ASP.NET Core Web API. Introduced Onion Architecture to decouple the layers for maintainability and testability, and replaced legacy data access with Dapper, cutting query execution time. I also run code reviews, debug production issues with QA and product, and helped define the coding standards and architecture guidelines the migration follows.",
+      "ar": "أقود تحديث الواجهة الخلفية لمنصة تعليم عربية عالية الاستخدام — بترحيل شيفرة ASP/ADO.NET القديمة إلى ASP.NET Core Web API حديثة. أدخلتُ بنية Onion Architecture لفصل الطبقات وتحسين قابلية الصيانة والاختبار، واستبدلتُ آلية الوصول القديمة إلى البيانات بـ Dapper مما قلّص زمن تنفيذ الاستعلامات. كما أُجري مراجعات الشيفرة، وأعالج مشكلات الإنتاج بالتعاون مع الجودة والمنتج، وساهمتُ في وضع معايير الكتابة وإرشادات البنية المعتمدة في المشروع."
+    }
+  },
+  {
+    "id": "echo-technology",
+    "title": { "en": "Trainee Software Engineer", "ar": "مهندس برمجيات متدرّب" },
+    "org": "Echo Technology",
+    "location": { "en": "Amman, Jordan", "ar": "عمّان، الأردن" },
+    "start": "2024-05-01",
+    "end": "2024-07-01",
+    "current": false,
+    "summary": {
+      "en": "Contributed to full-stack development of enterprise web applications in C#, .NET, and JavaScript. Worked alongside senior engineers to design and deploy features to spec, ran debugging and testing cycles that improved application stability, and took part in peer code reviews.",
+      "ar": "شاركتُ في تطوير تطبيقات ويب مؤسسية متكاملة باستخدام C# و.NET وJavaScript. عملتُ مع مهندسين أقدم على تصميم ونشر ميزات مطابقة للمواصفات، ونفّذتُ دورات تصحيح واختبار حسّنت استقرار التطبيق، وشاركتُ في مراجعات الشيفرة بين الأقران."
     }
   }
 ]

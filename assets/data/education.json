@@ -1,15 +1,15 @@
 [
   {
-    "id": "degree",
-    "title": { "en": "B.Sc. Computer Science", "ar": "بكالوريوس علوم الحاسوب" },
-    "org": { "en": "Your University", "ar": "اسم الجامعة" },
-    "location": { "en": "Software Engineering", "ar": "هندسة البرمجيات" },
+    "id": "bsc",
+    "title": {
+      "en": "B.Sc. Computer Science and its Applications",
+      "ar": "بكالوريوس علوم الحاسوب وتطبيقاته"
+    },
+    "org": null,
+    "location": { "en": "Jordan", "ar": "الأردن" },
     "start": "2020-09-01",
     "end": "2024-06-01",
     "current": false,
-    "summary": {
-      "en": "PLACEHOLDER — replace with relevant coursework, your graduation project, or any honours worth mentioning.",
-      "ar": "نص مؤقت — استبدله بالمساقات ذات الصلة أو مشروع التخرّج أو أي تكريم يستحق الذكر."
-    }
+    "summary": null
   }
 ]
