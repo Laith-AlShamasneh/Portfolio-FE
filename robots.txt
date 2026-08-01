@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://laithalshamasneh.com/sitemap.xml
+Sitemap: https://shmx-dev.com/sitemap.xml
