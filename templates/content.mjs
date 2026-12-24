@@ -19,6 +19,11 @@ export function loadContent() {
   };
 }
 
+/* In right-to-left text the browser moves punctuation at the edge of a Latin word
+   to its other side, showing ".NET" as "NET.". An invisible left-to-right mark on
+   each side holds it in place. */
+const keepLatinIntact = (text) => text.replace(/(?<!\w)\.NET\b|C#/g, (name) => `\u200E${name}\u200E`);
+
 /** The path a language is published at: `/` for English, `/ar/` for Arabic. */
 export const pathFor = (lang) => (lang === 'en' ? '/' : `/${lang}/`);
 
@@ -28,6 +33,8 @@ export const pathFor = (lang) => (lang === 'en' ? '/' : `/${lang}/`);
  */
 export function createContext(content, lang) {
   const { site } = content;
+  const inScript = lang === 'ar' ? keepLatinIntact : (text) => text;
+
   if (site.web3formsKey && !KEY_PATTERN.test(site.web3formsKey)) {
     throw new Error('content/site.json: web3formsKey is not a valid Web3Forms access key');
   }
@@ -36,14 +43,14 @@ export function createContext(content, lang) {
   const t = (key) => {
     const value = key.split('.').reduce((node, part) => node?.[part], content.text[lang]);
     if (typeof value !== 'string') throw new Error(`content/${lang}.json: missing "${key}"`);
-    return value;
+    return inScript(value);
   };
 
   /** A collection field: a plain string, or an object with one entry per language. */
   const pick = (field) => {
     if (field == null || typeof field === 'string') return field ?? '';
     if (typeof field[lang] !== 'string') throw new Error(`Missing "${lang}" translation: ${JSON.stringify(field)}`);
-    return field[lang];
+    return inScript(field[lang]);
   };
 
   /** "2024-08-01" → "Aug 2024". Built from parts to stay clear of time zones. */

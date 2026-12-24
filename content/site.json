@@ -1,6 +1,6 @@
 {
   "url": "https://shmx-dev.com",
-  "name": "Laith Al-Shamasneh",
+  "name": { "en": "Laith Al-Shamasneh", "ar": "ليث الشماسنة" },
   "email": "laithalshamasneh@hotmail.com",
   "phone": "+962 77 110 3388",
   "github": "https://github.com/Laith-AlShamasneh",

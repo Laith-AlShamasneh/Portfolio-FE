@@ -44,9 +44,10 @@ only allows sending to your own inbox.
 
 ```
 content/      All text and data
-templates/    page.mjs (document shell) and one file per section
+templates/    page.mjs (document shell), one file per section, and the
+              migration diagram used in the hero
 styles/       tokens → base → components, joined into one stylesheet
-public/       Copied as is: browser scripts, images, CV, robots.txt
+public/       Copied as is: browser scripts, fonts, images, CV, robots.txt
 tests/        Checks on the finished pages
 build.mjs     Combines the above into dist/
 serve.mjs     Local preview
@@ -66,6 +67,26 @@ serve.mjs     Local preview
 - **Strict security policy.** No inline styles or scripts, and Web3Forms is only
   allowed while the form is on the page. Tests enforce this.
 - **No scroll animations.** They hid finished content and then revealed it.
+
+## Design system
+
+Everything visual comes from `styles/tokens.css`.
+
+- **Colour carries meaning.** Petrol (`--accent`) marks the current system and
+  anything you can act on. Amber (`--legacy`) only ever marks legacy. The
+  `--layer-*` steps deepen from the outer layer to the core. Tests fail if a text
+  pairing drops below WCAG AA contrast in either theme.
+- **Type is Readex Pro,** drawn for Arabic and Latin together and served from
+  this site. The files in `public/assets/fonts` are cut down to weights 400–600
+  and to one script each, so English pages load 19 KB and Arabic pages 34 KB.
+  Anything bolder than 600 would be faked by the browser. Licence: `OFL.txt`.
+- **Nothing moves until the visitor does something,** and nothing moves at all
+  when their system asks for reduced motion.
+- **The migration diagram** is two radio buttons and CSS. Each part has a
+  position for both states in `styles/components.css`; its words are under
+  `migration` in the language files.
+- **`.NET` and `C#` in Arabic** get invisible direction marks at build time.
+  Without them browsers show `NET.` and `#C`. Just write them normally.
 
 ## Publishing
 

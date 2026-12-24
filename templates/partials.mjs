@@ -28,10 +28,7 @@ export const fact = (iconName, label, value) => html`<li class="fact">
             </div>
           </li>`;
 
-export const brand = (site) => html`<a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">LA</span>
-      <span class="brand-name">${site.name}</span>
-    </a>`;
+export const brand = ({ site, pick }) => html`<a class="brand" href="#top">${pick(site.name)}</a>`;
 
 export const socialLinks = (site, className) => html`<ul class="${className}">
       <li><a class="btn-icon" href="${site.github}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${icon('github')}</a></li>

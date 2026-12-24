@@ -74,8 +74,8 @@
     "repoUrl": null,
     "technologies": ["JavaScript", "CSS", "Accessibility", "i18n"],
     "summary": {
-      "en": "A dependency-free static site — no framework, no packages, no third-party requests. Fully bilingual with RTL, built to WCAG 2.2 AA, with a first load under 40 KB before images.",
-      "ar": "موقع ثابت بلا أي اعتماديات — بلا إطار عمل أو حزم برمجية أو طلبات لأطراف خارجية. ثنائي اللغة بالكامل مع دعم RTL، ومبني وفق معيار WCAG 2.2 AA، وحجم التحميل الأول أقل من 40 كيلوبايت دون الصور."
+      "en": "A dependency-free static site — no framework, no packages, no third-party requests. Fully bilingual with RTL, built to WCAG 2.2 AA, with a first load under 55 KB before images, fonts included.",
+      "ar": "موقع ثابت بلا أي اعتماديات — بلا إطار عمل أو حزم برمجية أو طلبات لأطراف خارجية. ثنائي اللغة بالكامل مع دعم RTL، ومبني وفق معيار WCAG 2.2 AA، وحجم التحميل الأول أقل من 55 كيلوبايت شاملًا الخطوط ودون الصور."
     }
   }
 ]

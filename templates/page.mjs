@@ -20,6 +20,9 @@ const NAV = ['about', 'skills', 'work', 'experience', 'contact'];
 
 const OG_LOCALES = { en: 'en_GB', ar: 'ar_JO' };
 
+/* Arabic pages need both scripts: they're full of Latin names such as ASP.NET. */
+const FONTS = { en: ['latin'], ar: ['arabic', 'latin'] };
+
 /* Loaded up front so app.js doesn't discover its imports one round trip later. */
 const MODULES = ['core/dom', 'core/theme', 'features/navigation', 'features/work-filter'];
 
@@ -44,7 +47,7 @@ function structuredData({ site, t, pick, education }, url) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: site.name,
+    name: pick(site.name),
     jobTitle: 'Software Developer',
     description: t('meta.description'),
     url,
@@ -60,7 +63,7 @@ function structuredData({ site, t, pick, education }, url) {
 }
 
 function head(ctx) {
-  const { site, lang, other, t } = ctx;
+  const { site, lang, other, t, pick } = ctx;
   const url = site.url + pathFor(lang);
   const image = `${site.url}/assets/images/og-image.svg`;
 
@@ -71,16 +74,16 @@ function head(ctx) {
 
 <title>${t('meta.title')}</title>
 <meta name="description" content="${t('meta.description')}">
-<meta name="author" content="${site.name}">
-<meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#08090f" media="(prefers-color-scheme: dark)">
+<meta name="author" content="${pick(site.name)}">
+<meta name="theme-color" content="#f1f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1b22" media="(prefers-color-scheme: dark)">
 
 <link rel="canonical" href="${url}">
 ${LANGUAGES.map((code) => html`<link rel="alternate" hreflang="${code}" href="${site.url + pathFor(code)}">
 `)}<link rel="alternate" hreflang="x-default" href="${site.url}/">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${site.name}">
+<meta property="og:site_name" content="${pick(site.name)}">
 <meta property="og:locale" content="${OG_LOCALES[lang]}">
 <meta property="og:locale:alternate" content="${OG_LOCALES[other]}">
 <meta property="og:title" content="${t('meta.title')}">
@@ -94,7 +97,8 @@ ${LANGUAGES.map((code) => html`<link rel="alternate" hreflang="${code}" href="${
 <link rel="apple-touch-icon" href="/assets/images/favicon.svg">
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="stylesheet" href="/assets/css/site.css">
+${FONTS[lang].map((script) => html`<link rel="preload" href="/assets/fonts/readex-pro-${script}.woff2" as="font" type="font/woff2" crossorigin>
+`)}<link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/core/boot.js"></script>
 <script type="module" src="/assets/js/app.js"></script>
 ${MODULES.map((name) => html`<link rel="modulepreload" href="/assets/js/${name}.js">
@@ -105,9 +109,12 @@ ${MODULES.map((name) => html`<link rel="modulepreload" href="/assets/js/${name}.
 
 /* The language link names the other language in that language, so it's tagged
    for screen readers to pronounce it correctly. */
-const header = ({ site, other, t }) => html`<header class="site-header" id="site-header">
+const header = (ctx) => {
+  const { other, t } = ctx;
+
+  return html`<header class="site-header" id="site-header">
   <div class="container">
-    ${brand(site)}
+    ${brand(ctx)}
 
     <nav class="site-nav" id="site-nav" aria-label="${t('a11y.mainNav')}">
       <ul class="nav-list">
@@ -124,12 +131,13 @@ const header = ({ site, other, t }) => html`<header class="site-header" id="site
   </div>
 </header>
 <div class="nav-scrim" id="nav-scrim"></div>`;
+};
 
-const footer = ({ site, t }) => html`<footer class="site-footer">
+const footer = (ctx) => html`<footer class="site-footer">
   <div class="container footer-inner">
-    ${brand(site)}
-    <p class="footer-note bidi-auto">${t('footer.copyright')}</p>
-    ${socialLinks(site, 'footer-social')}
+    ${brand(ctx)}
+    <p class="footer-note bidi-auto">${ctx.t('footer.copyright')}</p>
+    ${socialLinks(ctx.site, 'footer-social')}
   </div>
 </footer>`;
 

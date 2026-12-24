@@ -9,8 +9,7 @@
     "toggleTheme": "Toggle colour theme",
     "toggleMenu": "Toggle navigation menu",
     "closeMenu": "Close navigation menu",
-    "backToTop": "Back to top",
-    "scrollDown": "Scroll to the About section"
+    "backToTop": "Back to top"
   },
   "nav": {
     "about": "About",
@@ -21,12 +20,35 @@
     "langSwitch": "العربية"
   },
   "hero": {
-    "availability": "Open to new opportunities",
-    "titleLead": "Turning legacy systems into",
-    "titleAccent": "clean .NET architecture",
-    "lede": "I'm Laith — a software developer specialising in ASP.NET Core, C#, and Web API. Right now I'm leading the backend modernisation of a high-traffic Arabic learning platform, migrating a legacy ASP/ADO.NET codebase onto Dapper and Onion Architecture.",
+    "title": "Turning legacy systems into clean .NET architecture",
+    "lede": "I'm Laith, a software developer in Amman working in C# and ASP.NET Core. I lead the backend modernisation of a high-traffic Arabic learning platform, moving it from legacy ASP/ADO.NET code to Dapper and Onion Architecture.",
     "ctaWork": "View my work",
-    "ctaResume": "Download CV"
+    "ctaResume": "Download CV",
+    "availability": "Open to new opportunities, in Amman or remotely."
+  },
+  "migration": {
+    "title": "One request, before and after",
+    "legacy": "Legacy",
+    "now": "Now",
+    "request": "Request",
+    "before": {
+      "pages": "ASP pages",
+      "logic": "Page logic",
+      "rules": "Business rules",
+      "data": "ADO.NET queries"
+    },
+    "after": {
+      "api": "API",
+      "apiNote": "ASP.NET Core",
+      "application": "Application",
+      "applicationNote": "Use cases",
+      "domain": "Domain",
+      "domainNote": "Business rules",
+      "data": "Data access",
+      "dataNote": "Dapper"
+    },
+    "legacyCaption": "Any part can call any other, and all of them reach into the database. A small change can break something far away.",
+    "nowCaption": "Each layer has one job, and dependencies only point inward. The database code can change without touching the business rules."
   },
   "about": {
     "eyebrow": "About",

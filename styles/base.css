@@ -1,9 +1,41 @@
 /* ==========================================================================
-   base.css — reset, document defaults, typography, layout primitives
-   Replaces Bootstrap's reset + grid + utilities (~228KB) with the ~5% of it
-   this site actually used. Everything here uses CSS logical properties so
-   RTL needs no separate stylesheet.
+   base.css — fonts, reset, document defaults, typography, layout primitives
+   CSS logical properties throughout, so right-to-left needs no stylesheet of
+   its own.
    ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Fonts
+   Split by script: a browser only fetches a file once the page uses a character
+   from its range, so English readers never download the Arabic letters.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Readex Pro";
+  src: url("/assets/fonts/readex-pro-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+200E-200F, U+2010-2014, U+2018-201E, U+2022, U+2026;
+}
+@font-face {
+  font-family: "Readex Pro";
+  src: url("/assets/fonts/readex-pro-arabic.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC;
+}
+/* Shown until the files above arrive, scaled to the same average width. */
+@font-face {
+  font-family: "Readex Fallback";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 107%;
+  unicode-range: U+0020-024F, U+2010-2026;
+}
+@font-face {
+  font-family: "Readex Fallback";
+  src: local("Segoe UI");
+  size-adjust: 109%;
+  unicode-range: U+0600-06FF;
+}
 
 /* --------------------------------------------------------------------------
    Reset
@@ -38,7 +70,9 @@ body {
               color var(--duration-base) var(--ease-in-out);
 }
 
-:lang(ar) body { font-family: var(--font-arabic); }
+/* The "العربية" link on the English page, set in the system font: one word isn't
+   worth a second font file. */
+html[lang="en"] :lang(ar) { font-family: var(--font-system); }
 
 img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
 
@@ -50,7 +84,7 @@ button, input, textarea, select {
 
 button { background: none; border: none; padding: 0; cursor: pointer; }
 
-a { color: var(--accent-text); text-decoration: none; }
+a { color: var(--accent); text-decoration: none; }
 
 ul, ol { list-style: none; padding: 0; }
 
@@ -62,16 +96,16 @@ html:not(.js) :is(.theme-toggle, .nav-toggle, .filter-bar) { display: none; }
    Typography
    -------------------------------------------------------------------------- */
 h1, h2, h3, h4 {
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
 
-h1 { font-size: var(--text-4xl); font-weight: var(--weight-black); letter-spacing: var(--tracking-tighter); }
-h2 { font-size: var(--text-3xl); font-weight: var(--weight-black); letter-spacing: var(--tracking-tighter); }
-h3 { font-size: var(--text-xl); }
-h4 { font-size: var(--text-lg); }
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-xl); line-height: var(--leading-snug); }
+h4 { font-size: var(--text-lg); line-height: var(--leading-snug); }
 
 p { text-wrap: pretty; }
 
@@ -84,9 +118,6 @@ p { text-wrap: pretty; }
   letter-spacing: var(--tracking-normal);
   line-height: var(--leading-snug);
 }
-
-.text-secondary { color: var(--text-secondary); }
-.text-muted { color: var(--text-muted); }
 
 /* Latin-script strings (tech names, emails, URLs) rendered inside the Arabic
    RTL flow get reordered by the bidi algorithm — ".NET Developer" renders as
@@ -115,11 +146,7 @@ p { text-wrap: pretty; }
 .section-subtle { background-color: var(--bg-subtle); }
 
 .stack { display: flex; flex-direction: column; }
-.stack-2 { gap: var(--space-2); }
-.stack-3 { gap: var(--space-3); }
-.stack-4 { gap: var(--space-4); }
 .stack-5 { gap: var(--space-5); }
-.stack-6 { gap: var(--space-6); }
 
 .cluster {
   display: flex;
@@ -127,8 +154,6 @@ p { text-wrap: pretty; }
   align-items: center;
   gap: var(--space-3);
 }
-.cluster-2 { gap: var(--space-2); }
-.cluster-4 { gap: var(--space-4); }
 
 /* Auto-fitting card grid. `--col-min` sets the smallest a column may get
    before the grid drops one — no breakpoint soup, no col-md-6 col-lg-4. */
@@ -170,7 +195,6 @@ p { text-wrap: pretty; }
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
 }
 
 /* #main only receives focus programmatically (skip link, back-to-top). It's a
@@ -195,8 +219,7 @@ main:focus { outline: none; }
 
 /* --------------------------------------------------------------------------
    Motion preferences
-   Honours the OS-level "reduce motion" setting: kills transitions, scroll
-   animation, and the decorative background motion.
+   Honours the OS-level "reduce motion" setting.
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -31,7 +31,7 @@ const withForm = { ...content, site: { ...site, web3formsKey: TEST_KEY } };
 const read = (path) => readFileSync(join(out, path), 'utf8');
 const all = (text, pattern) => [...text.matchAll(pattern)].map((match) => match[1]);
 const unescape = (text) => text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const visibleText = (page) => unescape(page.replace(/<(script|svg|head)[\s\S]*?<\/\1>/g, '').replace(/<wbr>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+const visibleText = (page) => unescape(page.replace(/<(script|svg|head)[\s\S]*?<\/\1>/g, '').replace(/<wbr>|\u200E/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
 const policy = (page) => unescape(page.match(/Content-Security-Policy" content="([^"]+)"/)[1]);
 
 for (const lang of LANGUAGES) {
@@ -108,6 +108,21 @@ for (const lang of LANGUAGES) {
       }
     });
 
+    test('preloads only the scripts this language is written in', () => {
+      const fonts = all(page, /rel="preload" href="[^"]*readex-pro-(\w+)\.woff2" as="font" type="font\/woff2" crossorigin/g);
+      assert.deepEqual(fonts, lang === 'ar' ? ['arabic', 'latin'] : ['latin']);
+    });
+
+    test('the diagram switch is a labelled, described pair with one choice made', () => {
+      const radios = page.match(/<input [^>]*type="radio"[^>]*>/g);
+      assert.equal(radios.length, 2);
+      assert.equal(radios.filter((tag) => / checked>/.test(tag)).length, 1);
+      for (const tag of radios) {
+        assert.ok(page.includes(`<label for="${tag.match(/ id="([^"]+)"/)[1]}">`));
+        assert.match(tag, /name="system".* aria-describedby="caption-/);
+      }
+    });
+
     test('search metadata matches its own address', () => {
       assert.ok(page.includes(`<link rel="canonical" href="${url}">`));
       assert.ok(page.includes(`<meta property="og:url" content="${url}">`));
@@ -117,10 +132,10 @@ for (const lang of LANGUAGES) {
       assert.ok(data.sameAs.includes(site.github));
     });
 
-    test('first load stays under the 40 KB the site claims', () => {
-      const loaded = [`${pathFor(lang)}index.html`, ...all(page, /<(?:link rel="(?:stylesheet|modulepreload)"|script)[^>]*(?:href|src)="([^"]+)"/g)];
-      const bytes = loaded.reduce((sum, path) => sum + gzipSync(readFileSync(join(out, path))).length, 0);
-      assert.ok(bytes < 40 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
+    test('first load stays under the 55 KB the site claims, fonts included', () => {
+      const loaded = [`${pathFor(lang)}index.html`, ...all(page, /<(?:link rel="(?:stylesheet|modulepreload|preload)"|script)[^>]*(?:href|src)="([^"]+)"/g)];
+      const bytes = loaded.reduce((sum, path) => sum + (path.endsWith('.woff2') ? readFileSync(join(out, path)) : gzipSync(readFileSync(join(out, path)))).length, 0);
+      assert.ok(bytes < 55 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
     });
   });
 }
@@ -157,6 +172,56 @@ describe('site', () => {
   });
 });
 
+describe('styles', () => {
+  const css = read('assets/css/site.css');
+
+  test('every file they load exists', () => {
+    const files = all(css, /url\("?(\/[^")]+)/g);
+    assert.equal(files.length, 2);
+    for (const file of files) assert.ok(existsSync(join(out, file)), `missing: ${file}`);
+  });
+
+  test('every custom property they use is defined', () => {
+    const defined = new Set(all(css, /(--[\w-]+)\s*:/g));
+    for (const name of all(css, /var\((--[\w-]+)\)/g)) assert.ok(defined.has(name), `undefined: ${name}`);
+  });
+
+  const luminance = (hex) => {
+    const [r, g, b] = hex.match(/\w\w/g).map((pair) => parseInt(pair, 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => {
+    const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+    return (light + 0.05) / (dark + 0.05);
+  };
+
+  /* [foreground, backgrounds it is used on, minimum ratio] */
+  const PAIRS = [
+    ['text', ['bg', 'bg-subtle', 'bg-inset', 'surface', 'layer-outer', 'layer-middle', 'legacy-subtle'], 4.5],
+    ['text-secondary', ['bg', 'bg-subtle', 'bg-inset', 'surface'], 4.5],
+    ['text-muted', ['bg', 'bg-subtle', 'bg-inset', 'surface'], 4.5],
+    ['accent', ['bg', 'bg-subtle', 'surface', 'accent-subtle'], 4.5],
+    ['accent-contrast', ['accent', 'accent-hover'], 4.5],
+    ['bg', ['legacy'], 4.5],
+    ['danger', ['bg', 'surface'], 4.5],
+    ['border-strong', ['bg', 'surface'], 3],
+    ['legacy', ['bg', 'legacy-subtle'], 3],
+  ];
+
+  for (const theme of ['light', 'dark']) {
+    test(`text and controls stand out enough in the ${theme} theme`, () => {
+      const block = css.match(new RegExp(`\\[data-theme="${theme}"\\] \\{([^}]*)`))[1];
+      const colour = Object.fromEntries([...block.matchAll(/--([\w-]+): #(\w{6});/g)].map(([, name, hex]) => [name, hex]));
+      for (const [front, backs, minimum] of PAIRS) {
+        for (const back of backs) {
+          const ratio = contrast(colour[front], colour[back]);
+          assert.ok(ratio >= minimum, `${front} on ${back}: ${ratio.toFixed(2)}`);
+        }
+      }
+    });
+  }
+});
+
 describe('contact form', () => {
   test('is absent, and its origin blocked, until a key is set', () => {
     const page = renderPage({ ...content, site: { ...site, web3formsKey: null } }, 'en');
@@ -181,6 +246,11 @@ describe('templates', () => {
     assert.equal(String(html`<p title="${'"x"'}">${'<script>&'}</p>`), '<p title="&quot;x&quot;">&lt;script&gt;&amp;</p>');
     assert.equal(String(html`${[html`<b>${1}</b>`, null, false]}`), '<b>1</b>');
     assert.ok(!String(json({ a: '</script>' })).includes('</script>'));
+  });
+
+  test('Latin names keep their punctuation in Arabic text', () => {
+    assert.match(renderPage(content, 'ar'), /<h1>[^<]*\u200E\.NET\u200E/);
+    assert.doesNotMatch(renderPage(content, 'en'), /\u200E/);
   });
 
   test('a missing translation stops the build', () => {

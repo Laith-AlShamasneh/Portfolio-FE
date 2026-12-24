@@ -16,10 +16,7 @@ const ICONS = {
   'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
   'moon': '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
   'menu': '<path d="M3 6h18M3 12h18M3 18h18"/>',
-  'close': '<path d="M18 6 6 18M6 6l12 12"/>',
   'arrow-up': '<path d="M12 19V5M5 12l7-7 7 7"/>',
-  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
-  'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
   'layers': '<path d="m12 2 9 5-9 5-9-5 9-5zM3 17l9 5 9-5M3 12l9 5 9-5"/>',
   'send': '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>',
   'external': '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>',
@@ -30,7 +27,6 @@ const ICONS = {
   'database': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
   'window': '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20"/>',
   'tools': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-  'folder': '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
 };
 
 export const sprite = () => html`<svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
