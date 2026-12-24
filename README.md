@@ -112,21 +112,18 @@ Everything visual comes from `styles/tokens.css`.
 
 ## Publishing
 
-The site is a Cloudflare Worker named `portfolio`. Every push to `master` goes
-live. `wrangler.jsonc` makes Cloudflare run the tests and the build first, and if
-either fails the live site stays as it was.
+The site is a Cloudflare Worker named `portfolio`. `wrangler.jsonc` makes
+Cloudflare run the tests and the build before each release, and if either fails
+the live site stays as it was.
 
-**Before the first release of this version,** open the Worker in the Cloudflare
-dashboard and check **Settings → Build**:
+**Pushing any branch goes live, not only `master`.** That is how the Worker was set
+up on 24 December 2026. To publish from `master` alone, open the Worker in the
+Cloudflare dashboard and turn off builds for other branches under
+**Settings → Build**.
 
-| Setting | Should be |
-|---|---|
-| Deploy command | `npx wrangler deploy`, with nothing after it |
-| Build command | Empty |
-| Root directory | Empty or `/` |
-
-A deploy command ending in `--assets` and a folder would publish the source files
-instead of the site.
+In the same place, keep the deploy command as `npx wrangler deploy` with no
+`--assets` folder after it, which would publish the source files instead of the
+site.
 
 **To undo a release,** open **Deployments** in the same place and roll back to the
 previous version.
