@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-fe",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node serve.mjs",
+    "build": "node build.mjs",
+    "test": "node --test"
+  }
+}

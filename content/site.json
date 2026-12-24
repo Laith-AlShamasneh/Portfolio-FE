@@ -1,0 +1,12 @@
+{
+  "url": "https://shmx-dev.com",
+  "name": "Laith Al-Shamasneh",
+  "email": "laithalshamasneh@hotmail.com",
+  "phone": "+962 77 110 3388",
+  "github": "https://github.com/Laith-AlShamasneh",
+  "linkedin": "https://www.linkedin.com/in/laithshamasneh20/",
+  "resume": "/assets/files/resume.pdf",
+  "employer": "Bravo Software",
+  "knowsAbout": ["ASP.NET Core", "C#", "Web API", "MVC", "SQL Server", "Dapper", "Entity Framework", "Onion Architecture", "REST APIs"],
+  "web3formsKey": null
+}
