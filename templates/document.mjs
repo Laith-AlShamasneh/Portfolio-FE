@@ -8,13 +8,17 @@ import { FORM_ENDPOINT } from './sections/contact.mjs';
 /* Arabic pages need both scripts: they're full of Latin names such as ASP.NET. */
 const FONTS = { en: ['latin'], ar: ['arabic', 'latin'] };
 
+/* Cloudflare adds its analytics script to every page it serves. The script reports
+   back to this site's own address, so connect-src needs nothing extra. */
+const ANALYTICS = 'https://static.cloudflareinsights.com';
+
 /** The form's origins are only allowed while the form is actually on the page.
     Without script, Web3Forms answers by redirecting to its own site. */
 function contentSecurityPolicy(site) {
   const formOrigin = site.web3formsKey ? new URL(FORM_ENDPOINT).origin : null;
   return [
     "default-src 'self'",
-    "script-src 'self'",
+    `script-src 'self' ${ANALYTICS}`,
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",

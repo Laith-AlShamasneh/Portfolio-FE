@@ -1,7 +1,7 @@
 {
   "name": "Laith Al-Shamasneh, Software Developer",
   "short_name": "Laith",
-  "description": "Software developer in Amman, Jordan, working in ASP.NET Core and C#. Leading the backend modernisation of a high-traffic Arabic learning platform.",
+  "description": "Software developer in Amman, Jordan, working in ASP.NET Core and C#. Building a new Arabic learning platform from the ground up, with AI support.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

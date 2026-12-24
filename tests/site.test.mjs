@@ -110,7 +110,7 @@ for (const lang of LANGUAGES) {
 
     test('nothing on the page is blocked by its own security policy', () => {
       for (const markup of [page, renderPage(withForm, lang)]) {
-        assert.match(policy(markup), /script-src 'self'; style-src 'self'/);
+        assert.match(policy(markup), /script-src 'self' https:\/\/static\.cloudflareinsights\.com; style-src 'self';/);
         assert.doesNotMatch(markup, /\sstyle="|<style|\son\w+="/, 'inline style or handler');
         for (const tag of markup.match(/<script[^>]*>/g)) assert.match(tag, /src="\/|type="application\/(ld\+)?json"/, tag);
       }
@@ -158,10 +158,10 @@ for (const lang of LANGUAGES) {
       assert.ok(source.includes(`<h1>${content.text[lang].hero.title}</h1>`), 'the headline changed: update design/preview-image.html and export it again');
     });
 
-    test('first load stays under the 60 KB the site claims, fonts included', () => {
+    test('first load leaves room for analytics under the 70 KB the site claims, fonts included', () => {
       const loaded = [`${pathFor(lang)}index.html`, ...all(page, /<(?:link rel="(?:stylesheet|modulepreload|preload)"|script)[^>]*(?:href|src)="([^"]+)"/g)];
       const bytes = loaded.reduce((sum, path) => sum + (path.endsWith('.woff2') ? readFileSync(join(out, path)) : gzipSync(readFileSync(join(out, path)))).length, 0);
-      assert.ok(bytes < 60 * 1024, `now ${(bytes / 1024).toFixed(1)} KB: make it lighter, or change the claim in content/projects.json and here`);
+      assert.ok(bytes < 60 * 1024, `now ${(bytes / 1024).toFixed(1)} KB: Cloudflare's script adds 10 KB, so make it lighter, or change the claim in content/projects.json and here`);
     });
   });
 }

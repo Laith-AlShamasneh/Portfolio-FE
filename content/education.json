@@ -5,7 +5,7 @@
       "en": "B.Sc. Computer Science and its Applications",
       "ar": "بكالوريوس علوم الحاسوب وتطبيقاته"
     },
-    "org": null,
+    "org": { "en": "The Hashemite University", "ar": "الجامعة الهاشمية" },
     "location": { "en": "Jordan", "ar": "الأردن" },
     "start": "2020-09-01",
     "end": "2024-06-01",

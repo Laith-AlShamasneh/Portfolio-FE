@@ -32,7 +32,7 @@ Anything that needs translating is an object; names that don't are plain text:
 A missing translation stops the build with a message naming the key.
 
 **Projects:** set `repoUrl` or `demoUrl` and the link appears. A project with a
-`changes` list is told in full, with a Legacy and Now table; the others are short
+`changes` list is told in full, with an Old and New table; the others are short
 rows. The filter offers technologies that at least two of the short rows share.
 
 **Jobs:** `current: true` marks the present one. Search engines are told about it too.
@@ -48,8 +48,6 @@ only allows sending to your own inbox.
 
 **Headline:** it also appears in the picture shown when the site is shared. A test
 reminds you to update `design/preview-image.html`, which says how to export it.
-
-**Still missing:** the university name (`org` in `content/education.json`).
 
 ## How it fits together
 
@@ -77,8 +75,9 @@ wrangler.jsonc  How Cloudflare builds and serves dist/
   visitor who switches to Arabic is taken there on later visits to `/`.
 - **Content can't become markup.** The `html` template escapes every value
   unless it came from another `html` template.
-- **Strict security policy.** No inline styles or scripts, and Web3Forms is only
-  allowed while the form is on the page. Tests enforce this. The policy is in
+- **Strict security policy.** No inline styles or scripts. The one outside script
+  allowed is Cloudflare's visitor analytics (free, about 10 KB), which Cloudflare
+  adds by itself. Web3Forms is only allowed while the form is on the page. Tests enforce this. The policy is in
   `templates/document.mjs`; `public/_headers` adds what only the server can say,
   such as that no other site may show this one in a frame.
 - **Fonts are cached for a year,** everything else is checked on every visit. If
@@ -90,8 +89,8 @@ wrangler.jsonc  How Cloudflare builds and serves dist/
 
 Everything visual comes from `styles/tokens.css`.
 
-- **Colour carries meaning.** Petrol (`--accent`) marks the current system and
-  anything you can act on. Amber (`--legacy`) only ever marks legacy. The
+- **Colour carries meaning.** Petrol (`--accent`) marks the new system and
+  anything you can act on. Amber (`--legacy`) only ever marks the old one. The
   `--layer-*` steps deepen from the outer layer to the core. Tests fail if a text
   pairing drops below WCAG AA contrast in either theme.
 - **Type is Readex Pro,** drawn for Arabic and Latin together and served from
@@ -100,11 +99,11 @@ Everything visual comes from `styles/tokens.css`.
   Anything bolder than 600 would be faked by the browser. Licence: `OFL.txt`.
 - **Nothing moves until the visitor does something,** and nothing moves at all
   when their system asks for reduced motion.
-- **One bold element.** The migration diagram is the only illustration. The rest is
+- **One bold element.** The system diagram is the only illustration. The rest is
   text, start-aligned, with rules between items instead of cards.
 - **No scores or counters.** Skills are plain lists and the training total is a
   sentence, because a visitor can't check a percentage.
-- **The migration diagram** is two radio buttons and CSS. Each part has a
+- **The system diagram** (old and new) is two radio buttons and CSS. Each part has a
   position for both states in `styles/components.css`; its words are under
   `migration` in the language files.
 - **`.NET` and `C#` in Arabic** get invisible direction marks at build time.
@@ -136,8 +135,8 @@ work `npm run dev` is enough.
 
 `npm test` reads the finished pages and fails on missing or untranslated text,
 broken links and files, skipped headings, colours with too little contrast, inline
-code the security policy would block, a first load over 60 KB, and search or
-sharing details that don't match the page.
+code the security policy would block, a first load over 60 KB before analytics,
+and search or sharing details that don't match the page.
 
 It doesn't open a browser. After changing styles or scripts, look at both
 languages, light and dark, at phone width and desktop width, and once with the

@@ -1,6 +1,6 @@
 /**
- * migration-diagram.mjs — one request passing through a system, before and
- * after its architecture is untangled.
+ * migration-diagram.mjs — one request passing through the old system, and
+ * through the new one built to replace it.
  *
  * The same four parts are on the page in both states. Two radio buttons choose
  * the state and the stylesheet moves the parts, so it needs no script. The

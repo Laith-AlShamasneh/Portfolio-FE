@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Laith Al-Shamasneh — Software Developer (.NET)",
-    "description": "Software developer in Amman, Jordan, working in ASP.NET Core and C#. Leading the backend modernisation of a high-traffic Arabic learning platform."
+    "description": "Software developer in Amman, Jordan, working in ASP.NET Core and C#. Building a new Arabic learning platform from the ground up, with AI support."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -20,16 +20,16 @@
     "langSwitch": "العربية"
   },
   "hero": {
-    "title": "Turning legacy systems into clean .NET architecture",
-    "lede": "I'm Laith, a software developer in Amman working in C# and ASP.NET Core. I lead the backend modernisation of a high-traffic Arabic learning platform, moving it from legacy ASP/ADO.NET code to Dapper and Onion Architecture.",
+    "title": "Building new .NET systems from the ground up",
+    "lede": "I'm Laith, a software developer in Amman working in C# and ASP.NET Core. I'm building a new system from scratch for a high-traffic Arabic learning platform. It serves the same business as the old one, with new features and AI support.",
     "ctaWork": "View my work",
     "ctaResume": "Download CV",
     "availability": "Open to new opportunities, in Amman or remotely."
   },
   "migration": {
-    "title": "One request, before and after",
-    "legacy": "Legacy",
-    "now": "Now",
+    "title": "One request, old system and new",
+    "legacy": "Old",
+    "now": "New",
     "request": "Request",
     "before": {
       "pages": "ASP pages",
@@ -52,7 +52,7 @@
   },
   "work": {
     "title": "Selected work",
-    "changes": "What changed",
+    "changes": "The old system and the new one",
     "part": "Part",
     "more": "More projects",
     "filterLabel": "Filter projects by technology",
