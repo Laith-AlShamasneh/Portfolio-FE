@@ -9,7 +9,7 @@
   },
   {
     "name": {"en": "AI", "ar": "الذكاء الاصطناعي"},
-    "skills": ["OpenAI", "Microsoft AI"]
+    "skills": ["OpenAI", "Azure AI Speech"]
   },
   {
     "name": {"en": "Databases", "ar": "قواعد البيانات"},

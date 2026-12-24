@@ -4,13 +4,13 @@
     "order": 1,
     "status": 2,
     "title": {
-      "en": "A new Arabic learning platform, built from scratch",
-      "ar": "منصة تعليم عربية جديدة، مبنية من الصفر"
+      "en": "A B2B learning platform, built from scratch",
+      "ar": "منصة تعليم للمؤسسات (B2B)، مبنية من الصفر"
     },
     "employer": "Bravo Software",
     "summary": {
-      "en": "The old high-traffic platform was built on ASP and ADO.NET. Instead of upgrading it, I'm building a different system from zero for the same business, with its own architecture, new features and AI support.",
-      "ar": "بُنيت المنصة القديمة عالية الاستخدام على ASP وADO.NET. وبدلًا من تحديثها، أبني من الصفر نظامًا مختلفًا للعمل نفسه، ببنية خاصة به وميزات جديدة ودعم للذكاء الاصطناعي."
+      "en": "A platform for Arabic, maths and Islamic studies. Instead of upgrading the old high-traffic system, I'm building a different one from zero for the same business, with its own architecture, new features and AI.",
+      "ar": "منصة لمواد اللغة العربية والرياضيات والتربية الإسلامية. بدلًا من تحديث النظام القديم عالي الاستخدام، أبني من الصفر نظامًا مختلفًا للعمل نفسه، ببنية خاصة به وميزات جديدة وذكاء اصطناعي."
     },
     "changes": [
       {"part": {"en": "Web layer", "ar": "طبقة الويب"}, "before": "ASP", "after": "ASP.NET Core Web API", "result": null},
@@ -20,19 +20,33 @@
     "features": {
       "title": {"en": "What the AI does", "ar": "ما الذي يفعله الذكاء الاصطناعي"},
       "items": [
-        {"name": {"en": "Oral reading", "ar": "القراءة الجهرية"}, "detail": {"en": "Microsoft AI corrects read-aloud work.", "ar": "يصحّح ذكاء Microsoft الاصطناعي القراءة بصوت عالٍ."}},
+        {"name": {"en": "Oral reading", "ar": "القراءة الجهرية"}, "detail": {"en": "Azure AI Speech corrects read-aloud work.", "ar": "يصحّح Azure AI Speech القراءة الجهرية."}},
         {"name": {"en": "Assignments and exams", "ar": "الواجبات والاختبارات"}, "detail": {"en": "OpenAI corrects oral, writing and speaking work.", "ar": "يصحّح OpenAI الأعمال الشفوية والكتابية وأعمال التحدّث."}},
         {"name": {"en": "Lesson planning", "ar": "تخطيط الدروس"}, "detail": {"en": "AI generates the lesson plan and the flow of the lesson.", "ar": "يُنشئ الذكاء الاصطناعي خطة الدرس وتسلسل خطواته."}},
         {"name": {"en": "Conversation", "ar": "المحادثة"}, "detail": {"en": "Users can hold a conversation with AI.", "ar": "يمكن للمستخدمين إجراء محادثة مع الذكاء الاصطناعي."}}
       ]
     },
-    "technologies": ["ASP.NET Core", "Web API", "Dapper", "SQL Server", "Onion Architecture", "OpenAI", "Microsoft AI"],
+    "technologies": ["ASP.NET Core", "Web API", "Dapper", "SQL Server", "Onion Architecture", "OpenAI", "Azure AI Speech"],
+    "demoUrl": null,
+    "repoUrl": null
+  },
+  {
+    "id": "learning-platform-b2c",
+    "order": 2,
+    "status": 1,
+    "title": {"en": "B2C learning platform", "ar": "منصة تعليم للأفراد (B2C)"},
+    "employer": "Bravo Software",
+    "summary": {
+      "en": "A system similar to the B2B platform above, made for individual customers instead of organisations. It's finished and in use.",
+      "ar": "نظام مشابه لمنصة المؤسسات أعلاه، لكنه موجّه إلى الأفراد بدلًا من المؤسسات. اكتمل بناؤه وهو قيد الاستخدام."
+    },
+    "technologies": [],
     "demoUrl": null,
     "repoUrl": null
   },
   {
     "id": "restaurant-management",
-    "order": 2,
+    "order": 3,
     "status": 1,
     "title": {"en": "Restaurant Management System", "ar": "نظام إدارة المطاعم"},
     "summary": {
@@ -45,7 +59,7 @@
   },
   {
     "id": "play-to-earn",
-    "order": 3,
+    "order": 4,
     "status": 1,
     "title": {"en": "Play to Earn, a gamified reward system", "ar": "العب واربح، نظام مكافآت تفاعلي"},
     "summary": {
@@ -58,7 +72,7 @@
   },
   {
     "id": "mymoney",
-    "order": 4,
+    "order": 5,
     "status": 2,
     "title": "MyMoney",
     "summary": {
@@ -71,7 +85,7 @@
   },
   {
     "id": "portfolio",
-    "order": 5,
+    "order": 6,
     "status": 1,
     "title": {"en": "This portfolio", "ar": "هذا الموقع"},
     "summary": {

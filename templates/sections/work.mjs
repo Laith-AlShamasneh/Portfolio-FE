@@ -26,7 +26,7 @@ const filterBar = (projects, { t, pick }) => html`<div class="filter-bar" id="wo
 
 const meta = (project, { t, pick }) => html`<p class="project-meta">${project.employer && html`<span>${pick(project.employer)}</span> `}<span class="status" data-status="${project.status}">${t(STATUS_KEYS[project.status])}</span></p>`;
 
-const tags = (project, { pick }) => html`<ul class="tags">
+const tags = (project, { pick }) => project.technologies.length > 0 && html`<ul class="tags">
               ${project.technologies.map((tech) => html`<li>${pick(tech)}</li>
               `)}
             </ul>`;

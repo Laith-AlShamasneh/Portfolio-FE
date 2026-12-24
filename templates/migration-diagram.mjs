@@ -49,7 +49,7 @@ export const migrationDiagram = ({ t }) => html`<div class="migration" role="rad
         ${part('data', t('migration.before.data'), t('migration.after.data'), t('migration.after.dataNote'))}
         ${part('domain', t('migration.before.rules'), t('migration.after.domain'), t('migration.after.domainNote'))}
         <span class="endpoint endpoint-request">${t('migration.request')}</span>
-        <span class="endpoint endpoint-database">SQL Server</span>
+        <span class="endpoint endpoint-database">${t('migration.database')}</span>
         <svg class="wires wires-now" viewBox="0 0 100 88">
           <marker id="tip-now" viewBox="0 0 4 4" refX="3.4" refY="2" markerWidth="3" markerHeight="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 4 2 0 4z"/></marker>
           <path d="M50 10V40"/>

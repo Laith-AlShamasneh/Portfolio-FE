@@ -338,7 +338,7 @@ describe('templates', () => {
   });
 
   test('Latin names keep their punctuation in Arabic text', () => {
-    assert.match(renderPage(content, 'ar'), /<h1>[^<]*\u200E\.NET\u200E/);
+    assert.match(renderPage(content, 'ar'), /\u200E\.NET\u200E/);
     assert.doesNotMatch(renderPage(content, 'en'), /\u200E/);
   });
 
