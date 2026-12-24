@@ -436,6 +436,14 @@
 .case-study p { margin-block-start: var(--space-4); }
 .case-study .project-meta { margin-block-start: var(--space-2); }
 
+.features { grid-column: 1 / -1; }
+.features dl { display: grid; gap: var(--space-4) var(--space-6); margin-block-start: var(--space-4); }
+@media (min-width: 40rem) { .features dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .features dl { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.features dl > div { padding-block-start: var(--space-4); border-block-start: 1px solid var(--border); line-height: var(--leading-snug); }
+.features dt { font-weight: var(--weight-semibold); }
+.features dd { margin-block-start: var(--space-1); font-size: var(--text-sm); color: var(--text-secondary); }
+
 .project-meta { font-size: var(--text-sm); color: var(--text-secondary); }
 .status { white-space: nowrap; }
 .project-meta .status:not(:first-child) { margin-inline-start: var(--space-3); }
@@ -451,8 +459,8 @@
 .status[data-status="1"]::before { background: var(--accent); }
 .status[data-status="3"]::before { border-color: var(--text-muted); }
 
-/* What changed, part by part. The Now column is one continuous block of the
-   layer colour; Legacy stays bare. */
+/* What changed, part by part. The New column is one continuous block of the
+   layer colour; the Old one stays bare. */
 .changes { inline-size: 100%; border-collapse: separate; border-spacing: 0; line-height: var(--leading-snug); }
 .changes th,
 .changes td { padding: var(--space-4); text-align: start; vertical-align: top; font-weight: var(--weight-normal); }

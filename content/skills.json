@@ -8,6 +8,10 @@
     "skills": ["Onion Architecture", {"en": "Clean Architecture principles", "ar": "مبادئ Clean Architecture"}, {"en": "N-Tier design", "ar": "تصميم N-Tier"}]
   },
   {
+    "name": {"en": "AI", "ar": "الذكاء الاصطناعي"},
+    "skills": ["OpenAI", "Microsoft AI"]
+  },
+  {
     "name": {"en": "Databases", "ar": "قواعد البيانات"},
     "skills": ["SQL Server", "Dapper", "Entity Framework", "Oracle"]
   },

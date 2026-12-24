@@ -15,10 +15,18 @@
     "changes": [
       {"part": {"en": "Web layer", "ar": "طبقة الويب"}, "before": "ASP", "after": "ASP.NET Core Web API", "result": null},
       {"part": {"en": "Structure", "ar": "البنية"}, "before": {"en": "Tightly coupled layers", "ar": "طبقات متشابكة"}, "after": "Onion Architecture", "result": {"en": "Easier to maintain, test and scale", "ar": "أسهل في الصيانة والاختبار والتوسّع"}},
-      {"part": {"en": "Data access", "ar": "الوصول للبيانات"}, "before": "ADO.NET", "after": "Dapper", "result": {"en": "Shorter query times and a more responsive system", "ar": "زمن استعلام أقصر ونظام أسرع استجابة"}},
-      {"part": {"en": "Features", "ar": "الميزات"}, "before": {"en": "The original set", "ar": "الميزات الأصلية"}, "after": {"en": "New features and AI support", "ar": "ميزات جديدة ودعم للذكاء الاصطناعي"}, "result": null}
+      {"part": {"en": "Data access", "ar": "الوصول للبيانات"}, "before": "ADO.NET", "after": "Dapper", "result": {"en": "Shorter query times and a more responsive system", "ar": "زمن استعلام أقصر ونظام أسرع استجابة"}}
     ],
-    "technologies": ["ASP.NET Core", "Web API", "Dapper", "SQL Server", "Onion Architecture"],
+    "features": {
+      "title": {"en": "What the AI does", "ar": "ما الذي يفعله الذكاء الاصطناعي"},
+      "items": [
+        {"name": {"en": "Oral reading", "ar": "القراءة الجهرية"}, "detail": {"en": "Microsoft AI corrects read-aloud work.", "ar": "يصحّح ذكاء Microsoft الاصطناعي القراءة بصوت عالٍ."}},
+        {"name": {"en": "Assignments and exams", "ar": "الواجبات والاختبارات"}, "detail": {"en": "OpenAI corrects oral, writing and speaking work.", "ar": "يصحّح OpenAI الأعمال الشفوية والكتابية وأعمال التحدّث."}},
+        {"name": {"en": "Lesson planning", "ar": "تخطيط الدروس"}, "detail": {"en": "AI generates the lesson plan and the flow of the lesson.", "ar": "يُنشئ الذكاء الاصطناعي خطة الدرس وتسلسل خطواته."}},
+        {"name": {"en": "Conversation", "ar": "المحادثة"}, "detail": {"en": "Users can hold a conversation with AI.", "ar": "يمكن للمستخدمين إجراء محادثة مع الذكاء الاصطناعي."}}
+      ]
+    },
+    "technologies": ["ASP.NET Core", "Web API", "Dapper", "SQL Server", "Onion Architecture", "OpenAI", "Microsoft AI"],
     "demoUrl": null,
     "repoUrl": null
   },

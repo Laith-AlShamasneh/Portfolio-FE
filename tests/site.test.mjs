@@ -49,6 +49,7 @@ for (const lang of LANGUAGES) {
       const expected = [
         ...content.projects.flatMap((item) => [item.title, item.summary, item.employer, ...item.technologies]),
         ...content.projects.flatMap((item) => item.changes ?? []).flatMap((change) => [change.part, change.before, change.after, change.result]),
+        ...content.projects.flatMap((item) => item.features ? [item.features.title, ...item.features.items.flatMap((feature) => [feature.name, feature.detail])] : []),
         ...content.experience.flatMap((item) => [item.title, item.org, item.summary]),
         ...content.education.map((item) => item.title),
         ...content.certificates.flatMap((item) => [item.name, item.issuer]),

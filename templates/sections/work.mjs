@@ -56,6 +56,14 @@ const changesTable = ({ changes }, { t, pick }) => html`<table class="changes">
           </tbody>
         </table>`;
 
+const featureList = ({ features }, { pick }) => features && html`<div class="features">
+          <h4>${pick(features.title)}</h4>
+          <dl>
+            ${features.items.map((item) => html`<div><dt>${pick(item.name)}</dt><dd>${pick(item.detail)}</dd></div>
+            `)}
+          </dl>
+        </div>`;
+
 /** The one project told in full. */
 const caseStudy = (project, ctx) => html`<article class="case-study">
         <div>
@@ -66,6 +74,7 @@ const caseStudy = (project, ctx) => html`<article class="case-study">
           ${links(project, ctx)}
         </div>
         ${changesTable(project, ctx)}
+        ${featureList(project, ctx)}
       </article>
       `;
 

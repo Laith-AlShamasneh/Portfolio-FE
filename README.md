@@ -32,8 +32,9 @@ Anything that needs translating is an object; names that don't are plain text:
 A missing translation stops the build with a message naming the key.
 
 **Projects:** set `repoUrl` or `demoUrl` and the link appears. A project with a
-`changes` list is told in full, with an Old and New table; the others are short
-rows. The filter offers technologies that at least two of the short rows share.
+`changes` list is told in full, with an Old and New table and, if it has one, its
+`features` list. The others are short rows. The filter offers technologies that at
+least two of the short rows share.
 
 **Jobs:** `current: true` marks the present one. Search engines are told about it too.
 

@@ -21,7 +21,7 @@
   },
   "hero": {
     "title": "Building new .NET systems from the ground up",
-    "lede": "I'm Laith, a software developer in Amman working in C# and ASP.NET Core. I'm building a new system from scratch for a high-traffic Arabic learning platform. It serves the same business as the old one, with new features and AI support.",
+    "lede": "I'm Laith, a software developer in Amman working in C# and ASP.NET Core. I'm building a new system from scratch for a high-traffic Arabic learning platform. It serves the same business as the old one, with AI that plans lessons and corrects reading, writing and speaking.",
     "ctaWork": "View my work",
     "ctaResume": "Download CV",
     "availability": "Open to new opportunities, in Amman or remotely."
