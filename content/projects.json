@@ -66,10 +66,10 @@
     "status": 1,
     "title": {"en": "This portfolio", "ar": "هذا الموقع"},
     "summary": {
-      "en": "A static site with no framework, no packages and no third-party requests. Fully bilingual with RTL, built to WCAG 2.2 AA, with a first load under 55 KB, fonts included.",
-      "ar": "موقع ثابت بلا إطار عمل أو حزم برمجية أو طلبات لأطراف خارجية. ثنائي اللغة بالكامل مع دعم RTL، ومبني وفق معيار WCAG 2.2 AA، وحجم التحميل الأول أقل من 55 كيلوبايت شاملًا الخطوط."
+      "en": "A static site with no framework, no packages and no third-party requests. Fully bilingual with RTL, built to WCAG 2.2 AA, with a first load under 60 KB, fonts included.",
+      "ar": "موقع ثابت بلا إطار عمل أو حزم برمجية أو طلبات لأطراف خارجية. ثنائي اللغة بالكامل مع دعم RTL، ومبني وفق معيار WCAG 2.2 AA، وحجم التحميل الأول أقل من 60 كيلوبايت شاملًا الخطوط."
     },
-    "technologies": ["JavaScript", "CSS", "Accessibility", "i18n"],
+    "technologies": ["JavaScript", "CSS", {"en": "Accessibility", "ar": "إمكانية الوصول"}, "i18n"],
     "demoUrl": null,
     "repoUrl": null
   }

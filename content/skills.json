@@ -5,7 +5,7 @@
   },
   {
     "name": {"en": "Architecture", "ar": "البنية المعمارية"},
-    "skills": ["Onion Architecture", "Clean Architecture principles", "N-Tier design"]
+    "skills": ["Onion Architecture", {"en": "Clean Architecture principles", "ar": "مبادئ Clean Architecture"}, {"en": "N-Tier design", "ar": "تصميم N-Tier"}]
   },
   {
     "name": {"en": "Databases", "ar": "قواعد البيانات"},
@@ -17,6 +17,6 @@
   },
   {
     "name": {"en": "Tools & Practices", "ar": "الأدوات والممارسات"},
-    "skills": ["Git & code review", "Agile / Scrum", "Unit testing & debugging", "CI/CD basics"]
+    "skills": [{"en": "Git & code review", "ar": "Git ومراجعة الشيفرة"}, "Agile / Scrum", {"en": "Unit testing & debugging", "ar": "اختبار الوحدات وتصحيح الأخطاء"}, {"en": "CI/CD basics", "ar": "أساسيات CI/CD"}]
   }
 ]

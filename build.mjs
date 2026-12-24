@@ -7,11 +7,12 @@
  * to publish.
  */
 
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGUAGES, loadContent, pathFor } from './templates/content.mjs';
 import { html } from './templates/html.mjs';
+import { renderNotFound } from './templates/not-found.mjs';
 import { renderPage } from './templates/page.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -46,12 +47,16 @@ export function build(outDir = join(ROOT, 'dist')) {
   };
 
   cpSync(join(ROOT, 'public'), outDir, { recursive: true });
-  for (const lang of LANGUAGES) write(`${pathFor(lang)}index.html`, renderPage(content, lang));
+  for (const lang of LANGUAGES) {
+    write(`${pathFor(lang)}index.html`, renderPage(content, lang));
+    write(`${pathFor(lang)}404.html`, renderNotFound(content, lang));
+  }
   write('assets/css/site.css', stylesheet());
   write('sitemap.xml', sitemap(content));
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Run directly, not imported. The real path, in case the folder is a link.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   // Start clean so a file deleted from the source can't linger in the output.
   rmSync(join(ROOT, 'dist'), { recursive: true, force: true });
   build();

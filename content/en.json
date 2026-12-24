@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Laith Al-Shamasneh — Software Developer (.NET)",
-    "description": "Laith Al-Shamasneh is a software developer in Amman, Jordan specialising in ASP.NET Core, C#, and Web API — currently leading the backend modernisation of a high-traffic Arabic learning platform."
+    "description": "Software developer in Amman, Jordan, working in ASP.NET Core and C#. Leading the backend modernisation of a high-traffic Arabic learning platform."
   },
   "a11y": {
     "skipToContent": "Skip to content",
     "mainNav": "Main",
     "toggleTheme": "Toggle colour theme",
-    "toggleMenu": "Toggle navigation menu",
+    "toggleMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "backToTop": "Back to top"
   },
@@ -103,7 +103,7 @@
     "messagePlaceholder": "Tell me a little about the role or project…",
     "submit": "Send message",
     "sending": "Sending…",
-    "success": "Thanks — your message is on its way. I'll reply soon.",
+    "success": "Thanks, your message is on its way. I'll reply soon.",
     "genericError": "Something went wrong. Please try again, or email me directly.",
     "errors": {
       "nameRequired": "Please enter your name.",
@@ -116,6 +116,11 @@
     }
   },
   "footer": {
-    "copyright": "© 2026 Laith Al-Shamasneh. All rights reserved."
+    "copyright": "© Laith Al-Shamasneh. All rights reserved."
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "lede": "The address may be mistyped or out of date. Everything on this site is on the home page.",
+    "home": "Go to the home page"
   }
 }

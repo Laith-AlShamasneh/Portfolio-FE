@@ -4,10 +4,11 @@ import { externalLink } from '../partials.mjs';
 
 export const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 
-/** An address may wrap after the @, never in the middle of a word. */
+/** An address may wrap after the @, never in the middle of a word. The <span>
+    keeps both halves in order in right-to-left Firefox. */
 function emailText(email) {
   const [user, host] = email.split('@');
-  return html`${user}@<wbr>${host}`;
+  return html`<span>${user}@<wbr>${host}</span>`;
 }
 
 /* Needs no script and no third party, so there's always a working way to get in
@@ -48,6 +49,7 @@ const form = ({ site, t, text, lang }) => html`<form class="contact-form" id="co
         <div class="form-foot">
           <button class="btn btn-primary" type="submit" id="cf-submit"><span>${t('contact.submit')}</span></button>
           <span class="spinner" id="cf-spinner" hidden></span>
+          <p class="form-status" id="cf-status" role="status"></p>
         </div>
         <script type="application/json" id="contact-messages">${json({
           submit: t('contact.submit'),

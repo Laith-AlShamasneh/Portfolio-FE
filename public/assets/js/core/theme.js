@@ -11,6 +11,10 @@ const root = document.documentElement;
 
 const getTheme = () => root.getAttribute('data-theme');
 
+function storedTheme() {
+  try { return localStorage.getItem(STORAGE_KEY); } catch { return null; /* storage blocked */ }
+}
+
 function setTheme(theme, { persist = true } = {}) {
   root.setAttribute('data-theme', theme);
   if (persist) {
@@ -26,8 +30,12 @@ export function initTheme() {
   // Follow the OS only while the visitor hasn't made an explicit choice.
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   media.addEventListener('change', (event) => {
-    let explicit = null;
-    try { explicit = localStorage.getItem(STORAGE_KEY); } catch { /* ignore */ }
-    if (!explicit) setTheme(event.matches ? 'dark' : 'light', { persist: false });
+    if (!storedTheme()) setTheme(event.matches ? 'dark' : 'light', { persist: false });
+  });
+
+  // Going Back can restore a page exactly as it was left, old theme included.
+  window.addEventListener('pageshow', (event) => {
+    const theme = event.persisted && storedTheme();
+    if (theme) setTheme(theme, { persist: false });
   });
 }

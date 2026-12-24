@@ -50,7 +50,7 @@ export function experience(ctx) {
       ${group({
         title: t('experience.training'),
         note: t('experience.trainingTotal').replace('{hours}', ctx.hours(totalHours)),
-        id: 'certificates',
+        id: 'certificates', // links to the old Certificates section land here
         entries: certificates.map(course(ctx)),
       })}
     </div>

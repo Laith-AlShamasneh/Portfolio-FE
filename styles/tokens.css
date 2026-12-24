@@ -100,35 +100,38 @@
   --shadow-overlay: 0 18px 40px -12px rgb(19 34 44 / 0.28);
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
+/* Screens only: paper always gets the light colours. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
 
-  --bg: #0f1b22;
-  --bg-subtle: #13232c;
-  --bg-inset: #1a2d37;
-  --surface: #16272f;
+    --bg: #0f1b22;
+    --bg-subtle: #13232c;
+    --bg-inset: #1a2d37;
+    --surface: #16272f;
 
-  --border: #2a3f4a;
-  --border-strong: #6a8490;
+    --border: #2a3f4a;
+    --border-strong: #6a8490;
 
-  --text: #e8eef1;
-  --text-secondary: #a7b7c0;
-  --text-muted: #93a5af;
+    --text: #e8eef1;
+    --text-secondary: #a7b7c0;
+    --text-muted: #93a5af;
 
-  --accent: #6ccad2;
-  --accent-hover: #8ed9df;
-  --accent-contrast: #0b1a20;
-  --accent-subtle: #17323b;
-  --accent-border: #35626c;
+    --accent: #6ccad2;
+    --accent-hover: #8ed9df;
+    --accent-contrast: #0b1a20;
+    --accent-subtle: #17323b;
+    --accent-border: #35626c;
 
-  --layer-outer: #17323b;
-  --layer-middle: #1e4550;
+    --layer-outer: #17323b;
+    --layer-middle: #1e4550;
 
-  --legacy: #f0b840;
-  --legacy-subtle: #2c2411;
+    --legacy: #f0b840;
+    --legacy-subtle: #2c2411;
 
-  --success: #4fd1a0;
-  --danger: #ff8a80;
+    --success: #4fd1a0;
+    --danger: #ff8a80;
 
-  --shadow-overlay: 0 24px 50px -16px rgb(0 0 0 / 0.7);
+    --shadow-overlay: 0 24px 50px -16px rgb(0 0 0 / 0.7);
+  }
 }

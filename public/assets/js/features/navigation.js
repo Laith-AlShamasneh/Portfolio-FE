@@ -154,7 +154,7 @@ function initBackToTop() {
   ).observe(sentinel);
 
   button.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 }); // the stylesheet decides whether it glides
     // Send focus somewhere sensible instead of leaving it on a now-hidden button.
     document.getElementById('main')?.focus?.();
   });

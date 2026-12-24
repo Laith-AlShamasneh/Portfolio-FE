@@ -4,7 +4,6 @@
  */
 
 import { $, $$ } from '../core/dom.js';
-import { showToast } from '../ui/toast.js';
 
 const TIMEOUT_MS = 15000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,6 +60,7 @@ export function initContactForm() {
   const form = $('#contact-form');
   const button = $('#cf-submit');
   const spinner = $('#cf-spinner');
+  const status = $('#cf-status'); // role="status", so changes are read out
   const messages = JSON.parse($('#contact-messages').textContent);
 
   form.noValidate = true; // this module takes over from the browser's own bubbles
@@ -72,6 +72,11 @@ export function initContactForm() {
     });
   });
 
+  const report = (message, tone = '') => {
+    status.textContent = message;
+    status.dataset.tone = tone;
+  };
+
   const setBusy = (busy) => {
     button.disabled = busy;
     spinner.hidden = !busy;
@@ -81,6 +86,7 @@ export function initContactForm() {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
+    report('');
     const values = Object.fromEntries(Object.keys(RULES).map((field) => [field, form.elements[field].value.trim()]));
     const firstInvalid = validate(form, values, messages.errors);
     if (firstInvalid) {
@@ -91,13 +97,15 @@ export function initContactForm() {
     setBusy(true);
     try {
       await send(form, values);
-      showToast(messages.success, 'success');
+      report(messages.success, 'success');
       form.reset();
     } catch (error) {
       console.error('[contact]', error);
-      showToast(messages.genericError, 'error');
+      report(messages.genericError, 'error');
     } finally {
       setBusy(false);
+      // Disabling the button dropped the keyboard focus it had.
+      if (document.activeElement === document.body) button.focus();
     }
   });
 }

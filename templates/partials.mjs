@@ -15,4 +15,4 @@ export const profileLinks = ({ site, t }) => html`<ul class="cluster link-list">
           <li><a class="text-link" href="mailto:${site.email}">${t('contact.email')}</a></li>
         </ul>`;
 
-export const brand = ({ site, pick }) => html`<a class="brand" href="#top">${pick(site.name)}</a>`;
+export const brand = ({ site, pick }, href = '#top') => html`<a class="brand" href="${href}">${pick(site.name)}</a>`;

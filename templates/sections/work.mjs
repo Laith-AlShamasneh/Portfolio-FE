@@ -8,9 +8,9 @@ const MIN_PROJECTS_FOR_FILTERS = 4;
 
 /** Technologies shared by at least two projects: a filter that finds a single one
     saves nobody any time. Most common first, then alphabetical. */
-function sharedTechnologies(projects) {
+function sharedTechnologies(projects, pick) {
   const counts = new Map();
-  for (const tech of projects.flatMap((project) => project.technologies)) {
+  for (const tech of projects.flatMap((project) => project.technologies.map(pick))) {
     counts.set(tech, (counts.get(tech) ?? 0) + 1);
   }
   return [...counts].filter(([, count]) => count > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en')).map(([name]) => name);
@@ -19,7 +19,7 @@ function sharedTechnologies(projects) {
 /* Filtering needs script, so the stylesheet hides the bar until boot.js runs. */
 const filterBar = (projects, { t, pick }) => html`<div class="filter-bar" id="work-filters" role="group" aria-label="${t('work.filterLabel')}">
           <button class="chip" type="button" data-tech="" aria-pressed="true">${t('work.filterAll')}</button>
-          ${sharedTechnologies(projects).map((tech) => html`<button class="chip" type="button" data-tech="${tech}" aria-pressed="false">${pick(tech)}</button>
+          ${sharedTechnologies(projects, pick).map((tech) => html`<button class="chip" type="button" data-tech="${tech}" aria-pressed="false">${tech}</button>
           `)}
         </div>
         <p class="visually-hidden" id="work-status" role="status" data-label="${t('work.shown')}"></p>`;
@@ -69,7 +69,7 @@ const caseStudy = (project, ctx) => html`<article class="case-study">
       </article>
       `;
 
-const projectRow = (project, ctx) => html`<article class="project" data-technologies="${JSON.stringify(project.technologies)}">
+const projectRow = (project, ctx) => html`<article class="project" data-technologies="${JSON.stringify(project.technologies.map(ctx.pick))}">
           <div>
             <h4>${ctx.pick(project.title)}</h4>
             ${meta(project, ctx)}

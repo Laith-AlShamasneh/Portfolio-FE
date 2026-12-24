@@ -1,13 +1,16 @@
 {
-  "name": "Laith Al-Shamasneh — .NET Developer",
-  "short_name": "Laith A.",
-  "description": "Portfolio of Laith Al-Shamasneh, a .NET developer building clean, secure, well-architected backend systems.",
+  "name": "Laith Al-Shamasneh, Software Developer",
+  "short_name": "Laith",
+  "description": "Software developer in Amman, Jordan, working in ASP.NET Core and C#. Leading the backend modernisation of a high-traffic Arabic learning platform.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f1f5f7",
   "theme_color": "#f1f5f7",
   "icons": [
-    { "src": "/assets/images/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "/assets/images/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

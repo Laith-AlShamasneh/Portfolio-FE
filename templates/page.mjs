@@ -1,13 +1,14 @@
 /**
- * page.mjs — the document around the sections: head, header, footer.
+ * page.mjs — the one page: its metadata, header, sections and footer.
  */
 
 import { LANGUAGES, createContext, pathFor } from './content.mjs';
+import { renderDocument } from './document.mjs';
 import { html, json } from './html.mjs';
 import { icon, sprite } from './icons.mjs';
 import { brand, profileLinks } from './partials.mjs';
 import { about } from './sections/about.mjs';
-import { FORM_ENDPOINT, contact } from './sections/contact.mjs';
+import { contact } from './sections/contact.mjs';
 import { experience } from './sections/experience.mjs';
 import { hero } from './sections/hero.mjs';
 import { skills } from './sections/skills.mjs';
@@ -15,67 +16,53 @@ import { work } from './sections/work.mjs';
 
 /* Page order. */
 const SECTIONS = [hero, work, experience, skills, about, contact];
-const NAV = ['work', 'experience', 'skills', 'about', 'contact'];
+export const NAV = ['work', 'experience', 'skills', 'about', 'contact'];
 
 const OG_LOCALES = { en: 'en_GB', ar: 'ar_JO' };
-
-/* Arabic pages need both scripts: they're full of Latin names such as ASP.NET. */
-const FONTS = { en: ['latin'], ar: ['arabic', 'latin'] };
 
 /* Loaded up front so app.js doesn't discover its imports one round trip later. */
 const MODULES = ['core/dom', 'core/theme', 'features/navigation', 'features/work-filter'];
 
-/** The form's origin is only allowed while the form is actually on the page. */
-function contentSecurityPolicy(site) {
-  const formOrigin = site.web3formsKey ? new URL(FORM_ENDPOINT).origin : null;
-  return [
-    "default-src 'self'",
-    "script-src 'self'",
-    "style-src 'self'",
-    "img-src 'self' data:",
-    "font-src 'self'",
-    `connect-src 'self'${formOrigin ? ` ${formOrigin}` : ''}`,
-    `form-action ${formOrigin ?? "'none'"}`,
-    "base-uri 'self'",
-    "object-src 'none'",
-  ].join('; ');
-}
-
-function structuredData({ site, t, pick, education }, url) {
+/** Tells search engines this is a person's profile, and who the person is. */
+function structuredData({ site, lang, t, pick, experience, education }, url) {
+  const job = experience.find((item) => item.current);
   const schools = education.map((item) => pick(item.org)).filter(Boolean);
   return {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: pick(site.name),
-    jobTitle: 'Software Developer',
-    description: t('meta.description'),
-    url,
-    email: `mailto:${site.email}`,
-    telephone: site.phone.replace(/\s/g, ''),
-    address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
-    worksFor: { '@type': 'Organization', name: site.employer },
-    ...(schools.length && { alumniOf: schools.map((name) => ({ '@type': 'CollegeOrUniversity', name })) }),
-    knowsLanguage: LANGUAGES,
-    knowsAbout: site.knowsAbout,
-    sameAs: [site.github, site.linkedin],
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: pick(site.name), inLanguage: LANGUAGES },
+      {
+        '@type': 'ProfilePage',
+        url,
+        name: t('meta.title'),
+        inLanguage: lang,
+        isPartOf: { '@id': `${site.url}/#website` },
+        mainEntity: {
+          '@type': 'Person',
+          '@id': `${site.url}/#person`,
+          name: pick(site.name),
+          description: t('meta.description'),
+          url: `${site.url}/`,
+          email: `mailto:${site.email}`,
+          telephone: site.phone.replace(/\s/g, ''),
+          address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
+          ...(job && { jobTitle: pick(job.title), worksFor: { '@type': 'Organization', name: pick(job.org) } }),
+          ...(schools.length && { alumniOf: schools.map((name) => ({ '@type': 'CollegeOrUniversity', name })) }),
+          knowsLanguage: LANGUAGES,
+          knowsAbout: site.knowsAbout,
+          sameAs: [site.github, site.linkedin],
+        },
+      },
+    ],
   };
 }
 
 function head(ctx) {
   const { site, lang, other, t, pick } = ctx;
   const url = site.url + pathFor(lang);
-  const image = `${site.url}/assets/images/og-image.svg`;
 
-  return html`<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy(site)}">
-
-<title>${t('meta.title')}</title>
-<meta name="description" content="${t('meta.description')}">
+  return html`<meta name="description" content="${t('meta.description')}">
 <meta name="author" content="${pick(site.name)}">
-<meta name="theme-color" content="#f1f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1b22" media="(prefers-color-scheme: dark)">
 
 <link rel="canonical" href="${url}">
 ${LANGUAGES.map((code) => html`<link rel="alternate" hreflang="${code}" href="${site.url + pathFor(code)}">
@@ -88,22 +75,17 @@ ${LANGUAGES.map((code) => html`<link rel="alternate" hreflang="${code}" href="${
 <meta property="og:title" content="${t('meta.title')}">
 <meta property="og:description" content="${t('meta.description')}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${image}">
-<meta property="og:image:alt" content="${t('meta.title')}">
+<meta property="og:image" content="${site.url}/assets/images/preview-${lang}.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${t('hero.title')}">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/images/favicon.svg">
-<link rel="manifest" href="/site.webmanifest">
-
-${FONTS[lang].map((script) => html`<link rel="preload" href="/assets/fonts/readex-pro-${script}.woff2" as="font" type="font/woff2" crossorigin>
-`)}<link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/core/boot.js"></script>
 <script type="module" src="/assets/js/app.js"></script>
 ${MODULES.map((name) => html`<link rel="modulepreload" href="/assets/js/${name}.js">
 `)}
-<script type="application/ld+json">${json(structuredData(ctx, url))}</script>
-</head>`;
+<script type="application/ld+json">${json(structuredData(ctx, url))}</script>`;
 }
 
 /* The language link names the other language in that language, so it's tagged
@@ -143,13 +125,12 @@ const footer = (ctx) => html`<footer class="site-footer">
 /** Renders one complete page. Pure: same content in, same HTML out. */
 export function renderPage(content, lang) {
   const ctx = createContext(content, lang);
-  const { dir, t } = ctx;
+  const { t } = ctx;
 
-  return String(html`<!DOCTYPE html>
-<html lang="${lang}" dir="${dir}">
-${head(ctx)}
-<body>
-<a class="skip-link" href="#main">${t('a11y.skipToContent')}</a>
+  return renderDocument(ctx, {
+    title: t('meta.title'),
+    head: head(ctx),
+    body: html`<a class="skip-link" href="#main">${t('a11y.skipToContent')}</a>
 ${sprite()}
 
 ${header(ctx)}
@@ -162,9 +143,6 @@ ${header(ctx)}
 
 ${footer(ctx)}
 
-<button class="btn-icon to-top" type="button" id="to-top" aria-label="${t('a11y.backToTop')}">${icon('arrow-up')}</button>
-<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
-</body>
-</html>
-`);
+<button class="btn-icon to-top" type="button" id="to-top" aria-label="${t('a11y.backToTop')}">${icon('arrow-up')}</button>`,
+  });
 }

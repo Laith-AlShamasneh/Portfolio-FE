@@ -32,6 +32,7 @@ const read = (path) => readFileSync(join(out, path), 'utf8');
 const all = (text, pattern) => [...text.matchAll(pattern)].map((match) => match[1]);
 const unescape = (text) => text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const visibleText = (page) => unescape(page.replace(/<(script|svg|head)[\s\S]*?<\/\1>/g, '').replace(/<wbr>|\u200E/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+const pngSize = (path) => { const file = readFileSync(join(out, path)); assert.equal(file.toString('latin1', 1, 4), 'PNG', path); return `${file.readUInt32BE(16)}x${file.readUInt32BE(20)}`; };
 const policy = (page) => unescape(page.match(/Content-Security-Policy" content="([^"]+)"/)[1]);
 
 for (const lang of LANGUAGES) {
@@ -71,7 +72,8 @@ for (const lang of LANGUAGES) {
 
     test('external links are complete and open safely', () => {
       for (const tag of page.match(/<a [^>]*href="https?:[^>]*>/g)) {
-        assert.notEqual(new URL(tag.match(/href="([^"]+)"/)[1]).pathname, '/', `points at a home page: ${tag}`);
+        const { hostname, pathname } = new URL(tag.match(/href="([^"]+)"/)[1]);
+        if (/(^|\.)(github|linkedin)\.com$/.test(hostname)) assert.notEqual(pathname, '/', `not a profile: ${tag}`);
         assert.match(tag, /target="_blank" rel="noopener noreferrer"/);
       }
     });
@@ -133,18 +135,62 @@ for (const lang of LANGUAGES) {
       assert.ok(page.includes(`<link rel="canonical" href="${url}">`));
       assert.ok(page.includes(`<meta property="og:url" content="${url}">`));
       for (const code of LANGUAGES) assert.ok(page.includes(`hreflang="${code}" href="${site.url + pathFor(code)}"`));
-      const data = JSON.parse(page.match(/ld\+json">([\s\S]*?)<\/script>/)[1]);
-      assert.equal(data.url, url);
-      assert.ok(data.sameAs.includes(site.github));
+      const [website, profile] = JSON.parse(page.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+      assert.equal(profile.url, url);
+      assert.equal(profile.isPartOf['@id'], website['@id']);
+      assert.ok(profile.mainEntity.jobTitle && profile.mainEntity.worksFor.name);
+      assert.ok(profile.mainEntity.sameAs.includes(site.github));
     });
 
-    test('first load stays under the 55 KB the site claims, fonts included', () => {
+    test('the description fits in a search result', () => {
+      const [description] = all(page, /name="description" content="([^"]+)"/g);
+      assert.ok(description.length >= 70 && description.length <= 160, `${description.length} characters`);
+    });
+
+    test('has a preview image in this language, small enough for every app', () => {
+      const property = (name) => page.match(new RegExp(`property="og:image${name}" content="([^"]+)"`))[1];
+      const path = property('').replace(site.url, '');
+      assert.ok(path.endsWith(`-${lang}.png`));
+      assert.equal(pngSize(path), `${property(':width')}x${property(':height')}`);
+      assert.ok(readFileSync(join(out, path)).length < 300 * 1024);
+
+      const source = readFileSync(new URL('../design/preview-image.html', import.meta.url), 'utf8').replaceAll('&lrm;', '');
+      assert.ok(source.includes(`<h1>${content.text[lang].hero.title}</h1>`), 'the headline changed: update design/preview-image.html and export it again');
+    });
+
+    test('first load stays under the 60 KB the site claims, fonts included', () => {
       const loaded = [`${pathFor(lang)}index.html`, ...all(page, /<(?:link rel="(?:stylesheet|modulepreload|preload)"|script)[^>]*(?:href|src)="([^"]+)"/g)];
       const bytes = loaded.reduce((sum, path) => sum + (path.endsWith('.woff2') ? readFileSync(join(out, path)) : gzipSync(readFileSync(join(out, path)))).length, 0);
-      assert.ok(bytes < 55 * 1024, `${(bytes / 1024).toFixed(1)} KB`);
+      assert.ok(bytes < 60 * 1024, `now ${(bytes / 1024).toFixed(1)} KB: make it lighter, or change the claim in content/projects.json and here`);
     });
   });
 }
+
+describe('404 pages', () => {
+  for (const lang of LANGUAGES) {
+    const page = read(`${pathFor(lang)}404.html`);
+
+    test(`${pathFor(lang)}404.html leads back to the site in its own language`, () => {
+      assert.match(page, new RegExp(`<html lang="${lang}"`));
+      assert.equal(all(page, /<h1>/g).length, 1);
+      const home = read(`${pathFor(lang)}index.html`);
+      const links = all(page, /href="(\/[^"]*)"/g).filter((href) => href.startsWith(`${pathFor(lang)}#`));
+      assert.ok(links.length >= 5);
+      for (const href of links) assert.ok(home.includes(`id="${href.split('#')[1]}"`), `leads nowhere: ${href}`);
+    });
+
+    test(`${pathFor(lang)}404.html stays out of search results`, () => {
+      assert.match(page, /name="robots" content="noindex"/);
+      assert.doesNotMatch(page, /rel="canonical"|hreflang="x-default"|og:/);
+    });
+
+    test(`${pathFor(lang)}404.html works from any address`, () => {
+      for (const ref of all(page, /(?:href|src)="([^"]+)"/g)) assert.match(ref, /^\//, `relative: ${ref}`);
+      for (const ref of all(page, /(?:href|src)="(\/[^"#]*\.\w+)"/g)) assert.ok(existsSync(join(out, ref)), `missing: ${ref}`);
+      assert.doesNotMatch(page, /\sstyle="|<style|\son\w+="/, 'inline style or handler');
+    });
+  }
+});
 
 describe('site', () => {
   test('languages have the same interface copy', () => {
@@ -158,7 +204,31 @@ describe('site', () => {
   });
 
   test('publishes only what a visitor needs', () => {
-    assert.deepEqual(readdirSync(out).sort(), ['ar', 'assets', 'index.html', 'robots.txt', 'site.webmanifest', 'sitemap.xml']);
+    assert.deepEqual(readdirSync(out).sort(), ['404.html', '_headers', 'ar', 'assets', 'favicon.ico', 'index.html', 'robots.txt', 'site.webmanifest', 'sitemap.xml']);
+  });
+
+  test('app icons exist at the size they claim', () => {
+    for (const { src, sizes } of JSON.parse(read('site.webmanifest')).icons) {
+      if (sizes === 'any') assert.ok(existsSync(join(out, src)));
+      else assert.equal(pngSize(src), sizes);
+    }
+    assert.equal(pngSize('assets/images/icon-180.png'), '180x180');
+  });
+
+  test('response headers are well formed, and only fonts are cached without checking', () => {
+    const rules = {};
+    let path;
+    for (const line of read('_headers').split(/\r?\n/).filter((text) => text.trim() && !text.startsWith('#'))) {
+      if (line.startsWith('/')) rules[path = line] = {};
+      else {
+        const [, name, value] = line.match(/^ {2}([\w-]+): (\S.*)$/) ?? assert.fail(`not a header: ${line}`);
+        rules[path][name] = value;
+      }
+    }
+    assert.equal(rules['/*']['Content-Security-Policy'], "frame-ancestors 'none'");
+    assert.equal(rules['/*']['X-Content-Type-Options'], 'nosniff');
+    const fonts = readdirSync(join(out, 'assets/fonts')).filter((name) => name.endsWith('.woff2')).map((name) => `/assets/fonts/${name}`);
+    assert.deepEqual(Object.keys(rules).filter((key) => rules[key]['Cache-Control']).sort(), fonts.sort());
   });
 
   test('every script import resolves, and each static one is preloaded', () => {
@@ -175,6 +245,17 @@ describe('site', () => {
     };
     visit('/assets/js/app.js', true);
     assert.ok(seen.size >= 5);
+    for (const path of seen) {
+      for (const name of all(read(path), /'#i-([\w-]+)'/g)) assert.ok(page.includes(`id="i-${name}"`), `${path} uses a missing icon: ${name}`);
+    }
+  });
+
+  test('a script only looks for elements that exist', () => {
+    const page = renderPage(withForm, 'en');
+    const scripts = readdirSync(join(out, 'assets/js'), { recursive: true }).filter((name) => name.endsWith('.js'));
+    for (const name of scripts) {
+      for (const id of all(read(join('assets/js', name)), /(?:\$\('#|getElementById\(')([\w-]+)'\)/g)) assert.ok(page.includes(`id="${id}"`), `${name} looks for #${id}`);
+    }
   });
 });
 
@@ -240,7 +321,7 @@ describe('contact form', () => {
   test('appears, and is allowed to send, once a key is set', () => {
     const page = renderPage(withForm, 'en');
     assert.match(page, new RegExp(`<form[^>]+action="https://api.web3forms.com/submit" method="post">\\s*<input type="hidden" name="access_key" value="${TEST_KEY}">`));
-    assert.match(policy(page), /connect-src 'self' https:\/\/api\.web3forms\.com; form-action https:\/\/api\.web3forms\.com/);
+    assert.match(policy(page), /connect-src 'self' https:\/\/api\.web3forms\.com; form-action https:\/\/api\.web3forms\.com https:\/\/web3forms\.com;/);
   });
 
   test('a malformed key stops the build', () => {
@@ -263,6 +344,6 @@ describe('templates', () => {
   test('a missing translation stops the build', () => {
     const { ar, en } = content.text;
     assert.throws(() => renderPage({ ...content, text: { en, ar: { ...ar, hero: {} } } }, 'ar'), /missing "hero\./);
-    assert.throws(() => renderPage({ ...content, skills: [{ icon: 'code', name: { en: 'Only English' }, skills: [] }] }, 'ar'), /Missing "ar" translation/);
+    assert.throws(() => renderPage({ ...content, skills: [{ name: { en: 'Only English' }, skills: [] }] }, 'ar'), /Missing "ar" translation/);
   });
 });

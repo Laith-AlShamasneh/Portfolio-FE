@@ -19,7 +19,7 @@ Needs [Node](https://nodejs.org) 20 or newer. There is nothing to install.
 | To change | Edit |
 |---|---|
 | Email, phone, profile links, contact-form key | `content/site.json` |
-| Headings, buttons, intro and About text | `content/en.json` and `content/ar.json` |
+| Headings, buttons, intro, About and 404 text | `content/en.json` and `content/ar.json` |
 | Projects, stack, jobs, education, courses | the matching file in `content/` (stack is `skills.json`) |
 
 Anything that needs translating is an object; names that don't are plain text:
@@ -35,6 +35,8 @@ A missing translation stops the build with a message naming the key.
 `changes` list is told in full, with a Legacy and Now table; the others are short
 rows. The filter offers technologies that at least two of the short rows share.
 
+**Jobs:** `current: true` marks the present one. Search engines are told about it too.
+
 **Courses:** set `hours` on each one. The total is added up for you.
 
 **Contact form:** get a free key from [Web3Forms](https://web3forms.com) and set
@@ -42,19 +44,26 @@ rows. The filter offers technologies that at least two of the short rows share.
 visitors get email, phone and LinkedIn instead. The key is public by design: it
 only allows sending to your own inbox.
 
+**CV:** replace `public/assets/files/resume.pdf`, keeping the name.
+
+**Headline:** it also appears in the picture shown when the site is shared. A test
+reminds you to update `design/preview-image.html`, which says how to export it.
+
 **Still missing:** the university name (`org` in `content/education.json`).
 
 ## How it fits together
 
 ```
-content/      All text and data
-templates/    page.mjs (document shell), one file per section, and the
-              migration diagram used in the hero
-styles/       tokens → base → components, joined into one stylesheet
-public/       Copied as is: browser scripts, fonts, images, CV, robots.txt
-tests/        Checks on the finished pages
-build.mjs     Combines the above into dist/
-serve.mjs     Local preview
+content/        All text and data
+templates/      page.mjs (the page), not-found.mjs (404), document.mjs (the
+                <head> they share), one file per section
+styles/         tokens → base → components, joined into one stylesheet
+public/         Copied as is: browser scripts, fonts, images, CV, _headers
+design/         Source of the sharing picture. Not published.
+tests/          Checks on the finished pages
+build.mjs       Combines the above into dist/
+serve.mjs       Local preview
+wrangler.jsonc  How Cloudflare builds and serves dist/
 ```
 
 `dist/` is generated. Never edit it or commit it.
@@ -69,7 +78,12 @@ serve.mjs     Local preview
 - **Content can't become markup.** The `html` template escapes every value
   unless it came from another `html` template.
 - **Strict security policy.** No inline styles or scripts, and Web3Forms is only
-  allowed while the form is on the page. Tests enforce this.
+  allowed while the form is on the page. Tests enforce this. The policy is in
+  `templates/document.mjs`; `public/_headers` adds what only the server can say,
+  such as that no other site may show this one in a frame.
+- **Fonts are cached for a year,** everything else is checked on every visit. If
+  you change a font file, give it a new name here, in `styles/base.css`, in
+  `templates/document.mjs` and in `public/_headers`.
 - **No scroll animations.** They hid finished content and then revealed it.
 
 ## Design system
@@ -98,13 +112,36 @@ Everything visual comes from `styles/tokens.css`.
 
 ## Publishing
 
-Publish `dist/`, not the repository root.
+The site is a Cloudflare Worker named `portfolio`. Every push to `master` goes
+live. `wrangler.jsonc` makes Cloudflare run the tests and the build first, and if
+either fails the live site stays as it was.
 
-| Host setting | Value |
+**Before the first release of this version,** open the Worker in the Cloudflare
+dashboard and check **Settings → Build**:
+
+| Setting | Should be |
 |---|---|
-| Build command | `npm test && npm run build` |
-| Output directory | `dist` |
+| Deploy command | `npx wrangler deploy`, with nothing after it |
+| Build command | Empty |
+| Root directory | Empty or `/` |
 
-With that build command a failing test stops the release. The root no longer
-contains an `index.html`, so **change these settings before merging this version
-to `master`**, or the live site will go down.
+A deploy command ending in `--assets` and a folder would publish the source files
+instead of the site.
+
+**To undo a release,** open **Deployments** in the same place and roll back to the
+previous version.
+
+To preview exactly what Cloudflare will serve, headers and 404 pages included, run
+`npx wrangler dev`. It downloads Cloudflare's tool the first time. For everyday
+work `npm run dev` is enough.
+
+## What gets checked
+
+`npm test` reads the finished pages and fails on missing or untranslated text,
+broken links and files, skipped headings, colours with too little contrast, inline
+code the security policy would block, a first load over 60 KB, and search or
+sharing details that don't match the page.
+
+It doesn't open a browser. After changing styles or scripts, look at both
+languages, light and dark, at phone width and desktop width, and once with the
+keyboard only.

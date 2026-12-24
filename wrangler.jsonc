@@ -1,0 +1,15 @@
+// How Cloudflare builds and serves the site. Used by "npx wrangler deploy",
+// which Cloudflare runs on every push to master.
+{
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+
+  // Runs before every deploy. If a test fails, nothing is published.
+  "build": { "command": "npm test && npm run build" },
+
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
