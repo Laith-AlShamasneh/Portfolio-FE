@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 
 export const LANGUAGES = ['en', 'ar'];
 const COLLECTIONS = ['projects', 'skills', 'experience', 'education', 'certificates'];
-const DATE_LOCALES = { en: 'en-GB', ar: 'ar-JO' };
+/* Western digits in both languages, matching the rest of the text. */
+const LOCALES = { en: 'en-GB', ar: 'ar-JO-u-nu-latn' };
 const KEY_PATTERN = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../content/${name}.json`, import.meta.url), 'utf8'));
@@ -48,7 +49,8 @@ export function createContext(content, lang) {
 
   /** A collection field: a plain string, or an object with one entry per language. */
   const pick = (field) => {
-    if (field == null || typeof field === 'string') return field ?? '';
+    if (field == null) return '';
+    if (typeof field === 'string') return inScript(field);
     if (typeof field[lang] !== 'string') throw new Error(`Missing "${lang}" translation: ${JSON.stringify(field)}`);
     return inScript(field[lang]);
   };
@@ -56,8 +58,14 @@ export function createContext(content, lang) {
   /** "2024-08-01" → "Aug 2024". Built from parts to stay clear of time zones. */
   const monthYear = (value) => {
     const [year, month] = value.split('-').map(Number);
-    return new Intl.DateTimeFormat(DATE_LOCALES[lang], { month: 'short', year: 'numeric' }).format(new Date(year, month - 1, 1));
+    return new Intl.DateTimeFormat(LOCALES[lang], { month: 'short', year: 'numeric' }).format(new Date(year, month - 1, 1));
   };
 
-  return { ...content, lang, dir: lang === 'ar' ? 'rtl' : 'ltr', other: lang === 'ar' ? 'en' : 'ar', t, pick, monthYear };
+  /** 210 → "210 hours", with the right plural in each language. */
+  const hours = (value) => new Intl.NumberFormat(LOCALES[lang], { style: 'unit', unit: 'hour', unitDisplay: 'long' }).format(value);
+
+  /** Joins what there is with the language's own comma. */
+  const list = (...items) => items.filter(Boolean).join(lang === 'ar' ? '، ' : ', ');
+
+  return { ...content, lang, dir: lang === 'ar' ? 'rtl' : 'ltr', other: lang === 'ar' ? 'en' : 'ar', t, pick, monthYear, hours, list };
 }

@@ -1,4 +1,4 @@
-/** work-filter.js — shows only the projects that use the chosen technology. */
+/** work-filter.js — shows only the smaller projects that use the chosen technology. */
 
 import { $, $$ } from '../core/dom.js';
 
@@ -8,7 +8,7 @@ export function initWorkFilter() {
 
   const chips = $$('.chip', bar);
   const status = $('#work-status');
-  const cards = $$('#work-grid .project-card').map((node) => ({
+  const cards = $$('#work-grid .project').map((node) => ({
     node,
     technologies: JSON.parse(node.dataset.technologies),
   }));

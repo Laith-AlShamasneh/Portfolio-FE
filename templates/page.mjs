@@ -5,9 +5,8 @@
 import { LANGUAGES, createContext, pathFor } from './content.mjs';
 import { html, json } from './html.mjs';
 import { icon, sprite } from './icons.mjs';
-import { brand, socialLinks } from './partials.mjs';
+import { brand, profileLinks } from './partials.mjs';
 import { about } from './sections/about.mjs';
-import { certificates } from './sections/certificates.mjs';
 import { FORM_ENDPOINT, contact } from './sections/contact.mjs';
 import { experience } from './sections/experience.mjs';
 import { hero } from './sections/hero.mjs';
@@ -15,8 +14,8 @@ import { skills } from './sections/skills.mjs';
 import { work } from './sections/work.mjs';
 
 /* Page order. */
-const SECTIONS = [hero, about, skills, work, experience, certificates, contact];
-const NAV = ['about', 'skills', 'work', 'experience', 'contact'];
+const SECTIONS = [hero, work, experience, skills, about, contact];
+const NAV = ['work', 'experience', 'skills', 'about', 'contact'];
 
 const OG_LOCALES = { en: 'en_GB', ar: 'ar_JO' };
 
@@ -136,8 +135,8 @@ const header = (ctx) => {
 const footer = (ctx) => html`<footer class="site-footer">
   <div class="container footer-inner">
     ${brand(ctx)}
-    <p class="footer-note bidi-auto">${ctx.t('footer.copyright')}</p>
-    ${socialLinks(ctx.site, 'footer-social')}
+    <p class="footer-note">${ctx.t('footer.copyright')}</p>
+    ${profileLinks(ctx)}
   </div>
 </footer>`;
 

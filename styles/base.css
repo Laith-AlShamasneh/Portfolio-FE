@@ -119,15 +119,8 @@ p { text-wrap: pretty; }
   line-height: var(--leading-snug);
 }
 
-/* Latin-script strings (tech names, emails, URLs) rendered inside the Arabic
-   RTL flow get reordered by the bidi algorithm — ".NET Developer" renders as
-   "NET Developer.". `plaintext` resolves each element's direction from its own
-   first strong character instead of the ambient one. */
-.bidi-auto { unicode-bidi: plaintext; }
-
-/* Digits/symbols have no strong directional character at all, so `plaintext`
-   has nothing to resolve and falls back to the ambient RTL. Phone numbers must
-   be forced LTR explicitly. */
+/* A phone number has no letters to give it a direction, so right-to-left text
+   would reorder its groups. */
 .bidi-ltr { direction: ltr; unicode-bidi: isolate; }
 
 /* --------------------------------------------------------------------------
@@ -140,13 +133,8 @@ p { text-wrap: pretty; }
   padding-inline: var(--container-pad);
 }
 
-.container-narrow { max-width: var(--container-narrow); }
-
 .section { padding-block: var(--section-gap); position: relative; }
-.section-subtle { background-color: var(--bg-subtle); }
-
-.stack { display: flex; flex-direction: column; }
-.stack-5 { gap: var(--space-5); }
+.section-band { background-color: var(--bg-subtle); }
 
 .cluster {
   display: flex;
@@ -154,27 +142,6 @@ p { text-wrap: pretty; }
   align-items: center;
   gap: var(--space-3);
 }
-
-/* Auto-fitting card grid. `--col-min` sets the smallest a column may get
-   before the grid drops one — no breakpoint soup, no col-md-6 col-lg-4. */
-.grid {
-  display: grid;
-  gap: var(--grid-gap, var(--space-5));
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--col-min, 18rem), 100%), 1fr));
-}
-
-/* Explicit two-column split for editorial sections (about, timelines). */
-.split {
-  display: grid;
-  gap: clamp(var(--space-6), 4vw, var(--space-9));
-  align-items: start;
-}
-@media (min-width: 60rem) {
-  .split { grid-template-columns: var(--split, 1fr 1fr); }
-  .split-sticky > :first-child { position: sticky; top: calc(var(--header-height) + var(--space-6)); }
-}
-
-.flow > * + * { margin-block-start: var(--flow-space, var(--space-4)); }
 
 /* --------------------------------------------------------------------------
    Accessibility helpers

@@ -4,78 +4,73 @@
     "order": 1,
     "status": 2,
     "title": {
-      "en": "Arabic Learning Platform — backend modernisation",
-      "ar": "منصة تعليم عربية — تحديث الواجهة الخلفية"
+      "en": "Backend modernisation of an Arabic learning platform",
+      "ar": "تحديث الواجهة الخلفية لمنصة تعليم عربية"
     },
-    "image": "/assets/images/projects/migration.svg",
-    "demoUrl": null,
-    "repoUrl": null,
-    "technologies": ["ASP.NET Core", "Web API", "Dapper", "SQL Server", "Onion Architecture"],
+    "employer": "Bravo Software",
     "summary": {
-      "en": "Professional work at Bravo Software: migrating a high-traffic platform off legacy ASP/ADO.NET onto ASP.NET Core Web API. Onion Architecture decouples the layers; Dapper replaced the old data-access code and cut query execution time.",
-      "ar": "عمل مهني في Bravo Software: ترحيل منصة عالية الاستخدام من ASP/ADO.NET القديمة إلى ASP.NET Core Web API. بنية Onion Architecture تفصل الطبقات، وDapper حلّ محل شيفرة الوصول القديمة وقلّص زمن تنفيذ الاستعلامات."
-    }
+      "en": "I lead the move of this high-traffic platform from legacy ASP/ADO.NET to ASP.NET Core. I introduced its new layered structure and replaced the old data-access code.",
+      "ar": "أقود نقل هذه المنصة عالية الاستخدام من ASP/ADO.NET القديمة إلى ASP.NET Core. أدخلتُ بنيتها الجديدة متعدّدة الطبقات، واستبدلتُ شيفرة الوصول القديمة إلى البيانات."
+    },
+    "changes": [
+      {"part": {"en": "Web layer", "ar": "طبقة الويب"}, "before": "ASP", "after": "ASP.NET Core Web API", "result": null},
+      {"part": {"en": "Structure", "ar": "البنية"}, "before": {"en": "Tightly coupled layers", "ar": "طبقات متشابكة"}, "after": "Onion Architecture", "result": {"en": "Easier to maintain, test and scale", "ar": "أسهل في الصيانة والاختبار والتوسّع"}},
+      {"part": {"en": "Data access", "ar": "الوصول للبيانات"}, "before": "ADO.NET", "after": "Dapper", "result": {"en": "Shorter query times and a more responsive system", "ar": "زمن استعلام أقصر ونظام أسرع استجابة"}}
+    ],
+    "technologies": ["ASP.NET Core", "Web API", "Dapper", "SQL Server", "Onion Architecture"],
+    "demoUrl": null,
+    "repoUrl": null
   },
   {
     "id": "restaurant-management",
     "order": 2,
     "status": 1,
-    "title": {
-      "en": "Restaurant Management System",
-      "ar": "نظام إدارة المطاعم"
-    },
-    "image": "/assets/images/projects/restaurant.svg",
-    "demoUrl": null,
-    "repoUrl": null,
-    "technologies": ["ASP.NET Core", "C#", "SQL Server", "Bootstrap"],
+    "title": {"en": "Restaurant Management System", "ar": "نظام إدارة المطاعم"},
     "summary": {
       "en": "A full-stack management system with real-time menu viewing and table reservations, built to streamline communication between customers and the restaurant and cut the manual booking overhead.",
       "ar": "نظام إدارة متكامل يتيح استعراض قائمة الطعام لحظيًا وحجز الطاولات، صُمّم لتسهيل التواصل بين الزبائن والمطعم وتقليل العبء اليدوي في الحجوزات."
-    }
+    },
+    "technologies": ["ASP.NET Core", "C#", "SQL Server", "Bootstrap"],
+    "demoUrl": null,
+    "repoUrl": null
   },
   {
     "id": "play-to-earn",
     "order": 3,
     "status": 1,
-    "title": {
-      "en": "Gamified Reward System — \"Play to Earn\"",
-      "ar": "نظام مكافآت تفاعلي — \"العب واربح\""
-    },
-    "image": "/assets/images/projects/rewards.svg",
-    "demoUrl": null,
-    "repoUrl": null,
-    "technologies": ["ASP.NET Core", "C#", "JavaScript", "SQL Server"],
+    "title": {"en": "Play to Earn, a gamified reward system", "ar": "العب واربح، نظام مكافآت تفاعلي"},
     "summary": {
       "en": "A web platform with a point-accumulation and prize-exchange engine built to drive engagement, split into separate administrative and client modules so rewards and game logic stay securely managed.",
       "ar": "منصة ويب بمحرّك لتجميع النقاط واستبدال الجوائز لتعزيز تفاعل المستخدمين، مقسّمة إلى وحدتين منفصلتين للإدارة وللعميل حتى تبقى المكافآت ومنطق اللعبة مُدارة بأمان."
-    }
+    },
+    "technologies": ["ASP.NET Core", "C#", "JavaScript", "SQL Server"],
+    "demoUrl": null,
+    "repoUrl": null
   },
   {
     "id": "mymoney",
     "order": 4,
     "status": 2,
     "title": "MyMoney",
-    "image": "/assets/images/projects/mymoney.svg",
-    "demoUrl": null,
-    "repoUrl": null,
-    "technologies": [".NET 10", "ASP.NET Core", "SQL Server", "Dapper", "Serilog"],
     "summary": {
-      "en": "A personal-finance platform built on Clean Architecture — budgets, cash-flow forecasting, recurring transactions, and goals, with every data operation going through stored procedures via Dapper.",
-      "ar": "منصة لإدارة الأموال الشخصية مبنية بالعمارة النظيفة — موازنات وتوقّعات للتدفق النقدي ومعاملات متكرّرة وأهداف مالية، وكل عمليات البيانات تمرّ عبر إجراءات مخزّنة باستخدام Dapper."
-    }
+      "en": "A personal-finance platform built on Clean Architecture, with budgets, cash-flow forecasting, recurring transactions and goals. Every data operation goes through stored procedures via Dapper.",
+      "ar": "منصة لإدارة الأموال الشخصية مبنية بالعمارة النظيفة، تشمل الموازنات وتوقّعات التدفق النقدي والمعاملات المتكرّرة والأهداف المالية. كل عمليات البيانات تمرّ عبر إجراءات مخزّنة باستخدام Dapper."
+    },
+    "technologies": [".NET 10", "ASP.NET Core", "SQL Server", "Dapper", "Serilog"],
+    "demoUrl": null,
+    "repoUrl": null
   },
   {
     "id": "portfolio",
     "order": 5,
     "status": 1,
-    "title": { "en": "This portfolio", "ar": "هذا الموقع" },
-    "image": "/assets/images/projects/portfolio.svg",
-    "demoUrl": null,
-    "repoUrl": null,
-    "technologies": ["JavaScript", "CSS", "Accessibility", "i18n"],
+    "title": {"en": "This portfolio", "ar": "هذا الموقع"},
     "summary": {
-      "en": "A dependency-free static site — no framework, no packages, no third-party requests. Fully bilingual with RTL, built to WCAG 2.2 AA, with a first load under 55 KB before images, fonts included.",
-      "ar": "موقع ثابت بلا أي اعتماديات — بلا إطار عمل أو حزم برمجية أو طلبات لأطراف خارجية. ثنائي اللغة بالكامل مع دعم RTL، ومبني وفق معيار WCAG 2.2 AA، وحجم التحميل الأول أقل من 55 كيلوبايت شاملًا الخطوط ودون الصور."
-    }
+      "en": "A static site with no framework, no packages and no third-party requests. Fully bilingual with RTL, built to WCAG 2.2 AA, with a first load under 55 KB, fonts included.",
+      "ar": "موقع ثابت بلا إطار عمل أو حزم برمجية أو طلبات لأطراف خارجية. ثنائي اللغة بالكامل مع دعم RTL، ومبني وفق معيار WCAG 2.2 AA، وحجم التحميل الأول أقل من 55 كيلوبايت شاملًا الخطوط."
+    },
+    "technologies": ["JavaScript", "CSS", "Accessibility", "i18n"],
+    "demoUrl": null,
+    "repoUrl": null
   }
 ]

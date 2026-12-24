@@ -46,11 +46,12 @@ for (const lang of LANGUAGES) {
     test('contains all content without JavaScript', () => {
       const text = visibleText(page);
       const expected = [
-        ...content.projects.flatMap((item) => [item.title, item.summary, ...item.technologies]),
+        ...content.projects.flatMap((item) => [item.title, item.summary, item.employer, ...item.technologies]),
+        ...content.projects.flatMap((item) => item.changes ?? []).flatMap((change) => [change.part, change.before, change.after, change.result]),
         ...content.experience.flatMap((item) => [item.title, item.org, item.summary]),
         ...content.education.map((item) => item.title),
         ...content.certificates.flatMap((item) => [item.name, item.issuer]),
-        ...content.skills.flatMap((group) => [group.name, ...group.skills.map((skill) => skill.name)]),
+        ...content.skills.flatMap((group) => [group.name, ...group.skills]),
         site.email, site.phone,
       ].filter(Boolean).map((field) => (typeof field === 'string' ? field : field[lang]));
 
@@ -92,12 +93,17 @@ for (const lang of LANGUAGES) {
       levels.reduce((previous, level) => { assert.ok(level <= previous + 1, `h${previous} → h${level}`); return level; }, 0);
     });
 
+    test('the menu lists every section, in page order', () => {
+      const sections = all(page, /<section [^>]*id="([^"]+)"/g).filter((id) => id !== 'top');
+      assert.deepEqual(all(page, /class="nav-link" href="#([^"]+)"/g), sections);
+    });
+
     test('images have alt text and reserved space', () => {
-      for (const tag of page.match(/<img [^>]*>/g)) assert.match(tag, /alt="[^"]*" width="\d+" height="\d+"/);
+      for (const tag of page.match(/<img [^>]*>/g) ?? []) assert.match(tag, /alt="[^"]*" width="\d+" height="\d+"/);
     });
 
     test('icon-only controls have a name', () => {
-      for (const tag of page.match(/<(?:a|button) [^>]*class="(?:btn-icon|scroll-cue)[^>]*>/g)) assert.match(tag, /aria-label="[^"]+"/);
+      for (const tag of page.match(/<(?:a|button) [^>]*class="btn-icon[^>]*>/g)) assert.match(tag, /aria-label="[^"]+"/);
     });
 
     test('nothing on the page is blocked by its own security policy', () => {
@@ -198,14 +204,15 @@ describe('styles', () => {
   /* [foreground, backgrounds it is used on, minimum ratio] */
   const PAIRS = [
     ['text', ['bg', 'bg-subtle', 'bg-inset', 'surface', 'layer-outer', 'layer-middle', 'legacy-subtle'], 4.5],
-    ['text-secondary', ['bg', 'bg-subtle', 'bg-inset', 'surface'], 4.5],
+    ['text-secondary', ['bg', 'bg-subtle', 'bg-inset', 'surface', 'layer-outer'], 4.5],
     ['text-muted', ['bg', 'bg-subtle', 'bg-inset', 'surface'], 4.5],
-    ['accent', ['bg', 'bg-subtle', 'surface', 'accent-subtle'], 4.5],
+    ['accent', ['bg', 'bg-subtle', 'surface', 'accent-subtle', 'layer-outer'], 4.5],
     ['accent-contrast', ['accent', 'accent-hover'], 4.5],
     ['bg', ['legacy'], 4.5],
-    ['danger', ['bg', 'surface'], 4.5],
-    ['border-strong', ['bg', 'surface'], 3],
-    ['legacy', ['bg', 'legacy-subtle'], 3],
+    ['danger', ['bg', 'bg-subtle', 'surface'], 4.5],
+    ['border-strong', ['bg', 'bg-subtle', 'surface'], 3],
+    ['legacy', ['bg'], 4.5],
+    ['legacy', ['legacy-subtle'], 3],
   ];
 
   for (const theme of ['light', 'dark']) {

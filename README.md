@@ -20,7 +20,7 @@ Needs [Node](https://nodejs.org) 20 or newer. There is nothing to install.
 |---|---|
 | Email, phone, profile links, contact-form key | `content/site.json` |
 | Headings, buttons, intro and About text | `content/en.json` and `content/ar.json` |
-| Projects, skills, jobs, education, courses | the matching file in `content/` |
+| Projects, stack, jobs, education, courses | the matching file in `content/` (stack is `skills.json`) |
 
 Anything that needs translating is an object; names that don't are plain text:
 
@@ -31,7 +31,11 @@ Anything that needs translating is an object; names that don't are plain text:
 
 A missing translation stops the build with a message naming the key.
 
-**Project links:** set `repoUrl` or `demoUrl` on a project and its button appears.
+**Projects:** set `repoUrl` or `demoUrl` and the link appears. A project with a
+`changes` list is told in full, with a Legacy and Now table; the others are short
+rows. The filter offers technologies that at least two of the short rows share.
+
+**Courses:** set `hours` on each one. The total is added up for you.
 
 **Contact form:** get a free key from [Web3Forms](https://web3forms.com) and set
 `web3formsKey` in `content/site.json`. Until then the form is left out and
@@ -82,6 +86,10 @@ Everything visual comes from `styles/tokens.css`.
   Anything bolder than 600 would be faked by the browser. Licence: `OFL.txt`.
 - **Nothing moves until the visitor does something,** and nothing moves at all
   when their system asks for reduced motion.
+- **One bold element.** The migration diagram is the only illustration. The rest is
+  text, start-aligned, with rules between items instead of cards.
+- **No scores or counters.** Skills are plain lists and the training total is a
+  sentence, because a visitor can't check a percentage.
 - **The migration diagram** is two radio buttons and CSS. Each part has a
   position for both states in `styles/components.css`; its words are under
   `migration` in the language files.

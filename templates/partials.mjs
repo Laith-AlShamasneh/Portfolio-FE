@@ -3,35 +3,16 @@
  */
 
 import { html } from './html.mjs';
-import { icon } from './icons.mjs';
 
-export const telHref = (phone) => `tel:${phone.replace(/\s/g, '')}`;
+/** A link to another site, in a new tab. `label` replaces the visible name for
+    screen readers when several links on the page read the same. */
+export const externalLink = (href, text, label) => html`<a class="text-link" href="${href}" target="_blank" rel="noopener noreferrer"${label && html` aria-label="${label}"`}>${text}</a>`;
 
-/** An address may wrap after the @, never in the middle of a word. */
-export function emailText(email) {
-  const [user, host] = email.split('@');
-  return html`${user}@<wbr>${host}`;
-}
-
-export const sectionHead = ({ eyebrow, title, id, lede, centered = true }) => html`<header class="section-head${centered && ' section-head-center'}">
-        <p class="eyebrow">${eyebrow}</p>
-        <h2 class="section-title"${id && html` id="${id}"`}>${title}</h2>
-        ${lede && html`<p class="section-lede">${lede}</p>`}
-      </header>`;
-
-/** Icon + label + value, as used in About and Contact. */
-export const fact = (iconName, label, value) => html`<li class="fact">
-            <span class="fact-icon" aria-hidden="true">${icon(iconName)}</span>
-            <div>
-              <p class="fact-label">${label}</p>
-              ${value}
-            </div>
-          </li>`;
+/** The three ways to find me, as listed in the hero and the footer. */
+export const profileLinks = ({ site, t }) => html`<ul class="cluster link-list">
+          <li>${externalLink(site.linkedin, 'LinkedIn')}</li>
+          <li>${externalLink(site.github, 'GitHub')}</li>
+          <li><a class="text-link" href="mailto:${site.email}">${t('contact.email')}</a></li>
+        </ul>`;
 
 export const brand = ({ site, pick }) => html`<a class="brand" href="#top">${pick(site.name)}</a>`;
-
-export const socialLinks = (site, className) => html`<ul class="${className}">
-      <li><a class="btn-icon" href="${site.github}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">${icon('github')}</a></li>
-      <li><a class="btn-icon" href="${site.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">${icon('linkedin')}</a></li>
-      <li><a class="btn-icon" href="mailto:${site.email}" aria-label="Email">${icon('mail')}</a></li>
-    </ul>`;

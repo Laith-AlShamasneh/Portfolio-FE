@@ -1,36 +1,58 @@
 import { html } from '../html.mjs';
-import { sectionHead } from '../partials.mjs';
+import { externalLink } from '../partials.mjs';
 
-function timelineItem(item, { t, pick, monthYear }) {
-  const end = item.current ? t('experience.current') : monthYear(item.end);
-  const org = [pick(item.org), pick(item.location)].filter(Boolean).join(' · ');
-
-  return html`<div class="timeline-item" data-current="${String(item.current)}">
-            <span class="timeline-marker" aria-hidden="true"></span>
-            <p class="timeline-period bidi-auto">${monthYear(item.start)} – ${end}</p>
-            <h3 class="timeline-title bidi-auto">${pick(item.title)}</h3>
-            ${org && html`<p class="timeline-org bidi-auto">${org}</p>`}
-            ${item.summary && html`<p class="timeline-desc bidi-auto">${pick(item.summary)}</p>`}
-          </div>
+const entry = ({ period, title, aside, place, body }) => html`<li class="entry">
+            <p class="entry-period">${period}</p>
+            <div>
+              <div class="entry-head"><h4>${title}</h4>${aside && html`<p>${aside}</p>`}</div>
+              ${place && html`<p class="entry-place">${place}</p>`}
+              ${body}
+            </div>
+          </li>
           `;
-}
 
-/** Career and education, side by side on wide screens. */
-export const experience = (ctx) => html`<section class="section section-subtle" id="experience" aria-labelledby="experience-title">
-    <div class="container">
-      <div class="split">
+const group = ({ title, note, id, entries }) => entries.length > 0 && html`<div class="record"${id && html` id="${id}"`}>
         <div>
-          ${sectionHead({ eyebrow: ctx.t('experience.eyebrow'), title: ctx.t('experience.title'), id: 'experience-title', centered: false })}
-          <div class="timeline">
-          ${ctx.experience.map((item) => timelineItem(item, ctx))}
-          </div>
+          <h3>${title}</h3>
+          ${note && html`<p>${note}</p>`}
         </div>
-        <div>
-          ${sectionHead({ eyebrow: ctx.t('education.eyebrow'), title: ctx.t('education.title'), centered: false })}
-          <div class="timeline">
-          ${ctx.education.map((item) => timelineItem(item, ctx))}
-          </div>
-        </div>
+        <ol>
+          ${entries.map(entry)}
+        </ol>
       </div>
+      `;
+
+/** A role or a degree: something with a start and an end. */
+const position = ({ t, pick, monthYear, list }) => (item) => ({
+  period: `${monthYear(item.start)} – ${item.current ? t('experience.current') : monthYear(item.end)}`,
+  title: pick(item.title),
+  place: list(pick(item.org), pick(item.location)),
+  body: item.summary && html`<p>${pick(item.summary)}</p>`,
+});
+
+const course = ({ t, pick, monthYear, hours }) => (item) => ({
+  period: monthYear(item.date),
+  title: pick(item.name),
+  aside: hours(item.hours),
+  place: pick(item.issuer),
+  body: item.url && html`<p>${externalLink(item.url, t('experience.viewCredential'), `${t('experience.viewCredential')}: ${pick(item.name)}`)}</p>`,
+});
+
+export function experience(ctx) {
+  const { t, certificates } = ctx;
+  const totalHours = certificates.reduce((sum, item) => sum + item.hours, 0);
+
+  return html`<section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="container">
+      <h2 id="experience-title">${t('experience.title')}</h2>
+      ${group({ title: t('experience.roles'), entries: ctx.experience.map(position(ctx)) })}
+      ${group({ title: t('experience.education'), entries: ctx.education.map(position(ctx)) })}
+      ${group({
+        title: t('experience.training'),
+        note: t('experience.trainingTotal').replace('{hours}', ctx.hours(totalHours)),
+        id: 'certificates',
+        entries: certificates.map(course(ctx)),
+      })}
     </div>
   </section>`;
+}

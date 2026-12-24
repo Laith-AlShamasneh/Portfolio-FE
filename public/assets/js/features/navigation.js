@@ -37,26 +37,43 @@ function initActiveSection() {
     sections.push(section);
   }
 
-  const visible = new Set();
+  const onLine = new Set();
+  let atEnd = false;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target.id);
-        else visible.delete(entry.target.id);
-      }
+  function update() {
+    let active = sections.find((section) => onLine.has(section));
 
-      // Highlight the first section (in document order) currently in the band.
-      const activeId = sections.find((section) => visible.has(section.id))?.id;
-      for (const [id, link] of byId) {
-        if (id === activeId) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      }
-    },
-    { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
-  );
+    // Once the page can't scroll further, the last sections never reach the
+    // line. Go by the link that was followed, or else take the last one.
+    if (atEnd) {
+      const rest = sections.slice(sections.indexOf(active));
+      active = rest.find((section) => `#${section.id}` === location.hash) ?? rest.at(-1);
+    }
 
+    for (const [id, link] of byId) {
+      if (id === active?.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  // The current section is the one crossing a line a third of the way down.
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) onLine.add(target);
+      else onLine.delete(target);
+    }
+    update();
+  }, { rootMargin: '-35% 0px -64% 0px' });
   sections.forEach((section) => observer.observe(section));
+
+  // The footer is in full view only at the end of the page.
+  new IntersectionObserver(([entry]) => {
+    atEnd = entry.intersectionRatio >= 0.9;
+    update();
+  }, { threshold: 0.9 }).observe($('.site-footer'));
+
+  // A followed link may have nowhere left to scroll to.
+  window.addEventListener('hashchange', update);
 }
 
 /** Remembers the choice, and opens the other language at the same section. */
