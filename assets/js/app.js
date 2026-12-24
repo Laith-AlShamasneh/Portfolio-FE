@@ -31,6 +31,11 @@ function initLanguageToggle() {
   const button = $('#lang-toggle');
   if (!button) return;
 
+  // The label names the *other* language in its own script, so tag it as such
+  // for screen readers to pronounce it correctly.
+  const tagLabel = () => { button.firstElementChild.lang = getLanguage() === 'ar' ? 'en' : 'ar'; };
+  tagLabel();
+
   button.addEventListener('click', async () => {
     button.disabled = true;
     try {
@@ -42,7 +47,7 @@ function initLanguageToggle() {
 
   // Collections carry bilingual fields and formatted dates, so they need a
   // full re-render. loadJson caches the fetches, so this is DOM work only.
-  onLanguageChange(() => { renderContent(); });
+  onLanguageChange(() => { tagLabel(); renderContent(); });
 }
 
 async function main() {
@@ -51,8 +56,8 @@ async function main() {
   } catch (error) {
     console.error('[i18n] failed to load translations', error);
   } finally {
-    // Reveal the page even if translations failed — the markup carries English
-    // defaults, so a locale fetch failure degrades rather than blanks the site.
+    // Lift boot.js's hold on Arabic even if translations failed — the markup
+    // carries English defaults, so that degrades rather than blanks the site.
     document.documentElement.classList.remove('is-booting');
   }
 

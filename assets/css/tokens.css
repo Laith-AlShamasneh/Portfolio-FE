@@ -123,7 +123,7 @@
 
   --text: #0d1020;
   --text-secondary: #4a5069;
-  --text-muted: #737a94;
+  --text-muted: #5f6680;   /* ≥4.5:1 on every light surface, --bg-inset included */
 
   --accent: hsl(var(--accent-h) var(--accent-s) 60%);
   --accent-hover: hsl(var(--accent-h) var(--accent-s) 53%);
@@ -132,8 +132,8 @@
   --accent-border: hsl(var(--accent-h) var(--accent-s) 60% / 0.28);
   --accent-text: hsl(var(--accent-h) 72% 45%);
 
-  --success: #0f8a5f;
-  --danger: #d33a3a;
+  --success: #0b7350;
+  --danger: #c62f2f;
 
   --shadow-sm: 0 1px 2px rgba(15, 18, 32, 0.05), 0 1px 3px rgba(15, 18, 32, 0.04);
   --shadow-md: 0 4px 12px -2px rgba(15, 18, 32, 0.07), 0 2px 6px -2px rgba(15, 18, 32, 0.05);

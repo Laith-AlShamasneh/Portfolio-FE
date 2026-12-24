@@ -8,7 +8,7 @@
 
 import { DATA } from '../core/config.js';
 import { loadJson } from '../core/data.js';
-import { el, icon, render } from '../core/dom.js';
+import { $$, el, icon, render } from '../core/dom.js';
 import { pick, t } from '../core/i18n.js';
 import { observe, stagger } from '../ui/reveal.js';
 
@@ -113,6 +113,22 @@ function renderGrid() {
 const MIN_PROJECTS_FOR_FILTERS = 4;
 const MAX_FILTER_CHIPS = 8;
 
+function selectTechnology(value) {
+  activeTech = value;
+
+  // Update the chips in place. Rebuilding them would destroy the one that was
+  // just activated and drop keyboard focus back to the top of the page.
+  $$('#work-filters .chip').forEach((chip) => {
+    chip.setAttribute('aria-pressed', String(chip.dataset.tech === (value ?? '')));
+  });
+  renderGrid();
+
+  // Announce the outcome in a few words instead of re-reading every card.
+  const status = document.getElementById('work-status');
+  const count = $$('#work-grid .project-card').length;
+  if (status) status.textContent = `${t('work.shown')}: ${count}`;
+}
+
 function renderFilters() {
   const bar = document.getElementById('work-filters');
   if (!bar) return;
@@ -132,13 +148,7 @@ function renderFilters() {
     aria: { pressed: String(activeTech === value) },
     dataset: { tech: value ?? '' },
     text: label,
-    on: {
-      click: () => {
-        activeTech = value;
-        renderFilters();
-        renderGrid();
-      },
-    },
+    on: { click: () => selectTechnology(value) },
   });
 
   render(bar, [

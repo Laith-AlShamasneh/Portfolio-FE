@@ -6,7 +6,6 @@
   "a11y": {
     "skipToContent": "Skip to content",
     "toggleTheme": "Toggle colour theme",
-    "switchLanguage": "Switch to Arabic",
     "toggleMenu": "Toggle navigation menu",
     "closeMenu": "Close navigation menu",
     "backToTop": "Back to top",
@@ -57,6 +56,7 @@
     "lede": "Projects that show how I approach architecture, data access, and getting a system to hold together.",
     "filterLabel": "Filter projects by technology",
     "filterAll": "All",
+    "shown": "Projects shown",
     "viewDemo": "Live demo",
     "viewCode": "Source",
     "statusCompleted": "Shipped",
@@ -85,6 +85,9 @@
     "eyebrow": "Contact",
     "title": "Let's build something",
     "lede": "Hiring, collaborating, or just comparing notes on architecture — my inbox is open.",
+    "emailCta": "Email me",
+    "callCta": "Call me",
+    "linkedinCta": "Message on LinkedIn",
     "nameLabel": "Name",
     "namePlaceholder": "Jane Doe",
     "emailLabel": "Email",
@@ -97,7 +100,6 @@
     "sending": "Sending…",
     "success": "Thanks — your message is on its way. I'll reply soon.",
     "genericError": "Something went wrong. Please try again, or email me directly.",
-    "notConfigured": "The contact form isn't connected yet. Please email me directly at laithalshamasneh@hotmail.com.",
     "errors": {
       "nameRequired": "Please enter your name.",
       "nameTooLong": "Name must be 150 characters or fewer.",

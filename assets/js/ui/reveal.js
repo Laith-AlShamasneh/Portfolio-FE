@@ -1,6 +1,5 @@
 /**
- * reveal.js — scroll-triggered entrance animations, animated counters, and
- * skill-bar fills.
+ * reveal.js — scroll-triggered entrance animations and skill-bar fills.
  *
  * Design constraint: this is progressive enhancement, never a prerequisite for
  * content being visible. The CSS hidden state only applies under
@@ -27,6 +26,11 @@ let effectObserver = null;
 let failsafeTimer = null;
 
 if (enabled) {
+  // The page has already painted by the time this module runs. Anything the
+  // visitor can see stays put; hiding it now just to fade it in would flash.
+  document.querySelectorAll('[data-reveal]').forEach((node) => {
+    if (node.getBoundingClientRect().top < window.innerHeight) node.classList.add('is-revealed');
+  });
   document.documentElement.classList.add('reveal-ready');
   failsafeTimer = setTimeout(revealAll, FAILSAFE_MS);
 }
@@ -37,13 +41,12 @@ function revealAll() {
   document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((node) => {
     node.classList.add('is-revealed');
   });
-  document.querySelectorAll('[data-count-to], [data-fill]').forEach(settleEffect);
+  document.querySelectorAll('[data-fill]').forEach(fillBar);
   document.documentElement.classList.remove('reveal-ready');
 }
 
-function settleEffect(node) {
-  if (node.dataset.countTo != null) node.textContent = node.dataset.countTo;
-  else if (node.dataset.fill != null) node.style.inlineSize = `${node.dataset.fill}%`;
+function fillBar(node) {
+  node.style.inlineSize = `${node.dataset.fill}%`;
 }
 
 function ensureObservers() {
@@ -64,44 +67,27 @@ function ensureObservers() {
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        const node = entry.target;
-        if (node.dataset.countTo != null) runCounter(node);
-        else if (node.dataset.fill != null) node.style.inlineSize = `${node.dataset.fill}%`;
-        effectObserver.unobserve(node);
+        fillBar(entry.target);
+        effectObserver.unobserve(entry.target);
       }
     },
     { threshold: 0.35 },
   );
 }
 
-function runCounter(node) {
-  const target = Number(node.dataset.countTo) || 0;
-  const duration = 1100;
-  const start = performance.now();
-
-  const step = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - (1 - progress) ** 3;
-    node.textContent = String(Math.round(eased * target));
-    if (progress < 1) requestAnimationFrame(step);
-  };
-
-  requestAnimationFrame(step);
-}
-
 /**
- * Registers every [data-reveal], [data-count-to], and [data-fill] node in a
- * scope. Safe to call repeatedly.
+ * Registers every [data-reveal] and [data-fill] node in a scope. Safe to call
+ * repeatedly.
  * @param {ParentNode} [scope]
  */
 export function observe(scope = document) {
   const reveals = scope.querySelectorAll('[data-reveal]:not(.is-revealed)');
-  const effects = scope.querySelectorAll('[data-count-to], [data-fill]');
+  const effects = scope.querySelectorAll('[data-fill]');
 
   if (!enabled) {
     // No animation path available — settle straight to the end state.
     reveals.forEach((node) => node.classList.add('is-revealed'));
-    effects.forEach(settleEffect);
+    effects.forEach(fillBar);
     return;
   }
 

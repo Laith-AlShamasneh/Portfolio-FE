@@ -1,6 +1,6 @@
 /**
  * navigation.js — header behaviour: sticky background, active-section
- * highlighting, and the mobile drawer (with a focus trap + Escape to close).
+ * highlighting, and the mobile drawer (page behind it inert, Escape to close).
  *
  * Replaces Bootstrap's Collapse plugin — the only reason the 80KB Bootstrap
  * JS bundle was loaded.
@@ -8,8 +8,6 @@
 
 import { $, $$ } from '../core/dom.js';
 import { t } from '../core/i18n.js';
-
-const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])';
 
 function initStickyHeader() {
   const header = $('#site-header');
@@ -65,78 +63,57 @@ function initActiveSection() {
 }
 
 function initMobileNav() {
+  const header = $('#site-header');
   const toggle = $('#nav-toggle');
   const nav = $('#site-nav');
   const scrim = $('#nav-scrim');
-  if (!toggle || !nav || !scrim) return;
+  if (!header || !toggle || !nav || !scrim) return;
 
-  let lastFocused = null;
+  // Everything the open drawer covers. `inert` removes it from both the tab
+  // order and the accessibility tree, which leaves the header — and with it the
+  // drawer's own close button — as the only thing reachable.
+  const background = [$('.skip-link'), $('#main'), $('.site-footer'), $('#to-top')].filter(Boolean);
 
   const isOpen = () => nav.dataset.open === 'true';
 
+  function setOpen(open) {
+    const labelKey = open ? 'a11y.closeMenu' : 'a11y.toggleMenu';
+
+    nav.dataset.open = String(open);
+    scrim.dataset.open = String(open);
+    background.forEach((node) => { node.inert = open; });
+    document.body.style.overflow = open ? 'hidden' : '';
+
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', t(labelKey));
+    toggle.dataset.i18nAriaLabel = labelKey; // survives a language switch while open
+    toggle.querySelector('use')?.setAttribute('href', open ? '#i-close' : '#i-menu');
+  }
+
   function open() {
-    // Fall back to the toggle when focus was on <body> (e.g. the drawer was
-    // opened by a synthetic click), so closing never strands focus at the top
-    // of the document.
-    lastFocused = document.activeElement === document.body ? toggle : document.activeElement;
-    nav.dataset.open = 'true';
-    scrim.dataset.open = 'true';
-    scrim.hidden = false;
-    toggle.setAttribute('aria-expanded', 'true');
-    toggle.setAttribute('aria-label', t('a11y.closeMenu'));
-    toggle.querySelector('use')?.setAttribute('href', '#i-close');
-    document.body.style.overflow = 'hidden';
-    nav.querySelector(FOCUSABLE)?.focus();
+    setOpen(true);
+    nav.querySelector('.nav-link')?.focus();
   }
 
   function close({ restoreFocus = true } = {}) {
-    nav.dataset.open = 'false';
-    scrim.dataset.open = 'false';
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', t('a11y.toggleMenu'));
-    toggle.querySelector('use')?.setAttribute('href', '#i-menu');
-    document.body.style.overflow = '';
-    // Keep the scrim in the a11y tree only while it's meaningful.
-    setTimeout(() => { if (!isOpen()) scrim.hidden = true; }, 300);
-    if (restoreFocus && lastFocused instanceof HTMLElement) lastFocused.focus();
+    setOpen(false);
+    if (restoreFocus) toggle.focus();
   }
 
   toggle.addEventListener('click', () => (isOpen() ? close() : open()));
   scrim.addEventListener('click', () => close());
 
-  // Follow a nav link → close without yanking focus back to the toggle.
-  nav.addEventListener('click', (event) => {
-    if (event.target.closest('.nav-link') && isOpen()) close({ restoreFocus: false });
+  // Following an in-page link closes the drawer without pulling focus back.
+  header.addEventListener('click', (event) => {
+    if (isOpen() && event.target.closest('a[href^="#"]')) close({ restoreFocus: false });
   });
 
   document.addEventListener('keydown', (event) => {
-    if (!isOpen()) return;
-
-    if (event.key === 'Escape') {
-      close();
-      return;
-    }
-
-    if (event.key !== 'Tab') return;
-
-    // Focus trap: cycle within the drawer while it's open.
-    const focusables = $$(FOCUSABLE, nav).filter((node) => node.offsetParent !== null);
-    if (!focusables.length) return;
-
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    if (event.key === 'Escape' && isOpen()) close();
   });
 
   // Leaving the mobile breakpoint with the drawer open would otherwise strand
-  // body{overflow:hidden} and a hidden-but-focusable panel.
+  // the scroll lock and an inert page.
   window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
     if (event.matches && isOpen()) close({ restoreFocus: false });
   });

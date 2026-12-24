@@ -26,15 +26,14 @@ export const DATA = Object.freeze({
  * service is built to be called straight from static-site JS, and the key
  * only permits submitting to your own inbox.
  *
- * Get one free at https://web3forms.com and paste it below. Until you do,
- * the form short-circuits with a "not configured" message that points people
- * at the email address instead of failing silently.
+ * Get one free at https://web3forms.com and paste it below. Until you do, the
+ * form stays hidden and visitors get the direct email / phone / LinkedIn
+ * options instead of a form that cannot send.
  */
 export const CONTACT = Object.freeze({
   endpoint: 'https://api.web3forms.com/submit',
   accessKey: 'YOUR-WEB3FORMS-ACCESS-KEY',
   timeoutMs: 15000,
-  fallbackEmail: 'laithalshamasneh@hotmail.com',
 });
 
 export const isContactConfigured = () =>

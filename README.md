@@ -31,12 +31,11 @@ any static server works, no port is special.
 
 ## Before you publish — required edits
 
-Content is populated from the CV in `assets/files/resume.pdf`. Three gaps
+Content is populated from the CV in `assets/files/resume.pdf`. Two gaps
 remain, because they aren't in the CV:
 
 | Still needed | Where |
 |---|---|
-| **GitHub profile URL** | `index.html` — hero social list, footer social list, and the JSON-LD `sameAs` array |
 | **University name** | `assets/data/education.json` → `org` (currently `null`, so only "Jordan" renders) |
 | **Contact-form key** | `assets/js/core/config.js` → `CONTACT.accessKey` |
 | **Your domain**, if not `laithalshamasneh.com` | `index.html` (`canonical`, `og:url`, `og:image`), `sitemap.xml`, `robots.txt` |
@@ -51,9 +50,8 @@ The form posts to [Web3Forms](https://web3forms.com) — free, no server needed.
 The access key is **public by design**; it only permits sending to your own
 inbox, so committing it is safe.
 
-Until a valid key is set, the form validates input then shows a message
-pointing visitors at your email address rather than failing with a confusing
-API error.
+Until a valid key is set, the form stays hidden and the section shows direct
+email, phone, and LinkedIn options. Those stay in place once the form is live.
 
 ---
 
@@ -134,7 +132,7 @@ markup. This is why there's no HTML-escaping helper on the hot path.
 
 Targets WCAG 2.2 AA: semantic landmarks, a skip link, visible focus rings,
 ≥44px touch targets, labelled form fields with `aria-invalid` and focus
-management, a focus-trapped mobile drawer that closes on <kbd>Esc</kbd>,
+management, a mobile drawer that makes the page behind it `inert` and closes on <kbd>Esc</kbd>,
 `aria-live` status messages, and full `prefers-reduced-motion` support.
 
 ---

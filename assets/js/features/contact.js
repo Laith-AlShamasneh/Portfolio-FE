@@ -91,7 +91,10 @@ async function submit(values) {
 
 export function initContactForm() {
   const form = $('#contact-form');
-  if (!form) return;
+  // Never show a form that has nowhere to send to; the direct contact options
+  // in the markup cover that case.
+  if (!form || !isContactConfigured()) return;
+  form.hidden = false;
 
   const button = $('#cf-submit');
   const buttonLabel = button?.querySelector('span');
@@ -113,11 +116,6 @@ export function initContactForm() {
 
     if (firstInvalid) {
       form.elements[firstInvalid].focus();
-      return;
-    }
-
-    if (!isContactConfigured()) {
-      showToast(t('contact.notConfigured'), 'error');
       return;
     }
 

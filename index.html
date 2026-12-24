@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="is-booting" lang="en" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,19 +28,17 @@
   the contact form posting to Web3Forms. script-src has no 'unsafe-inline' —
   the boot script is an external file so this can stay strict.
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'none'; base-uri 'self'; object-src 'none'">
 
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/favicon.svg">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://api.web3forms.com" crossorigin>
 
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/components.css">
 
 <script src="/assets/js/core/boot.js"></script>
-<noscript><style>html.is-booting body { visibility: visible; }</style></noscript>
 
 <script type="application/ld+json">
 {
@@ -56,7 +54,7 @@
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bachelor of Computer Science and its Applications" },
   "knowsLanguage": ["ar", "en"],
   "knowsAbout": ["ASP.NET Core", "C#", "Web API", "MVC", "SQL Server", "Dapper", "Entity Framework", "Onion Architecture", "REST APIs"],
-  "sameAs": ["https://www.linkedin.com/in/laithshamasneh20/"]
+  "sameAs": ["https://github.com/Laith-AlShamasneh", "https://www.linkedin.com/in/laithshamasneh20/"]
 }
 </script>
 </head>
@@ -66,7 +64,7 @@
 
 <!-- ===== Icon sprite — inlined to avoid an extra request; replaces the
      Bootstrap Icons webfont (232KB) with ~4KB of markup. ===== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
@@ -114,23 +112,25 @@
     </nav>
 
     <div class="header-actions">
-      <button class="lang-toggle" type="button" id="lang-toggle" data-i18n-aria-label="a11y.switchLanguage">
-        <span data-i18n="nav.langSwitch">العربية</span>
+      <button class="lang-toggle" type="button" id="lang-toggle">
+        <span data-i18n="nav.langSwitch" lang="ar">العربية</span>
       </button>
 
-      <button class="btn-icon theme-toggle" type="button" id="theme-toggle" data-i18n-aria-label="a11y.toggleTheme">
+      <button class="btn-icon theme-toggle" type="button" id="theme-toggle"
+              aria-label="Toggle colour theme" data-i18n-aria-label="a11y.toggleTheme">
         <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
         <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
       </button>
 
       <button class="btn-icon nav-toggle" type="button" id="nav-toggle"
-              aria-controls="site-nav" aria-expanded="false" data-i18n-aria-label="a11y.toggleMenu">
+              aria-controls="site-nav" aria-expanded="false"
+              aria-label="Toggle navigation menu" data-i18n-aria-label="a11y.toggleMenu">
         <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
       </button>
     </div>
   </div>
 </header>
-<div class="nav-scrim" id="nav-scrim" hidden></div>
+<div class="nav-scrim" id="nav-scrim"></div>
 
 <!-- tabindex="-1" makes this a valid target for the skip link and for the
      back-to-top button's focus() call; without it browsers won't move focus
@@ -146,24 +146,24 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <p class="hero-availability" data-reveal="fade">
+          <p class="hero-availability">
             <span class="status-dot" aria-hidden="true"></span>
             <span data-i18n="hero.availability">Open to new opportunities</span>
           </p>
 
-          <h1 class="hero-title" data-reveal data-reveal-delay="80">
+          <h1 class="hero-title">
             <span data-i18n="hero.titleLead">Turning legacy systems into</span>
             <span class="accent" data-i18n="hero.titleAccent">clean .NET architecture</span>
           </h1>
 
-          <p class="hero-lede" data-reveal data-reveal-delay="160" data-i18n="hero.lede">
+          <p class="hero-lede" data-i18n="hero.lede">
             I'm Laith — a software developer specialising in ASP.NET Core, C#, and Web
             API. Right now I'm leading the backend modernisation of a high-traffic
             Arabic learning platform, migrating a legacy ASP/ADO.NET codebase onto
             Dapper and Onion Architecture.
           </p>
 
-          <div class="cluster hero-actions" data-reveal data-reveal-delay="240">
+          <div class="cluster hero-actions">
             <a class="btn btn-primary" href="#work">
               <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>
               <span data-i18n="hero.ctaWork">View my work</span>
@@ -174,8 +174,8 @@
             </a>
           </div>
 
-          <ul class="cluster-2 cluster hero-social" data-reveal data-reveal-delay="320">
-            <li><a class="btn-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <ul class="cluster-2 cluster hero-social">
+            <li><a class="btn-icon" href="https://github.com/Laith-AlShamasneh" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
             <li><a class="btn-icon" href="https://www.linkedin.com/in/laithshamasneh20/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
@@ -184,7 +184,7 @@
           </ul>
         </div>
 
-        <div class="hero-panel" data-reveal="scale" data-reveal-delay="200" aria-hidden="true">
+        <div class="hero-panel" aria-hidden="true">
           <div class="hero-panel-bar">
             <span class="hero-panel-dot"></span>
             <span class="hero-panel-dot"></span>
@@ -211,7 +211,8 @@
         </div>
       </div>
 
-      <a class="scroll-cue" href="#about" data-i18n-aria-label="a11y.scrollDown">
+      <a class="scroll-cue" href="#about"
+         aria-label="Scroll to the About section" data-i18n-aria-label="a11y.scrollDown">
         <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
       </a>
     </div>
@@ -220,7 +221,7 @@
   <!-- ============================ ABOUT ============================ -->
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="container">
-      <div class="split split-sticky" style="--split: 1.1fr 0.9fr">
+      <div class="split split-sticky split-about">
         <div data-reveal="left">
           <p class="eyebrow" data-i18n="about.eyebrow">About</p>
           <h2 class="section-title" id="about-title" data-i18n="about.title">
@@ -246,15 +247,15 @@
 
           <dl class="grid stat-row" data-reveal data-reveal-delay="120">
             <div class="stat">
-              <dd class="stat-value"><span data-count-to="2">0</span>+</dd>
+              <dd class="stat-value">2+</dd>
               <dt class="stat-label" data-i18n="about.statYears">Years professional experience</dt>
             </div>
             <div class="stat">
-              <dd class="stat-value"><span data-count-to="210">0</span></dd>
+              <dd class="stat-value">210</dd>
               <dt class="stat-label" data-i18n="about.statTraining">Hours of formal .NET training</dt>
             </div>
             <div class="stat">
-              <dd class="stat-value"><span data-count-to="3">0</span></dd>
+              <dd class="stat-value">3</dd>
               <dt class="stat-label" data-i18n="about.statCerts">Certifications earned</dt>
             </div>
           </dl>
@@ -266,7 +267,7 @@
               <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
               <div>
                 <p class="fact-label" data-i18n="about.email">Email</p>
-                <a class="fact-value bidi-auto" href="mailto:laithalshamasneh@hotmail.com">laithalshamasneh@hotmail.com</a>
+                <a class="fact-value bidi-auto" href="mailto:laithalshamasneh@hotmail.com">laithalshamasneh@<wbr>hotmail.com</a>
               </div>
             </li>
             <li class="fact">
@@ -303,13 +304,13 @@
         <p class="eyebrow" data-i18n="skills.eyebrow">Toolkit</p>
         <h2 class="section-title" id="skills-title" data-i18n="skills.title">What I build with</h2>
         <p class="section-lede" data-i18n="skills.lede">
-          The stack I reach for daily, and how confident I am in each part of it.
+          The stack I work in daily, grouped the way I actually think about it.
         </p>
       </header>
       <div class="grid skill-group" id="skills-grid" aria-busy="true">
-        <div class="skeleton" style="block-size:16rem"></div>
-        <div class="skeleton" style="block-size:16rem"></div>
-        <div class="skeleton" style="block-size:16rem"></div>
+        <div class="skeleton skeleton-skills"></div>
+        <div class="skeleton skeleton-skills"></div>
+        <div class="skeleton skeleton-skills"></div>
       </div>
     </div>
   </section>
@@ -321,15 +322,18 @@
         <p class="eyebrow" data-i18n="work.eyebrow">Selected work</p>
         <h2 class="section-title" id="work-title" data-i18n="work.title">Things I've built</h2>
         <p class="section-lede" data-i18n="work.lede">
-          A few projects that show how I think about architecture, data, and detail.
+          Projects that show how I approach architecture, data access, and getting a
+          system to hold together.
         </p>
       </header>
 
-      <div class="filter-bar" id="work-filters" role="group" data-i18n-aria-label="work.filterLabel"></div>
+      <div class="filter-bar" id="work-filters" role="group"
+           aria-label="Filter projects by technology" data-i18n-aria-label="work.filterLabel"></div>
+      <p class="visually-hidden" id="work-status" role="status"></p>
 
-      <div class="grid project-grid" id="work-grid" aria-busy="true" aria-live="polite">
-        <div class="skeleton" style="block-size:22rem"></div>
-        <div class="skeleton" style="block-size:22rem"></div>
+      <div class="grid project-grid" id="work-grid" aria-busy="true">
+        <div class="skeleton skeleton-project"></div>
+        <div class="skeleton skeleton-project"></div>
       </div>
     </div>
   </section>
@@ -360,8 +364,8 @@
   <section class="section" id="certificates" aria-labelledby="certificates-title" hidden>
     <div class="container">
       <header class="section-head section-head-center">
-        <p class="eyebrow" data-i18n="certificates.eyebrow">Credentials</p>
-        <h2 class="section-title" id="certificates-title" data-i18n="certificates.title">Certifications</h2>
+        <p class="eyebrow" data-i18n="certificates.eyebrow">Training</p>
+        <h2 class="section-title" id="certificates-title" data-i18n="certificates.title">Professional development</h2>
       </header>
       <div class="grid cert-grid" id="certificates-grid"></div>
     </div>
@@ -378,8 +382,44 @@
         </p>
       </header>
 
-      <form class="card card-pad stack stack-5" id="contact-form" novalidate data-reveal="scale">
-        <div class="grid" style="--col-min: 14rem; --grid-gap: var(--space-5)">
+      <!-- Needs no script and no third party, so there is always a working way
+           to get in touch whatever state the form below is in. -->
+      <div class="card card-pad stack stack-5" data-reveal="scale">
+        <ul class="contact-channels">
+          <li class="fact">
+            <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
+            <div>
+              <p class="fact-label" data-i18n="about.email">Email</p>
+              <p class="fact-value bidi-auto">laithalshamasneh@<wbr>hotmail.com</p>
+            </div>
+          </li>
+          <li class="fact">
+            <span class="fact-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
+            <div>
+              <p class="fact-label" data-i18n="about.phone">Phone</p>
+              <p class="fact-value bidi-ltr">+962 77 110 3388</p>
+            </div>
+          </li>
+        </ul>
+        <div class="cluster">
+          <a class="btn btn-primary" href="mailto:laithalshamasneh@hotmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+            <span data-i18n="contact.emailCta">Email me</span>
+          </a>
+          <a class="btn btn-secondary" href="tel:+962771103388">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+            <span data-i18n="contact.callCta">Call me</span>
+          </a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/laithshamasneh20/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+            <span data-i18n="contact.linkedinCta">Message on LinkedIn</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Revealed by contact.js once a Web3Forms key is set in config.js. -->
+      <form class="card card-pad stack stack-5 contact-form" id="contact-form" novalidate hidden>
+        <div class="grid form-row">
           <div class="field">
             <label class="field-label" for="cf-name">
               <span data-i18n="contact.nameLabel">Name</span><span class="req" aria-hidden="true">*</span>
@@ -388,7 +428,7 @@
                    autocomplete="name" required aria-describedby="cf-name-err"
                    data-i18n-placeholder="contact.namePlaceholder">
             <p class="field-error" id="cf-name-err" data-error-for="name" hidden>
-              <svg class="icon" style="inline-size:1em;block-size:1em" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
               <span></span>
             </p>
           </div>
@@ -401,7 +441,7 @@
                    autocomplete="email" required aria-describedby="cf-email-err"
                    data-i18n-placeholder="contact.emailPlaceholder">
             <p class="field-error" id="cf-email-err" data-error-for="email" hidden>
-              <svg class="icon" style="inline-size:1em;block-size:1em" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
               <span></span>
             </p>
           </div>
@@ -412,7 +452,7 @@
           <input class="input" id="cf-subject" name="subject" type="text" maxlength="200"
                  aria-describedby="cf-subject-err" data-i18n-placeholder="contact.subjectPlaceholder">
           <p class="field-error" id="cf-subject-err" data-error-for="subject" hidden>
-            <svg class="icon" style="inline-size:1em;block-size:1em" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
             <span></span>
           </p>
         </div>
@@ -425,7 +465,7 @@
                     required aria-describedby="cf-message-err"
                     data-i18n-placeholder="contact.messagePlaceholder"></textarea>
           <p class="field-error" id="cf-message-err" data-error-for="message" hidden>
-            <svg class="icon" style="inline-size:1em;block-size:1em" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
             <span></span>
           </p>
         </div>
@@ -455,7 +495,7 @@
     </p>
 
     <ul class="footer-social">
-      <li><a class="btn-icon" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <li><a class="btn-icon" href="https://github.com/Laith-AlShamasneh" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
       <li><a class="btn-icon" href="https://www.linkedin.com/in/laithshamasneh20/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
@@ -465,7 +505,8 @@
   </div>
 </footer>
 
-<button class="btn-icon to-top" type="button" id="to-top" data-i18n-aria-label="a11y.backToTop">
+<button class="btn-icon to-top" type="button" id="to-top"
+        aria-label="Back to top" data-i18n-aria-label="a11y.backToTop">
   <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
 </button>
 

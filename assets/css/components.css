@@ -100,6 +100,7 @@
   flex: none;
 }
 .icon-solid { fill: currentColor; stroke: none; }
+.icon-sprite { position: absolute; }
 
 /* --------------------------------------------------------------------------
    Site header
@@ -227,6 +228,18 @@
 
 .nav-toggle { display: none; }
 
+/* Phones. The full lockup plus three 44px controls needs ~420px; below that the
+   menu button was pushed off-screen. Drop the monogram, keep the name, and let
+   the name wrap so the controls always fit. */
+@media (max-width: 26.999rem) {
+  .site-header > .container { gap: var(--space-2); }
+  .site-header .brand { min-inline-size: 0; }
+  .site-header .brand-mark { display: none; }
+  .site-header .brand-name { white-space: normal; line-height: var(--leading-tight); }
+  .header-actions { flex: none; gap: var(--space-1); }
+  .lang-toggle { min-inline-size: 2.75rem; padding-inline: var(--space-2); }
+}
+
 /* --- Mobile navigation ---------------------------------------------------- */
 @media (max-width: 63.999rem) {
   .nav-toggle { display: inline-grid; }
@@ -267,6 +280,9 @@
   .site-nav[data-open="true"] {
     transform: none;
     visibility: visible;
+    /* Become visible at once rather than over the transition: an element that
+       is still visibility:hidden cannot take the focus open() gives it. */
+    transition-property: transform;
   }
 
   .nav-list { flex-direction: column; align-items: stretch; gap: var(--space-1); }
@@ -524,6 +540,8 @@
 /* --------------------------------------------------------------------------
    About — stat strip + fact list
    -------------------------------------------------------------------------- */
+.split-about { --split: 1.1fr 0.9fr; }
+
 .stat-row { --col-min: 8rem; --grid-gap: var(--space-4); margin-block-start: var(--space-7); }
 .stat { text-align: start; }
 .stat-value {
@@ -772,6 +790,10 @@ a.fact-value:hover { color: var(--accent-text); }
 /* --------------------------------------------------------------------------
    Contact
    -------------------------------------------------------------------------- */
+.contact-channels { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-8); }
+.contact-form { margin-block-start: var(--space-5); }
+.form-row { --col-min: 14rem; }
+
 .field { display: grid; gap: var(--space-2); }
 .field-label { font-size: var(--text-sm); font-weight: var(--weight-medium); }
 .field-label .req { color: var(--danger); margin-inline-start: 0.15em; }
@@ -806,7 +828,7 @@ textarea.input { min-block-size: 8rem; resize: vertical; line-height: var(--lead
   font-size: var(--text-xs);
   color: var(--danger);
 }
-.field-error[hidden] { display: none; }
+.field-error .icon { inline-size: 1em; block-size: 1em; }
 
 .form-foot { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
 
@@ -912,6 +934,8 @@ textarea.input { min-block-size: 8rem; resize: vertical; line-height: var(--lead
   background: var(--bg-inset);
   border-radius: var(--radius-lg);
 }
+.skeleton-skills { block-size: 16rem; }
+.skeleton-project { block-size: 22rem; }
 .skeleton::after {
   content: "";
   position: absolute;

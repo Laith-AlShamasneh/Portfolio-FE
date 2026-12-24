@@ -14,6 +14,10 @@
 
 * { margin: 0; }
 
+/* The attribute has to win over any component's own display value; without
+   this, `hidden` does nothing on a flex or grid element. */
+[hidden] { display: none !important; }
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -52,9 +56,9 @@ ul, ol { list-style: none; padding: 0; }
 
 :target { scroll-margin-block-start: calc(var(--header-height) + var(--space-6)); }
 
-/* Hide content until the theme + language are applied, so there's no flash of
-   wrong-theme or untranslated content. Removed by app.js on boot. A <noscript>
-   rule in the document re-reveals it if JS never runs. */
+/* Arabic visitors only: the markup ships in English, so hold the paint until
+   the translations land. boot.js adds the class (so no script means no hiding)
+   and also arms a timer that lifts it if the app never starts. */
 html.is-booting body { visibility: hidden; }
 
 /* --------------------------------------------------------------------------
@@ -206,7 +210,9 @@ main:focus { outline: none; }
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* Off, not merely very short: even a 0.01ms transition leaves an element
+       visibility:hidden for a frame, and a hidden element can't take focus. */
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
